@@ -54,8 +54,9 @@ if [ "$TARGET" = "openai" ]; then
 fi
 
 if [ "$TARGET" = "grok" ]; then
-  # Grok CLI and Grok Bot desktop share ~/.grok. A local install points at
-  # $DIST; reinstall so Grok re-reads the rebuilt manifest and skills.
+  # Grok CLI and Grok Bot desktop share ~/.grok. Grok copies the plugin into
+  # ~/.grok/installed-plugins/, so reinstall after every build. The uninstall
+  # fails harmlessly the first time, when nothing is installed yet.
   PLUGIN="tableau$SUFFIX"
   grok plugin uninstall "$PLUGIN" --confirm || true
   grok plugin install "$DIST/plugins/tableau" --trust
