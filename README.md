@@ -67,6 +67,12 @@ python3 build/build.py quick           # Amazon Quick skills + connector -> dist
 `--check` is a local stale-tree check. `dist/` is git-ignored, and CI does
 not run it. CI publishes from a fresh prod build; see [Published builds](#published-builds).
 
+### Versions
+
+The plugin version is the `version` field in every `plugin.json` under
+`platforms/`. Don't edit it: CI sets it from the box you tick under
+**Version Bump** in the PR description.
+
 ### Variants
 
 The published plugin and a local build can't share names. Codex keeps one MCP
@@ -206,9 +212,10 @@ does not), and commits the tree to a branch:
 | Claude prod | `dist/claude/` | `dist/claude` |
 | Claude `--slim` | `dist/claude-slim/` | `dist-claude-slim` |
 | OpenAI prod | `dist/openai/` | `dist/codex` |
+| Quick prod | `dist/quick/` | `dist/quick` |
 | Grok prod | `dist/grok/` | `alpha/grok` |
 
-Quick is not published. Install commands are in the sections below.
+Install commands are in the sections below.
 `alpha/grok` is outside the `dist` ruleset, so it is pre-release and can be
 rewritten.
 
