@@ -7,8 +7,7 @@ name: Publish plugin distributions
 #   plugin directory, which times out validating the full package.
 # - dist/codex: the OpenAI build (ChatGPT and Codex).
 # - dist/quick: the Amazon Quick skills and connector.
-# - alpha/grok: the Grok build (Grok CLI and Grok Bot desktop). Not under the
-#   dist ruleset while it is pre-release.
+# - dist/grok: the Grok build (Grok CLI and Grok Bot desktop).
 
 on:
   push:
@@ -30,7 +29,7 @@ jobs:
           - { name: claude-slim, platform: claude, flags: "--slim", branch: dist-claude-slim }
           - { name: openai, platform: openai, flags: "", branch: dist/codex }
           - { name: quick, platform: quick, flags: "", branch: dist/quick }
-          - { name: grok, platform: grok, flags: "", branch: alpha/grok }
+          - { name: grok, platform: grok, flags: "", branch: dist/grok }
     # Never run two publishes to one branch at once: each one appends to it.
     concurrency:
       group: publish-${{ matrix.name }}

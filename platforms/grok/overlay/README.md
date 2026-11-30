@@ -43,7 +43,7 @@ grok plugin install tableau --trust
 ```
 
 Grok Bot desktop installs a plugin from a git repository and branch. Host
-this tree on a branch (`alpha/grok` in tableau/tableau-plugin once publish has
+this tree on a branch (`dist/grok` in tableau/tableau-plugin once publish has
 run) and add that repository and branch as a marketplace.
 
 ## Submit to the xAI marketplace

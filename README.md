@@ -213,11 +213,9 @@ does not), and commits the tree to a branch:
 | Claude `--slim` | `dist/claude-slim/` | `dist-claude-slim` |
 | OpenAI prod | `dist/openai/` | `dist/codex` |
 | Quick prod | `dist/quick/` | `dist/quick` |
-| Grok prod | `dist/grok/` | `alpha/grok` |
+| Grok prod | `dist/grok/` | `dist/grok` |
 
 Install commands are in the sections below.
-`alpha/grok` is outside the `dist` ruleset, so it is pre-release and can be
-rewritten.
 
 ## Install locally: Codex and ChatGPT desktop
 
@@ -432,7 +430,7 @@ handshake.
 **Install the published build.** After publish has run:
 
 ```bash
-grok plugin install tableau/tableau-plugin@alpha/grok#plugins/tableau --trust   # VERIFY: a ref with a slash
+grok plugin install tableau/tableau-plugin@dist/grok#plugins/tableau --trust   # VERIFY: a ref with a slash
 ```
 
 ## Other surfaces

@@ -274,11 +274,9 @@ hosts stay a manual install; the script does not build Quick.
 `.github/workflows/publish-dist.yml` builds prod on every push to `main` and
 pushes the tree to a dist branch. Add a matrix row (`name`, `platform`,
 `flags`, `branch`) to publish this platform. The workflow copies `LICENSE.txt`
-into `plugins/tableau/`, which assumes the plugin layout. Quick is not
-published. The branch name does not have to match the platform directory
-(`openai` publishes to `dist/codex`). A pre-release platform can publish to
-`alpha/<name>` instead (Grok uses `alpha/grok`); the `dist` ruleset does not
-cover that branch, so it needs no bypass actor.
+into `plugins/tableau/` (or the dist root for Quick, which has no plugin
+folder). The branch name does not have to match the platform directory
+(`openai` publishes to `dist/codex`).
 
 Name the branch `dist/<name>` or `dist-<name>`. The active `dist` ruleset
 ([rules/26991979](https://github.com/tableau/tableau-plugin/rules/26991979))
