@@ -104,6 +104,11 @@ VARIANTS = {
 # or a standalone connector config on hosts without plugins.
 MCP_CONFIG_PATHS = (PAYLOAD_DEST_SUBPATH / ".mcp.json", PAYLOAD_DEST_SUBPATH / "mcp.json",
                     Path("connector/mcp.json"))
+PLUGIN_MANIFESTS = (Path(".claude-plugin/plugin.json"), Path(".codex-plugin/plugin.json"),
+                    Path(".grok-plugin/plugin.json"), Path("plugin.json"))
+MARKETPLACE_PATHS = (Path(".agents/plugins/marketplace.json"),
+                     Path(".claude-plugin/marketplace.json"),
+                     Path(".grok-plugin/marketplace.json"))
 # Per-developer settings (git-ignored). TABLEAU_MCP_DIR there becomes the dev
 # variant's default checkout.
 DOTENV = ROOT / ".env"
@@ -309,18 +314,13 @@ def apply_variant(dist: Path, name: str, variant: dict, server_keys: dict,
             data["mcpServers"] = {server_key: mcp_server_config(variant, original, env_passthrough)}
         return edit
 
-    for path in (dist / ".agents/plugins/marketplace.json",
-                 dist / ".claude-plugin/marketplace.json",
-                 dist / ".grok-plugin/marketplace.json"):
-        if path.exists():
-            rewrite_json(path, edit_marketplace)
+    for path in MARKETPLACE_PATHS:
+        if (dist / path).exists():
+            rewrite_json(dist / path, edit_marketplace)
     for plugin, server_key in server_keys.items():
-        for path in (dist / plugin / "plugin.json",
-                     dist / plugin / ".codex-plugin/plugin.json",
-                     dist / plugin / ".claude-plugin/plugin.json",
-                     dist / plugin / ".grok-plugin/plugin.json"):
-            if path.exists():
-                rewrite_json(path, edit_manifest)
+        for manifest in PLUGIN_MANIFESTS:
+            if (dist / plugin / manifest).exists():
+                rewrite_json(dist / plugin / manifest, edit_manifest)
         configs = MCP_CONFIG_PATHS if plugin == PAYLOAD_DEST_SUBPATH else (
             plugin / ".mcp.json", plugin / "mcp.json")
         for config in configs:
@@ -480,9 +480,9 @@ def build_skills_package(dist: Path, variables: dict, exclude: tuple[str, ...]) 
 def plugin_version(platform_dir: Path) -> str | None:
     """The version in the platform's tableau plugin manifest, if it has one."""
     plugin = platform_dir / "overlay" / PAYLOAD_DEST_SUBPATH
-    for manifest in (plugin / ".claude-plugin/plugin.json", plugin / "plugin.json"):
-        if manifest.exists():
-            return json.loads(manifest.read_text())["version"]
+    for manifest in PLUGIN_MANIFESTS:
+        if (plugin / manifest).exists():
+            return json.loads((plugin / manifest).read_text())["version"]
     return None
 
 
@@ -494,10 +494,9 @@ def drop_marketplace_entries(dist: Path, plugin_dirs: tuple[str, ...]) -> None:
 
     def edit(data: dict) -> None:
         data["plugins"] = [p for p in data["plugins"] if source(p) not in plugin_dirs]
-    for path in (dist / ".agents/plugins/marketplace.json",
-                 dist / ".claude-plugin/marketplace.json"):
-        if path.exists():
-            rewrite_json(path, edit)
+    for path in MARKETPLACE_PATHS:
+        if (dist / path).exists():
+            rewrite_json(dist / path, edit)
 
 
 def build_platform(platform: str, out_root: Path = DIST_DIR, variant: str = "prod",

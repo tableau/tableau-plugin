@@ -127,8 +127,8 @@ Claude and OpenAI also build a second plugin, `tableau-desktop` (Codex name
 MCP server, `npx -y @tableau/mcp-server-desktop@latest`, over stdio, and
 ships only the `tableau-desktop-authoring` skill and `assets/`. The
 `extra_plugins:` block in each platform's `vars.yaml` lists its skills and
-files; those skills are left out of `plugins/tableau/`. Quick and the slim
-build do not ship it.
+files; those skills are left out of `plugins/tableau/`. Grok, Quick and the
+slim build do not ship it.
 
 Variants rename it the same way (`tableau-desktop-test` / `TableauDesktopTest`,
 and so on). Test and stage keep the npm server. Dev runs
