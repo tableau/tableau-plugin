@@ -22,12 +22,6 @@ If no TableauDesktop tools are available at all, tell the user that Tableau
 Desktop authoring needs Claude Code or Codex running on the computer where
 Tableau Desktop runs. Don't name or call Desktop tools in that case.
 
-## Several Desktops open
-
-If more than one Tableau Desktop is open, call
-`{{ "TableauDesktop__list-instances" | tool }}`, ask the user which one to use
-if it isn't clear, and pass that instance's session to the other tools.
-
 ## Editing cached workbook XML
 
 Some tools write workbook XML to a cache file and return its path. Change that
@@ -40,20 +34,17 @@ permission every time.
 
 Walk the user through these steps in order, stopping once it works:
 
-1. In Tableau Desktop, select Help > Settings and Performance > Enable External
-   API Access (Requires Restart). If this setting is unavailable, they need
-   their Tableau admin.
-2. Restart Tableau Desktop.
-3. Check that Tableau Desktop is the most recent public release or later.
+1. If a TableauDesktop tool returned an error, follow its steps first.
+2. Check that Tableau Desktop is the most recent public release or later.
 {% if platform == "claude" %}
-4. Run `/mcp` and choose **Reconnect** for the TableauDesktop server. After the
+3. Run `/mcp` and choose **Reconnect** for the TableauDesktop server. After the
    server fails, Claude Code doesn't try it again for 15 minutes on its own.
 {% else %}
-4. Start a new task, so Codex starts the TableauDesktop server again.
+3. Start a new task, so Codex starts the TableauDesktop server again.
 {% endif %}
-5. If the server never starts, install Node.js 22.7.5 or later, make sure
+4. If the server never starts, install Node.js 22.7.5 or later, make sure
    `npx` is on the `PATH`{% if platform == "claude" %} that Claude Code sees{% endif %},
-   and try step 4 again.
+   and try step 3 again.
 
 If the user set up a Tableau Desktop MCP server by hand before installing this
 plugin, tell them to remove it, so only one server drives Desktop.
