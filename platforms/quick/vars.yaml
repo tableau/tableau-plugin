@@ -1,7 +1,7 @@
 # Amazon Quick platform variables. Quick has no plugin format: the Tableau MCP
 # server is added as a connector, and each skill is installed on its own
 # (Customize > Skills). So the build writes standalone skill folders, a zip of
-# them, and connector/mcp.json (see overlay/README.md.j2). Consumed by
+# them, and connector/mcp.json (see overlay/README.md). Consumed by
 # build/build.py.
 #
 # Values tagged VERIFY still need confirming in a real Quick account.
@@ -12,7 +12,7 @@ assistant_name: Amazon Quick
 # The connector endpoint the setup guide names. --variant test/stage swaps in
 # that variant's URL; dev runs a local tableau-mcp over stdio, which Quick on
 # desktop supports as a local connector.
-mcp_url: ""
+mcp_url: https://mcp.tableau.com
 
 # Empty: Quick registers each MCP tool under the connector, and how it names
 # them isn't known yet (VERIFY). Skills name tools by base name and a note

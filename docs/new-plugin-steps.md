@@ -197,7 +197,7 @@ If the host requires a different path, add it to `apply_variant` or
 
 ```
 platforms/quick/overlay/
-  README.md.j2                 # setup guide; uses variant_label, mcp_url, server_key, shipped_skills
+  README.md                    # setup guide
   connector/mcp.json           # prod URL; variants repoint this path
 ```
 
@@ -207,7 +207,7 @@ There is no plugin manifest. The README is the install doc.
 
 Ship end-user install and auth steps in the overlay (OpenAI's
 `overlay/README.md`, Claude's `plugins/tableau/README.md`, Quick's
-`README.md.j2`). Cover where to install, how the user signs in to Tableau,
+`README.md`). Cover where to install, how the user signs in to Tableau,
 and that there is no API key. Tag anything you have not confirmed on the host
 with `VERIFY`.
 
