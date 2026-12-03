@@ -123,8 +123,7 @@ Optional blocks, copied from the platform that already uses them:
   in `platforms/claude/vars.yaml`. Only add it when the host rejects the full
   package.
 - `skills_package:` — standalone-skill layout. See `platforms/quick/vars.yaml`.
-  That layout also uses `mcp_url` (the connector URL the setup guide prints;
-  `--variant` overwrites it) and, in overlay templates, `variant_label` and
+  That layout also uses in overlay templates, `variant_label` and
   `server_key` (both set by the build when `skills_package` is present).
 
 ## 3. Add `platforms/<name>/overlay/`
