@@ -123,8 +123,7 @@ Optional blocks, copied from the platform that already uses them:
   in `platforms/claude/vars.yaml`. Only add it when the host rejects the full
   package.
 - `skills_package:` — standalone-skill layout. See `platforms/quick/vars.yaml`.
-  That layout also uses `mcp_url` (the connector URL the setup guide prints;
-  `--variant` overwrites it) and, in overlay templates, `variant_label` and
+  That layout also uses in overlay templates, `variant_label` and
   `server_key` (both set by the build when `skills_package` is present).
 
 ## 3. Add `platforms/<name>/overlay/`
@@ -197,7 +196,7 @@ If the host requires a different path, add it to `apply_variant` or
 
 ```
 platforms/quick/overlay/
-  README.md.j2                 # setup guide; uses variant_label, mcp_url, server_key, shipped_skills
+  README.md                    # setup guide
   connector/mcp.json           # prod URL; variants repoint this path
 ```
 
@@ -207,7 +206,7 @@ There is no plugin manifest. The README is the install doc.
 
 Ship end-user install and auth steps in the overlay (OpenAI's
 `overlay/README.md`, Claude's `plugins/tableau/README.md`, Quick's
-`README.md.j2`). Cover where to install, how the user signs in to Tableau,
+`README.md`). Cover where to install, how the user signs in to Tableau,
 and that there is no API key. Tag anything you have not confirmed on the host
 with `VERIFY`.
 
