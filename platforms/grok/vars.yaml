@@ -48,3 +48,4 @@ capabilities:
 # Payload paths (globs relative to src/plugin/) not shipped on this platform.
 exclude:
   - "skills/*/agents/openai.yaml"   # OpenAI-only skill metadata
+  - "skills/tableau-desktop-authoring"
