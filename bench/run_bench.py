@@ -40,7 +40,7 @@ DEFAULT_RESULTS_DIR = ROOT / "results"
 DEFAULT_STAGING_DIR = ROOT / "tableau"
 DEFAULT_HYPER_OUTPUT = ROOT / "bench_results.hyper"
 CODEX_CONFIG_TOML = Path.home() / ".codex" / "config.toml"
-HARNESSES = ("codex", "claude")
+HARNESSES = ("codex", "claude", "grok")
 # Claude dev build, from `python3 build/build.py --variant dev claude`. Loaded per run via
 # --plugin-dir, so there's no install step (and nothing to reinstall after a rebuild).
 DEFAULT_CLAUDE_PLUGIN_DIR = ROOT.parent / "dist" / "claude-dev" / "plugins" / "tableau"
@@ -171,6 +171,26 @@ def build_claude_cmd(cfg, resume_id, add_dirs):
         "--setting-sources", "project",
         "--settings", str(cfg["claude_settings"]),
         "--plugin-dir", str(cfg["claude_plugin_dir"]),
+        "--permission-mode", cfg.get("permission_mode") or "auto",
+    ]
+    if add_dirs:
+        cmd += ["--add-dir", *add_dirs]
+    if cfg.get("model"):
+        cmd += ["--model", cfg["model"]]
+    if resume_id:
+        cmd += ["--resume", resume_id]
+    return cmd
+
+def build_grok_cmd(cfg, resume_id, add_dirs):
+    # Unlike `codex exec resume`, `grok -p --resume` takes every flag, so each step gets
+    # the same args. The prompt goes over stdin: --add-dir is variadic and would swallow a
+    # trailing positional prompt.
+    # TODO: commented arguments exist in claude and do not exist in grok
+    cmd = [
+        "grok", "-p", "--output-format", "stream-json", "--debug",
+        # "--setting-sources", "project",
+        # "--settings", str(cfg["claude_settings"]),
+        # "--plugin-dir", str(cfg["claude_plugin_dir"]),
         "--permission-mode", cfg.get("permission_mode") or "auto",
     ]
     if add_dirs:
@@ -698,6 +718,11 @@ def run_test_once(test, cfg, model_label, rep_dir, rep, reps, ledger_path, pream
             cmd = build_claude_cmd(run_cfg, resume_id, all_dirs)
             return (*run_agent_step(cmd, raw_log_fh, cwd=run_cfg["cd"], stdin_text=prompt),
                     analyze_claude_step_events)
+        if run_cfg["harness"] == "grok":
+            # Every step re-grants the file dirs: unlike codex's, claude's resume takes --add-dir.
+            cmd = build_grok_cmd(run_cfg, resume_id, all_dirs)
+            return (*run_agent_step(cmd, raw_log_fh, cwd=run_cfg["cd"], stdin_text=prompt),
+                    analyze_claude_step_events)
         if resume_id is None:
             step_args = build_first_step_args(run_cfg)
             for d in all_dirs:
@@ -1031,6 +1056,8 @@ def main():
             # confuse report rendering or grading.
             if test_dir.exists():
                 shutil.rmtree(test_dir)
+            if model_label in test.get('exclude-models', []):
+                continue
             units.append((test, cfg, model_label, test_dir, reps))
 
     if args.dry_run or args.report_only:

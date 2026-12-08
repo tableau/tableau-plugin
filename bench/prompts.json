@@ -14,6 +14,9 @@
         "claude-sonnet-5-5",
         "claude-opus-5-5",
         "claude-haiku-5-5"
+      ],
+      "grok": [
+        "grok-4.7"
       ]
     },
     "cd": null
@@ -90,7 +93,8 @@
           "prompt": "Using the attached Billboard Hot 100 #1s file, analyze how song length and BPM changed by decade, genre share over time, and the artists with the most cumulative weeks at #1; compose it into a dashboard.",
           "files": ["bench/fixtures/AC10/billboard_top_100.csv"]
         }
-      ]
+      ],
+      "exclude-models": ["grok-4.7"]
     }
   ]
 }
