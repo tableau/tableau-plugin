@@ -41,8 +41,8 @@ one server drives Desktop.
 ## Settings
 
 - **Data app folder** (`data_app_dir`): the absolute path where
-  `scaffold-data-app` writes Desktop data apps. Leave it empty if you don't
-  build data apps.
+  `scaffold-data-app` writes Desktop data apps. Leave it empty to use the
+  `DataApps` folder in My Tableau Repository.
 
 The server sends product usage data to Tableau. It doesn't link that data to
 you. To turn it off, set `PRODUCT_TELEMETRY_ENABLED` to `false` for the

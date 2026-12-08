@@ -22,7 +22,7 @@
     "data_app_dir": {
       "type": "directory",
       "title": "Data app folder",
-      "description": "Absolute path of the folder where scaffold-data-app writes Tableau Desktop data apps. Leave empty if you don't build data apps.",
+      "description": "Absolute path of the folder where scaffold-data-app writes Tableau Desktop data apps. Leave empty to use the DataApps folder in My Tableau Repository.",
       "default": ""
     }
   }

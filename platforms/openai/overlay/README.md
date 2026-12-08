@@ -119,8 +119,9 @@ The separate `TableauDesktop` plugin (`codex plugin add
 TableauDesktop@tableau-plugin`) has one skill, `tableau-desktop-authoring`, for
 the workbook open in Tableau Desktop on the same computer. It runs
 `npx -y @tableau/mcp-server-desktop@latest` and needs Node.js 22.7.5 or later.
-Set `TABLEAU_DATA_APP_WORKSPACE_DIR` in the environment Codex starts with to
-choose where Desktop data apps are written.
+Desktop data apps go in the `DataApps` folder in My Tableau Repository. To use
+another folder, set `TABLEAU_DATA_APP_WORKSPACE_DIR` to an absolute path in the
+environment Codex starts with.
 
 Workbook authoring keeps its chart catalog, examples, and Tableau workbook
 schemas under `skills/tableau-workbook-authoring/resources/`. OpenAI-only

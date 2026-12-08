@@ -54,8 +54,9 @@ plugin, tell them to remove it, so only one server drives Desktop.
 Both servers have a `scaffold-data-app` tool. Pick by where the app goes:
 
 - **Into the workbook open in Desktop:** use
-  `{{ "TableauDesktop__scaffold-data-app" | tool }}`. It needs a data app
-  folder. If it says the folder isn't set, ask the user to set
+  `{{ "TableauDesktop__scaffold-data-app" | tool }}`. It writes the app to
+  the `DataApps` folder in My Tableau Repository by default. If it says there is no
+  default folder, ask the user to set
   {% if platform == "claude" %}the plugin's **Data app folder** option{% else %}the `TABLEAU_DATA_APP_WORKSPACE_DIR` environment variable to an absolute path{% endif %}, then try again.
 - **Published to Tableau Cloud or Server:** use the hosted Tableau server's
   `scaffold-data-app` and the tableau-data-app-authoring skill.
