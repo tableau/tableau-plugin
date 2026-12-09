@@ -35,8 +35,11 @@ For content on Tableau Cloud or Tableau Server, use the `tableau` plugin.
    **Reconnect**. Claude Code waits 15 minutes before retrying a failed server
    on its own.
 
-If you added a Tableau Desktop MCP server by hand before, remove it, so only
-one server drives Desktop.
+If you added a Tableau Desktop MCP server by hand with the same command, remove
+it (for example, `claude mcp remove <name> -s user`) and start a new session.
+Otherwise Claude Code treats the plugin's server as a duplicate and doesn't
+start it, so `/mcp` doesn't list `plugin:tableau-desktop:TableauDesktop` and
+the skill can't call its tools.
 
 ## Settings
 

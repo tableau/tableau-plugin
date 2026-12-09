@@ -133,7 +133,10 @@ slim build do not ship it.
 Variants rename it the same way (`tableau-desktop-test` / `TableauDesktopTest`,
 and so on). Test and stage keep the npm server. Dev runs
 `node $TABLEAU_MCP_DIR/build/index.desktop.js`; run `npm run build:desktop` in
-the checkout first.
+the checkout first. If you already run that same command as a hand-added MCP
+server, remove it before testing the dev plugin. Claude Code skips the plugin's
+server as a duplicate, so `/mcp` doesn't list
+`plugin:tableau-desktop-dev:TableauDesktopDev`.
 
 A skill names a Desktop tool as `{{ "TableauDesktop__<tool>" | tool }}`. The
 filter renders the host's full tool name for the built plugin and variant.
