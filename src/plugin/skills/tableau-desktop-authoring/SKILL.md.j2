@@ -16,6 +16,12 @@ covers which server to use, setup, and data apps.
   `{{ "TableauDesktop__get-desktop-state" | tool }}`.
 - **Cloud or Server:** the user means content published to a Tableau Cloud or
   Tableau Server site. Use the hosted Tableau server and its skills, not this one.
+- **Publishing the open workbook to Cloud or Server:** export a copy with
+  `{{ "TableauDesktop__workbook-export-as" | tool }}` (format
+  `packaged-workbook`, an absolute `.twbx` path), then publish that file with
+  the tableau-workbook-authoring skill. If that skill isn't available, tell the
+  user to install the Tableau plugin, or to publish from Desktop with
+  **Server > Publish Workbook**.
 - If the request could mean either, ask the user which one.
 
 If no TableauDesktop tools are available at all, tell the user that Tableau
