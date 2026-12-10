@@ -28,3 +28,10 @@ jobs:
           python3 build/build.py --variant prod
           python3 build/build.py --variant prod --slim claude
           python3 build/build.py --variant test
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Check Desktop tool names in skills
+        run: python3 build/check_desktop_tools.py
