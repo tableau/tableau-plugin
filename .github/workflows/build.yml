@@ -34,9 +34,4 @@ jobs:
           node-version: "22"
 
       - name: Check Desktop tool names in skills
-        run: |
-          if ! npm view @tableau/mcp-server-desktop version >/dev/null 2>&1; then
-            echo "::notice::@tableau/mcp-server-desktop is not on npm yet; skipping the Desktop tool-name check."
-            exit 0
-          fi
-          python3 build/check_desktop_tools.py
+        run: python3 build/check_desktop_tools.py
