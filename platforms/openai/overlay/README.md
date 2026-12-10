@@ -121,7 +121,9 @@ the workbook open in Tableau Desktop on the same computer. It runs
 `npx -y @tableau/mcp-server-desktop@latest` and needs Node.js 22.7.5 or later.
 Desktop data apps go in the `DataApps` folder in My Tableau Repository. To use
 another folder, set `TABLEAU_DATA_APP_WORKSPACE_DIR` to an absolute path in the
-environment Codex starts with.
+environment Codex starts with. The server sends product usage data to Tableau,
+not linked to you. To turn it off, set `PRODUCT_TELEMETRY_ENABLED=false` in
+that environment too.
 
 Workbook authoring keeps its chart catalog, examples, and Tableau workbook
 schemas under `skills/tableau-workbook-authoring/resources/`. OpenAI-only

@@ -48,8 +48,8 @@ the skill can't call its tools.
   `DataApps` folder in My Tableau Repository.
 
 The server sends product usage data to Tableau. It doesn't link that data to
-you. To turn it off, set `PRODUCT_TELEMETRY_ENABLED` to `false` for the
-TableauDesktop server.
+you. To turn it off, start Claude Code with `PRODUCT_TELEMETRY_ENABLED=false`
+in its environment.
 
 ## Support
 
