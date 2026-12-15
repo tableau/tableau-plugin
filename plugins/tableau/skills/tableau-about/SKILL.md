@@ -90,6 +90,7 @@ Use the focused Tableau skill that best matches the requested outcome:
 - Use `tableau-content-viewer` to find, open, or show existing Tableau content.
 - Use `tableau-dashboard-advisor` for advice on how to design and build a dashboard, including a nonfunctional planning wireframe. It does not create the Tableau dashboard.
 - Use `tableau-data-app-authoring` to scaffold, wire, author, package, and publish a live-querying data app (viz extension).
+- Use `tableau-data-app-build-record` to record how a data app was built (direction, decisions, datasources and fields) and read that record back to resume, hand off, or review it.
 - Use `tableau-data-quality-sentinel` to review published datasource metadata.
 - Use `tableau-viz-critique` to evaluate an existing dashboard or view.
 - Use `tableau-workbook-authoring` to create, edit, copy, or publish a workbook.
