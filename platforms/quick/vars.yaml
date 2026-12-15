@@ -49,6 +49,9 @@ capabilities:
 # Payload paths (globs relative to src/plugin/) not shipped on this platform.
 exclude:
   - "skills/*/agents/openai.yaml"   # OpenAI-only skill metadata
+  # Data App Build Record ships on Claude and OpenAI only until it is tested on this host.
+  - "skills/tableau-data-app-build-record/*"
+  - "skills/tableau-data-app-build-record/*/*"
 
 # Standalone skills. Each skill folder gets copies of the shared files it uses
 # (e.g. references/search.md), with its links repointed inside the folder.

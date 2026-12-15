@@ -48,3 +48,6 @@ capabilities:
 # Payload paths (globs relative to src/plugin/) not shipped on this platform.
 exclude:
   - "skills/*/agents/openai.yaml"   # OpenAI-only skill metadata
+  # Data App Build Record ships on Claude and OpenAI only until it is tested on this host.
+  - "skills/tableau-data-app-build-record/*"
+  - "skills/tableau-data-app-build-record/*/*"

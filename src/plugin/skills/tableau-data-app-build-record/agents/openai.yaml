@@ -1,0 +1,10 @@
+interface:
+  display_name: "Tableau Data App Build Record"
+  short_description: "Record and retrieve how a Tableau data app was built"
+  default_prompt: "Use $tableau-data-app-build-record to keep a build record for this data app."
+policy:
+  # Implicit invocation stays on so "how was this app built?" and "keep a build record" find the skill.
+  # The skill never writes to Tableau; locally it writes only its marked blocks in the app's Resources/ docs,
+  # Resources/build-metadata.json (after asking once), one business-preference heading after a yes, and two
+  # standalone files.
+  allow_implicit_invocation: true
