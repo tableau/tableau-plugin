@@ -1,6 +1,6 @@
 {
   "name": "tableau",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Explore Tableau content and generate/modify Tableau workbooks through the hosted Tableau MCP server.",
   "author": {
     "name": "Salesforce, Inc.",
