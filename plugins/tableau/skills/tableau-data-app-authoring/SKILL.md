@@ -24,9 +24,11 @@ starter as-is to prove packaging works does not need it.)
 actually wired (not empty) and the package layout is correct, since none of
 this skill's tooling has run against it.
 
-**Modifying an existing app?** Read every file in its `Resources/.agents/`
-first (unzip a `.twbx` to reach it). Those docs hold the app's spec, design,
-and past decisions; if `README.md` is the only file, none have been written yet.
+**Modifying an existing app?** Read every file in its `Resources/`, including
+`Resources/Agent/`, first (unzip a `.twbx` to reach them). Those docs hold the
+app's spec, design, data contract, changelog, and the user's business
+preferences; if `README.md` is the only doc and `Agent/BusinessPreferences.md`
+has no `#` headings below its front matter, none have been written yet.
 
 **Division of labor: you write ALL the code, every stage, always — including
 `app.js`.** The human "vibe codes" by describing what they want (criteria,
@@ -193,7 +195,8 @@ At the end of this stage you have a finalized workspace directory:
     content/src/styles.css
     content/src/tableau.extensions.1.latest.min.js
   Data/.gitkeep             ← placeholder; embedded datasource files go here
-  Resources/.agents/README.md   ← which agent docs travel with the workbook
+  Resources/README.md       ← which agent docs travel with the workbook
+  Resources/Agent/BusinessPreferences.md   ← the user's business rules; Tableau Agent reads them
 ```
 
 **Sheet name:** the worksheet is named after the app's display name. It's a
@@ -382,12 +385,25 @@ rules in its `AUTHOR YOUR APP HERE` comment) and follow that workflow; it is
 not restated here. There is no local preview — the visual review happens live
 in Tableau, after publish.
 
-**Record context in `Resources/.agents/`** when it would help whoever edits the
-app next: `spec.md` (what it does, for whom), `design.md` (datasources, queries,
-chart choices), `memories.md` (decisions, gotchas, the user's preferences).
-Update them when you change the app. Follow the folder's `README.md`: no
-secrets, tokens, or personal data (anyone who can download the workbook can
-read them), and never put these docs under `Packages/<id>/content/`.
+**Record context in `Resources/`** when it would help whoever edits the app
+next: `SPEC.md` (what it does, for whom), `DESIGN.md` (datasources, queries,
+chart choices, theme), `DATA-CONTRACT.md` (the fields the app reads, their
+types, and what it assumes about them), and `CHANGELOG.md` (what changed and
+why, newest first, with decisions and gotchas). Update them when you change the
+app. Follow the folder's `README.md`: no secrets, tokens, or personal data
+(anyone who can download the workbook can read them), and never put these docs
+under `Packages/<id>/content/`.
+
+**Business preferences go in `Resources/Agent/BusinessPreferences.md`:** the
+user's rules for reading the data, such as which year to default to, what a
+metric means, or which currency to show. Tableau Agent applies every one when
+it answers questions about the workbook, for everyone who uses it, so add only
+rules the user stated, and keep styling choices in `DESIGN.md`. Each `# H1`
+heading is one preference, with optional detail lines under it. Tableau drops
+preferences past its count and size limits, so keep them few and short, most
+important first. Keep the front matter block at the top and write nothing
+between it and the first heading: Tableau drops that text. Tableau reads only
+this path, so don't rename the file or its folder.
 
 **Exception — the human wants to write `app.js` themselves:** only skip
 authoring if the human explicitly says they want to write `app.js` themselves
@@ -452,9 +468,8 @@ hand:
 python3 "$SKILL_DIR/scripts/package_twbx.py" "<App Name>"   # the finalized workspace dir
 ```
 
-It also packs `Data/` and `Resources/.agents/` at the archive root. Under
-`Data/`, only the files the `.twb` references are packed. Hidden files are
-never packed.
+It also packs `Data/` and `Resources/` at the archive root. Under `Data/`,
+only the files the `.twb` references are packed. Hidden files are never packed.
 
 It writes `<App Name>.twbx` next to the workspace dir (pass a second arg to
 override), overwriting any existing file, and prints the path for Publish.
@@ -583,7 +598,7 @@ package-relative `fetch()`.
 ## Non-negotiable limits
 
 - Don't zip the `.twbx` freehand. Use `scripts/package_twbx.py` — it keeps
-  `.twb`, `Packages/`, and any `Data/`/`Resources/.agents/` at the archive root, never
+  `.twb`, `Packages/`, and any `Data/`/`Resources/` at the archive root, never
   nested under `<App Name>/`.
 - Don't apply a postUnzip plan freehand. Use `scripts/apply_plan.py` — edits
   before renames, renames deepest-first, verified; see its header comment for
