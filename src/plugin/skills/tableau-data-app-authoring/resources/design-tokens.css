@@ -1,0 +1,158 @@
+/*
+ * Tableau data app design tokens: the default Tableau look (the "Smooth" theme).
+ *
+ * Copy this file to Packages/<id>/content/src/design-tokens.css and load it
+ * BEFORE styles.css. App and template CSS use these names via var(), never raw
+ * colors, so the look can be replaced by editing values here only. The contract
+ * (names and roles) is in references/design-system.md.
+ *
+ * Where each value comes from (the tag at the end of each line):
+ *   [SMOOTH] Tableau's default light theme (Smooth.json), only the elements a
+ *            user can format: view, worksheet, worksheet-title, tooltip,
+ *            dashboard-title, story-title, header, legend, filter,
+ *            parameter-ctrl, highlighter, page-ctrl, gridline, zeroline, mark.
+ *   [DARK]   Tableau's forced-viz dark theme, filtered to those same elements
+ *            (its extra elements and states, such as selected, brushed and
+ *            highlighted, aren't formattable, so they aren't here).
+ *   [EXT]    Not defined by either theme file. A data app needs it (space,
+ *            status colors, ramps, motion) so it's an INTERIM value to confirm.
+ *            Search for TODO(user).
+ *
+ * Only the tokens below are guaranteed. A guessed name resolves to nothing and
+ * fails silently, so don't invent --da-* names in app code.
+ */
+
+:root {
+  /* --- Color: surfaces and text -------------------------------------- */
+  --da-color-surface: #ffffff;        /* [SMOOTH] view background */
+  --da-color-panel: #ffffff;          /* [EXT] Tableau containers share the view background and are set apart by a border, not a fill */
+  --da-color-text: #333333;           /* [SMOOTH] titles, legend, tooltip. The controls' #000000cc renders as this on white */
+  --da-color-text-muted: #666666;     /* [SMOOTH] default text: worksheet, header, axis labels */
+  --da-color-border: #e0e0e0;         /* [EXT] the theme has no border; TODO(user) */
+
+  /* --- Color: marks and status --------------------------------------- */
+  --da-color-accent: #4e79a7;         /* [SMOOTH] mark color. The ONE highlight hue for the insight mark */
+  --da-color-neutral-mark: #949494;   /* [EXT] every non-focal mark (grey is the default) */
+  --da-color-good: #59a14f;           /* [EXT] never convey status by color alone: add a label or icon */
+  --da-color-warn: #f28e2b;           /* [EXT] */
+  --da-color-bad: #e15759;            /* [EXT] */
+
+  /* --- Color: chart furniture ---------------------------------------- */
+  --da-color-grid: #f2f2f2;           /* [SMOOTH] gridline: solid, 1px */
+  --da-color-zeroline: #cbcbcb;       /* [SMOOTH] zeroline: dotted, 1px */
+  --da-color-axis: var(--da-color-zeroline);      /* [EXT] the theme has no axis-line color; TODO(user) */
+  --da-color-reference: var(--da-color-text-muted); /* [EXT] target / prior-period / average lines; TODO(user) */
+
+  /* --- Color: categorical series (<= 7; group the rest as "Other") ---- */
+  /* [EXT] Tableau 10 order; series-1 is the theme's mark color. series-2 and series-6
+     are under 3:1 on white, so label those marks directly. TODO(user) */
+  --da-series-1: #4e79a7;
+  --da-series-2: #f28e2b;
+  --da-series-3: #e15759;
+  --da-series-4: #76b7b2;
+  --da-series-5: #59a14f;
+  --da-series-6: #edc948;
+  --da-series-7: #b07aa1;
+
+  /* --- Color: sequential (light -> dark) and diverging (low <-> high) -- */
+  /* [EXT] ColorBrewer Blues and RdBu. TODO(user) */
+  --da-seq-1: #eff3ff;
+  --da-seq-2: #bdd7e7;
+  --da-seq-3: #6baed6;
+  --da-seq-4: #3182bd;
+  --da-seq-5: #08519c;
+  --da-div-1: #ca0020;
+  --da-div-2: #f4a582;
+  --da-div-3: #f7f7f7;                /* neutral midpoint: pin it to the real center (e.g. 0) */
+  --da-div-4: #92c5de;
+  --da-div-5: #0571b0;
+
+  /* --- Tooltip and elevation ----------------------------------------- */
+  --da-tooltip-bg: #ffffff;           /* [EXT] the light theme sets only the tooltip text */
+  --da-tooltip-text: #333333;         /* [SMOOTH] */
+  --da-tooltip-border: var(--da-color-border);
+  --da-shadow-card: none;             /* [EXT] Tableau containers are flat */
+  --da-shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.18);   /* [EXT] */
+
+  /* --- Loading skeleton ---------------------------------------------- */
+  --da-color-skeleton: #eeeeee;       /* [EXT] */
+
+  /* --- Type ---------------------------------------------------------- */
+  /* The Tableau families are named, not vendored: they resolve where the viewer's
+     machine has them and fall back to the system stack otherwise. TODO(user): confirm
+     whether the Tableau fonts may be shipped under content/ (see references/external-apis.md
+     for remote fonts, which need an allowlisted origin). */
+  --da-font-fallback: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --da-font-text: "Tableau Book", var(--da-font-fallback);       /* [SMOOTH] body, axis, header, legend, filter, tooltip, dashboard title */
+  --da-font-title: "Tableau Light", var(--da-font-fallback);     /* [SMOOTH] worksheet (panel) titles */
+  --da-font-story: "Tableau Regular", var(--da-font-fallback);   /* [SMOOTH] story (slide) titles */
+  --da-font-label: "Tableau Medium", var(--da-font-fallback);    /* [SMOOTH] legend, filter, parameter, highlighter and page-control titles */
+  --da-font-display: var(--da-font-title);                       /* [EXT] hero KPI number; TODO(user) */
+  /* Sizes are the theme's point sizes in rem (1pt = 1.333px, 16px root). */
+  --da-text-caption: 0.75rem;         /* [SMOOTH] 9pt: worksheet, legend, filter, parameter, highlighter */
+  --da-text-body: 0.8333rem;          /* [SMOOTH] 10pt: tooltip; also body copy */
+  --da-text-heading: 1.25rem;         /* [SMOOTH] 15pt: worksheet title */
+  --da-text-title: 1.5rem;            /* [SMOOTH] 18pt: dashboard and story titles */
+  --da-text-display: 2.5rem;          /* [EXT] hero KPI number */
+  --da-weight-light: 300;             /* for the fallback when "Tableau Light" isn't installed */
+  --da-weight-regular: 400;
+  --da-weight-medium: 500;
+  --da-weight-bold: 700;
+  --da-leading-tight: 1.2;
+  --da-leading-normal: 1.5;
+
+  /* --- Space and shape ------------------------------------------------ */
+  /* [EXT] the theme sets none of these. TODO(user) */
+  --da-space-xs: 0.25rem;
+  --da-space-sm: 0.5rem;
+  --da-space-md: 1rem;
+  --da-space-lg: 1.5rem;
+  --da-space-xl: 2.5rem;
+  --da-radius-sm: 4px;
+  --da-radius-md: 8px;
+
+  /* --- Motion (wrap use in prefers-reduced-motion: no-preference) ----- */
+  /* [EXT] */
+  --da-dur-fast: 120ms;
+  --da-dur-base: 200ms;
+  --da-dur-slow: 400ms;
+  --da-ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/*
+ * Dark theme [DARK]. TODO(user): confirm whether the Tableau host exposes a
+ * theme signal. Until then the app follows the OS setting, and a data-theme
+ * attribute on <html> ("light" or "dark") overrides it.
+ * Only the roles the dark theme defines are re-valued. The accent (mark color)
+ * is the same in both themes, as it is in Tableau's. Series and ramp colors are
+ * shared and still need a dark-background contrast check (TODO(user)).
+ * The forced theme uses one text color (#f3f3f3) everywhere; the muted role gets
+ * #cccccc, the only dimmer text value it defines (subtotal cells). TODO(user)
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --da-color-surface: #181818;      /* [DARK] background of every container */
+    --da-color-panel: #181818;
+    --da-color-text: #f3f3f3;
+    --da-color-text-muted: #cccccc;
+    --da-color-border: #5c5c5c;       /* [DARK] container border */
+    --da-color-grid: #2e2e2e;
+    --da-color-zeroline: #747474;
+    --da-tooltip-bg: #242424;
+    --da-tooltip-text: #f3f3f3;
+    --da-color-skeleton: #2e2e2e;
+  }
+}
+
+:root[data-theme="dark"] {
+  --da-color-surface: #181818;
+  --da-color-panel: #181818;
+  --da-color-text: #f3f3f3;
+  --da-color-text-muted: #cccccc;
+  --da-color-border: #5c5c5c;
+  --da-color-grid: #2e2e2e;
+  --da-color-zeroline: #747474;
+  --da-tooltip-bg: #242424;
+  --da-tooltip-text: #f3f3f3;
+  --da-color-skeleton: #2e2e2e;
+}
