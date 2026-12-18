@@ -4,6 +4,13 @@
 > truthfully than another. The companion [build-data-app.md](build-data-app.md) owns the **HOW**
 > (introspect → author `app.js` → package → publish). Read this first when the user asks you to
 > author.
+>
+> **Order of precedence.** [design-flow.md](design-flow.md) settles the frame, template, and spec
+> before any of this applies. If the user chose a template, its spec governs layout and
+> composition, which replaces "Choose the app's role" and "Compose it like a real dashboard"
+> below. [chart-selection.md](chart-selection.md) governs which form answers each question, and the
+> tokens in [design-system.md](design-system.md) set the look, replacing the hex values under Color.
+> Everything else here (message first, encoding, integrity, annotation, verify) still applies.
 
 ## What this is
 
@@ -80,7 +87,7 @@ heatmap can beat a long bar list — match the encoding to the question.
 4. **Text/number** — exact value lookup for small data (a big KPI number).
 5. **Heatmap (square)** — dense matrix patterns.
 6. **Area** — only when volume emphasis adds meaning; stacked for part-to-whole.
-7. **Pie** — rarely best; use a bar. Acceptable only for a 2–3-slice "roughly half" read.
+7. **Pie** — rarely best; use a bar. Allowed only under the pie gate in [chart-selection.md](chart-selection.md).
 
 **Common encoding mistakes to avoid:** lines on categorical (unordered) data (implies false
 continuity); unsorted bars (make the viewer scan); >7 color categories (indistinguishable — group
@@ -124,7 +131,7 @@ Get the palette *type* right first — it's the most common color mistake.
   average). Steps must be visibly distinct; use ~5–7 steps, not a subtle 9-step ramp.
 - **Categorical data → distinct hues**, ≤ 5–7 of them. Beyond that, the legend *becomes* the chart —
   group small categories into "Other."
-- **Grey is the most important color.** Default most marks to a medium grey (`#999`/`#aaa`) and spend
+- **Grey is the most important color.** Default most marks to a medium grey (the `color-neutral-mark` token, or `#999`/`#aaa` when no tokens are wired) and spend
   **one accent hue** on the mark that carries the insight. One blue bar among eleven grey ones
   communicates the ranking instantly; twelve different colors communicate nothing. This is
   pre-attentive pop-out — use *one* attribute (color) so the key mark is found in <250ms; a
@@ -152,7 +159,7 @@ lower ink count. Interactivity lets you keep the overview clean and put detail o
 ## Verify — the only test that counts
 
 You **cannot** see the app render against live data while authoring — a live query only runs inside
-the Tableau host. So the design review is deferred: **publish the app (phase 4), open it in Tableau,
+the Tableau host. So the design review is deferred: **publish the app (the Publish stage), open it in Tableau,
 and look at it running against live data.** Then apply the classic checks there:
 
 - **The 5-second test:** glance for ~5 seconds, look away, and name what you remember and where your

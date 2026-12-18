@@ -1,16 +1,22 @@
 ---
 name: tableau-data-app-authoring
-description: Build and publish a Tableau data app, a custom viz-extension web app that queries a published datasource live, or a data file embedded in the workbook. Scaffolds the app with the scaffold-data-app MCP tool, writes its query and visualization from the user's criteria or vibe, then packages it as a .twbx and publishes it. Requires scaffold-data-app, which may be unavailable depending on the user's site role, site settings, or Tableau Server version; don't invoke this skill unless it is available. Use to create, build, vibe-code, or publish a data app. Not for native workbooks or dashboards built from marks, Show Me, or the chart catalog (tableau-workbook-authoring), or for opening existing content, including published data apps (tableau-content-viewer).
+description: Design, build, and publish a Tableau data app, a custom viz-extension web app that queries a published datasource live, or a data file embedded in the workbook. Frames the app with the user (audience, decision, data), picks a template (general dashboard, what-if, briefing deck, report, scrollytelling) or a custom design, and applies design tokens (Tableau's, the user's own file, or generated from a description). Then scaffolds the app with the scaffold-data-app MCP tool, writes its query and visualization, packages it as a .twbx, and publishes it. Requires scaffold-data-app, which may be unavailable depending on the user's site role, site settings, or Tableau Server version; don't invoke this skill unless it is available. Use to create, design, build, vibe-code, or publish a data app. Not for native workbooks or dashboards built from marks, Show Me, or the chart catalog (tableau-workbook-authoring), or for opening existing content, including published data apps (tableau-content-viewer).
 ---
 
 # Tableau Data App Authoring
 
 Builds a Tableau data app from nothing to published. Walk the stages top to
-bottom — every request follows all five, in order.
+bottom — every new app follows all six, in order.
 
 ```
-Scaffold + finalize  →  Wire datasource*  →  Author (you)  →  Package  →  Publish
+Design  →  Scaffold + finalize  →  Wire datasource*  →  Author (you)  →  Package  →  Publish
 ```
+
+Design comes first: ask the user for the frame (audience, decision, how it's
+seen) and ground it in what the datasource can support, then ask which template
+and which design tokens in one message. A storytelling template also gets a
+story check. The design spec is written down without a separate confirmation
+and kept with the app. See Design the app below.
 
 \* Wiring is a prerequisite to a *working* app: the name-only `scaffold-data-app`
 ships an empty `<datasources/>`, so a scaffolded app reaches no datasource at
@@ -26,13 +32,19 @@ this skill's tooling has run against it.
 
 **Modifying an existing app?** Read every file in its `Resources/.agents/`
 first (unzip a `.twbx` to reach it). Those docs hold the app's spec, design,
-and past decisions; if `README.md` is the only file, none have been written yet.
+and past decisions, including its `Template:` and `Design system:`
+lines in `design.md`; if `README.md` is the only file, none have been written
+yet. Keep its template and look; don't re-offer templates unless the user asks
+to change them (see [Design the app](references/design-flow.md), "When to skip").
+When you change the app, update `design.md` in the same turn, before you
+re-package (see Author `app.js` below).
 
 **Division of labor: you write ALL the code, every stage, always — including
 `app.js`.** The human "vibe codes" by describing what they want (criteria,
 theme, vibe, target insights) — they do not write `app.js` themselves. Read
-the two bundled guides before authoring: [Design a data app](references/design-data-app.md)
-(what to build) and [Build a data app](references/build-data-app.md) (how, using this
+the bundled guides before authoring: [Design the app](references/design-flow.md)
+(settle the frame, template, and spec with the user), [Design a data app](references/design-data-app.md)
+(principles for what to build), and [Build a data app](references/build-data-app.md) (how, using this
 skill's local tools). Only skip authoring `app.js` if the human explicitly says
 they want to write it themselves for this app (rare) — see the exception at
 the end of Author `app.js` below.
@@ -99,11 +111,66 @@ authoring and tell the user exactly which capability is missing and why it
 prevents completion. Do not create an unpublished data app while presenting
 it as completion.
 
+## Design the app
+
+**Do not call `scaffold-data-app` until the steps below are done** (or a skip
+rule in the design flow applied and you said so in one line). Once Preflight
+passes, design every **new** app with the user. **Read
+[Design the app](references/design-flow.md) first.** It has the skip rules, the
+prompts, and how to record the answers. In order:
+
+1. **Frame and ground.** Ask what the conversation hasn't answered, in one
+   message with a suggested answer for each: purpose, audience, the decision,
+   and how it will be seen. Find the datasource, then profile it (metadata and
+   aggregates; never sample rows; confirm sensitive fields). See
+   [Intake and data evidence](references/intake-and-data.md).
+2. **Template and look.** One message, two questions. First, which template:
+   you choose the top one to three from what Frame and ground found, using
+   [routing](references/templates/routing.md), with a reason tied to this data
+   that says who drives. Each template carries a category tag, exploratory (the
+   viewer drives) or storytelling (the author drives), and the tag is one main
+   factor in the choice (see [categories](references/templates/categories.md)).
+   There is no separate category question. Offer combine and no template, and
+   let the user just type a template. Second, which design tokens: the Tableau
+   tokens in light, dark, or both; their own file; or a description in words
+   you turn into tokens. Wait for both answers. The template the user chose is
+   what `scaffold-data-app` receives. See
+   [Design system](references/design-system.md).
+3. **Confirm the story (storytelling templates only).** Confirm the headline and
+   beats against the data ([Confirm the insight](references/insight-checkpoint.md)).
+   Other templates skip this step.
+4. **Design spec.** Settle the questions, controls, and (for what-if) the model
+   from the frame and the data, and map each question to fields and a chart
+   ([Chart selection](references/chart-selection.md),
+   [Layout and interaction](references/layout-and-interaction.md),
+   [Visual system](references/visual-system.md)). **Don't ask for confirmation.**
+   The app is treated as an internal product: say in one line what you are
+   building and go straight to scaffolding. Show the spec and wait only if the
+   user asked to review it first.
+
+The user's own instructions win over any template default. The answers are held
+until the workspace exists, then recorded in `Resources/.agents/design.md` (and
+`insight.md` for a story). That spec, and the tokens in
+`content/src/design-tokens.css`, are packed into the `.twbx` and kept current as
+the app changes.
+
 ## Scaffold and finalize the workspace
 
-Call the `scaffold-data-app` MCP tool with the app name:
+Before scaffolding a new app, the design must be settled (Design the app
+above). If you haven't asked, go back and ask.
 
-> scaffold-data-app({ datappName: "Sales Demo" })
+Call the `scaffold-data-app` MCP tool with the app name and the template the
+user chose:
+
+> scaffold-data-app({ datappName: "Sales Demo", template: "briefing-deck" })
+
+`template` is the canonical key from `Template:` (`general-dashboard`,
+`what-if`, `briefing-deck`, `report`, or `scrollytelling`): never an alias, a
+category name, or the variant. For combined templates send the lead template.
+For no template, omit it. Send it only when the tool's schema lists `template`
+and the key is one of its allowed values; otherwise leave it out and carry on.
+Repeat the same value on every scaffold call. The rules are in
+[Pass the template to the scaffold](references/design-flow.md#pass-the-template-to-the-scaffold).
 
 The preflight must establish that `scaffold-data-app` is callable. If the tool
 is present but the scaffold call fails, report the error and stop. Do not
@@ -120,7 +187,8 @@ past the fetch step the steps are identical:
 
 A `downloadUrl`/`s3URL` link expires about 60 seconds after the call, so
 download it **immediately**, before doing anything else. If the download fails
-with an expired-link error, call `scaffold-data-app` again for a fresh link.
+with an expired-link error, call `scaffold-data-app` again, with the same
+`datappName` and `template`, for a fresh link.
 
 The result also carries:
 
@@ -248,7 +316,7 @@ four edits atomically and hard-fails rather than emitting a half-wired workbook.
 
 **More than one datasource:** wire them all in **one run** — the script fills
 the empty anchors once, so it can't add another datasource to an already-wired
-`.twb` (re-scaffold instead). It lists every datasource on the app's sheet,
+`.twb` (re-scaffold instead, with the same `template`). It lists every datasource on the app's sheet,
 which is required: the server only connects datasources listed there, so a
 datasource placed only on some other sheet fails at query time. Don't move
 datasources onto separate sheets afterward.
@@ -260,7 +328,7 @@ datasources onto separate sheets afterward.
    Reuse an existing workbook's datasource below — it gets you here, then
    continues at step 2.)
 2. **Write a descriptor** listing *only the fields the app will query* (name +
-   datatype + role). One datasource:
+   datatype + role): the field list in the design spec. One datasource:
 
    ```bash
    cat > "$WORK/descriptor.json" <<'DS_JSON'
@@ -301,7 +369,7 @@ datasources onto separate sheets afterward.
    python3 "$SKILL_DIR/scripts/wire_datasource.py" "<App Name>/<App Name>.twb" "$WORK/descriptor.json"
    ```
 
-The script hard-fails if the `.twb` is already wired (re-scaffold, keep your `app.js`),
+The script hard-fails if the `.twb` is already wired (re-scaffold with the same `template`, keep your `app.js`),
 if an anchor is missing (template drifted),
 if any empty `<datasources />` survives, if a join key is missing from where the server
 reads it (including the host sheet's view listing every datasource), or
@@ -375,27 +443,55 @@ fallback.** The human vibe-codes: they describe what they want (criteria,
 theme, target insights, audience) and you turn that into the actual
 `ds.queryAsync(...)` → chart implementation.
 
-Read [Design a data app](references/design-data-app.md) (what to build) and
+Author from the design spec. With a template (any key but `none`),
+read before writing code, in this order (see
+[Design the app](references/design-flow.md), "Reading order when authoring"):
+the template's spec under `references/templates/`, `Resources/.agents/insight.md`
+for a story, [Design system](references/design-system.md) (and wire the tokens
+into the workspace as it says, unless `Design system:` is `none`),
+[Chart selection](references/chart-selection.md),
+[Layout and interaction](references/layout-and-interaction.md),
+[Data binding](references/data-binding.md), and
 [Build a data app](references/build-data-app.md) (how — introspect the
-datasource, design the chart, edit `content/src/app.js`, follow the sandbox
-rules in its `AUTHOR YOUR APP HERE` comment) and follow that workflow; it is
-not restated here. There is no local preview — the visual review happens live
-in Tableau, after publish.
+datasource, edit `content/src/app.js`, follow the sandbox rules in its
+`AUTHOR YOUR APP HERE` comment). [Design a data app](references/design-data-app.md)
+still applies for its principles; where it differs from the template, chart
+selection, or the tokens, those win. With no template, follow Design a data app
+and Build a data app, and still wire the tokens unless `Design system:` is
+`none`. None of this is restated here. There is no local preview — the visual
+review happens live in Tableau, after publish.
 
-**Record context in `Resources/.agents/`** when it would help whoever edits the
-app next: `spec.md` (what it does, for whom), `design.md` (datasources, queries,
-chart choices), `memories.md` (decisions, gotchas, the user's preferences).
-Update them when you change the app. Follow the folder's `README.md`: no
-secrets, tokens, or personal data (anyone who can download the workbook can
-read them), and never put these docs under `Packages/<id>/content/`.
+Before packaging, reconcile at least three headline numbers in the app against
+a `query-datasource` result and tell the user both values. A number that comes
+from the data is never typed in.
+
+**Record the design in `Resources/.agents/`.** `design.md` is the design spec
+and is always written for a new app: the `Template:`, `Variant:`,
+`Combined with:`, `Design system:`, `Tokens source:`, and `Theme:` lines from
+[Design the app](references/design-flow.md), then the audience, datasources,
+fields, queries, chart choices, controls, and assumptions. Also keep `spec.md`
+(what it does, for whom), `insight.md` (the confirmed story, for a storytelling
+template), and `memories.md` (decisions, gotchas, the user's preferences) when
+they help whoever edits the app next. They are packed into the `.twbx`, and the
+look travels as `content/src/design-tokens.css`.
+
+**Keep the design spec current.** Whenever you change the app (template,
+regions, questions, fields, charts, controls, datasources, origins, or the look),
+update `design.md`, and `insight.md` or `spec.md` if they are affected, in the
+same turn and before you re-package. A change to the look also edits
+`design-tokens.css` and the `Tokens source:` and `Theme:` lines. Follow the
+folder's `README.md`: no secrets, tokens, or personal data (anyone who can
+download the workbook can read them), and never put these docs under
+`Packages/<id>/content/`.
 
 **Exception — the human wants to write `app.js` themselves:** only skip
 authoring if the human explicitly says they want to write `app.js` themselves
 for this app — an override of the default, not the norm. Stop and hand off:
 tell them the workspace path
 (`Packages/com.tableau.mcp.<slug>/content/src/app.js`) and point them at
-[Design a data app](references/design-data-app.md) and
-[Build a data app](references/build-data-app.md) as their own reference.
+[Design a data app](references/design-data-app.md),
+[Build a data app](references/build-data-app.md), and the design
+spec as their own reference.
 Resume at Package into a .twbx once they say it's authored.
 
 ## Add external origins (any time)
@@ -407,7 +503,7 @@ allowlisting, origin format, CORS) live in
 [Calling external APIs](references/external-apis.md).
 
 1. **Get a fresh site allow-list.** Call `scaffold-data-app` again with the
-   app's name and use only its `allowedOrigins`; ignore the zip and plan. The
+   app's name and the same `template` (from `design.md`), and use only its `allowedOrigins`; ignore the zip and plan. The
    list from the start of the session may be stale. Save it:
 
    ```bash
@@ -443,6 +539,11 @@ at the **archive root** — never nested inside the `<App Name>/` folder. Nestin
 is the #1 cause of `NativeException: An unexpected error occurred opening the
 packaged workbook` and `PackageValidationException: Package directory contains no
 extension .trex files under extensions/`.
+
+**Before packaging, bring the design spec up to date.** Read
+`Resources/.agents/design.md` against what the app now does and fix any
+difference (see Author `app.js`, Keep the design spec current). The package
+carries it, so a stale spec misleads the next person to edit the app.
 
 Package with `scripts/package_twbx.py`. It hard-fails with a `✗` message if
 the workspace isn't packageable; fix what it reports rather than zipping by
@@ -533,7 +634,8 @@ constraints:
 
 - **One run, all at once.** List every datasource in the descriptor's
   `datasources` array, primary first. The script refuses an already-wired
-  `.twb`, so adding a datasource later means re-scaffolding, copying
+  `.twb`, so adding a datasource later means re-scaffolding (with the same
+  `template`), copying
   `content/src/app.js` into the new workspace, and wiring the full set again.
 - **What gets wired.** Each datasource gets its own root `<datasource>` and its
   own `sqlproxy.<hash>` join key (unique across the set), and all of them are
@@ -582,6 +684,23 @@ package-relative `fetch()`.
 
 ## Non-negotiable limits
 
+- Don't call `scaffold-data-app` for a new app before the design is settled
+  (Design the app). Describing what the app should show is not naming a
+  template, so offer templates anyway.
+- Don't ask the user to confirm the design spec by default: the app is treated
+  as an internal product, and the only design stops are the Step 2 questions,
+  the story check for a storytelling template, and a what-if with no model.
+- Don't package a changed app without updating `Resources/.agents/design.md`.
+- Don't send anything but an exact template key as `template`: no alias, no
+  category (`exploratory`, `storytelling`), no variant. Send it only when the
+  tool's schema accepts it, and send the same value on every scaffold call for
+  the app. Don't ask the user a separate category question.
+- Don't put raw colors in app CSS or JS where a design token exists. Use the
+  names in [Design system](references/design-system.md), and only names listed
+  there. The tokens live in `content/src/design-tokens.css`, whether they are
+  Tableau's, generated from a description, or mapped from the user's file.
+- Combine templates only as the user chose, and say what the viewer meets where
+  they join. Don't offer `insight-chart`, `infographic`, or `animated`.
 - Don't zip the `.twbx` freehand. Use `scripts/package_twbx.py` — it keeps
   `.twb`, `Packages/`, and any `Data/`/`Resources/.agents/` at the archive root, never
   nested under `<App Name>/`.
