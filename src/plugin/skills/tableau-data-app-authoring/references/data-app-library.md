@@ -1,7 +1,7 @@
 # The data app library (prototype)
 
-The scaffold ships a small library as two ES modules: `content/src/data-app.js` (the core, which
-knows no host) and `content/src/data-app-tableau.js` (the Tableau adapter, which imports the core).
+The scaffold ships a small library as two ES modules: `content/libs/data-app.js` (the core, which
+knows no host) and `content/libs/data-app-tableau.js` (the Tableau adapter, which imports the core).
 It takes the query plumbing out of `app.js`:
 
 - **Manifest.** You declare the app's **state keys** (the user's selections and other view state)
@@ -22,12 +22,15 @@ way of something the app needs, fall back to `ds.queryAsync(query)` for that par
 (`<script type="module">`). Keep both tags, and keep `app.js` a module: it imports the library.
 
 ```
-src/tableau.extensions.1.latest.min.js   Extensions API (global tableau), loaded by index.html
+libs/tableau.extensions.1.latest.min.js  Extensions API (global tableau), loaded by index.html
+libs/data-app-tableau.js                 imported by app.js -- don't edit
+libs/data-app.js                         imported by data-app-tableau.js -- don't edit
 src/app.js                               you author this; ES module, loaded by index.html
-src/data-app-tableau.js                  imported by app.js -- don't edit
-src/data-app.js                          imported by data-app-tableau.js -- don't edit
 app-manifest.json                        you author this; fetched by the library
 ```
+
+`libs/` holds code you don't edit, including any third-party library you add; `src/` holds only
+the app's own code.
 
 `app-manifest.json` sits next to `index.html` and must be plain JSON (no comments, no trailing
 commas). `createDataApp()` with no `manifest` argument fetches it, and other tools read the
@@ -38,7 +41,7 @@ same file.
 `datasourceId` is the datasource's caption from the `wire_datasource.py` descriptor.
 `filters` holds reusable filter fragments, referenced from queries with
 `{ "$ref": "#/filters/<name>" }`.
-`sdkVersion` is the version in the header of the vendored `src/data-app.js`; keep the scaffold's value.
+`sdkVersion` is the version in the header of the vendored `libs/data-app.js`; keep the scaffold's value.
 
 ```json
 {
@@ -191,7 +194,7 @@ Keep the starter's `renderError`. Replace the datasource and `queryAsync` plumbi
 Modules are strict and scoped already, so the starter's IIFE wrapper is optional:
 
 ```js
-import { createDataApp } from './data-app-tableau.js';
+import { createDataApp } from '../libs/data-app-tableau.js';
 
 var root = document.getElementById('app');
 

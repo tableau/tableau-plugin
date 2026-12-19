@@ -335,9 +335,10 @@ def test_warns_about_runtime_problems(tmp_path):
 
 def test_relative_fetch_is_quiet_in_a_package_with_the_data_app_library(tmp_path):
     workspace = make_workspace(tmp_path)
-    src = workspace / PACKAGE / 'content' / 'src'
-    (src / 'data-app-tableau.js').write_text('export const hbiDialect = {};\n')
-    (src / 'app.js').write_text("fetch('app-manifest.json');\n")
+    content = workspace / PACKAGE / 'content'
+    (content / 'libs').mkdir()
+    (content / 'libs' / 'data-app-tableau.js').write_text('export const hbiDialect = {};\n')
+    (content / 'src' / 'app.js').write_text("fetch('app-manifest.json');\n")
 
     result = run_package(str(workspace))
 

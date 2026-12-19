@@ -1,4 +1,4 @@
-// Shared by explain_queries.mjs and check_app.mjs: finds a data app's content/ and loads its vendored library.
+// Shared by explain_queries.mjs and check_app.mjs: finds a data app's content/ and loads the library from content/libs/.
 
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,7 +28,7 @@ export async function loadWorkspace(workspace) {
   process.on('exit', () => rmSync(modules, { recursive: true, force: true }));
   writeFileSync(join(modules, 'package.json'), '{"type":"module"}');
   for (const file of ['data-app.js', 'data-app-tableau.js']) {
-    const path = join(content, 'src', file);
+    const path = join(content, 'libs', file);
     if (!existsSync(path)) die(`missing ${path}`);
     copyFileSync(path, join(modules, file));
   }

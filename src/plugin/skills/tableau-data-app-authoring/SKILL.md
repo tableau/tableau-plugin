@@ -133,7 +133,7 @@ The result also carries:
   the data app library; `legacy` (servers that don't support it yet) has no
   library, no `app-manifest.json`, and a classic-script `app.js`. If the field
   is absent, treat the workspace as `sdk` only when
-  `content/src/data-app-tableau.js` exists after unzipping.
+  `content/libs/data-app-tableau.js` exists after unzipping.
 
 - `allowedOrigins: string[]` — the external origins the site lets data apps
   reach. May be empty, in which case the app can't fetch any external origin.
@@ -201,12 +201,12 @@ At the end of this stage you have a finalized workspace directory:
     extensions/data-app.trex
     content/index.html
     content/app-manifest.json     <- sdk only: state keys + named queries (fetched by the library)
-    content/src/app.js      ← the authoring surface
+    content/src/app.js      ← the authoring surface (src/ holds only code you write)
     content/src/styles.css
-    content/src/data-app.js               <- sdk only: data app library (ES module); don't edit
-    content/src/data-app-tableau.js       <- sdk only: its Tableau adapter; don't edit
-    content/src/tableau.extensions.1.latest.min.js
-    content/libs/                         <- create for third-party libraries (d3, ...); not checked
+    content/libs/data-app.js              <- sdk only: data app library (ES module); don't edit
+    content/libs/data-app-tableau.js      <- sdk only: its Tableau adapter; don't edit
+    content/libs/tableau.extensions.1.latest.min.js   <- in src/ if the result has no `template`
+                                          (add third-party libraries such as d3 to libs/ too)
   Data/.gitkeep             ← placeholder; embedded datasource files go here
   Resources/.agents/README.md   ← which agent docs travel with the workbook
 ```
@@ -657,7 +657,7 @@ package-relative `fetch()`.
   before authoring.
 - Don't guess `repositoryId`. It's the datasource's `contentUrl` from
   `list-datasources`, not its name or LUID; a wrong one fails at publish.
-- (`sdk`) Don't edit or remove `content/src/data-app.js` or `data-app-tableau.js`. Keep
+- (`sdk`) Don't edit or remove `content/libs/data-app.js` or `data-app-tableau.js`. Keep
   `content/app-manifest.json` plain JSON and let `createDataApp()` fetch it;
   don't turn it into a `.js` file or a `<script>`.
 - Don't hand off `app.js` to the human unprompted. Authoring `app.js` yourself

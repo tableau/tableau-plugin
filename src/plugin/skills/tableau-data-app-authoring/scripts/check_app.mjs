@@ -12,7 +12,6 @@ import { join, relative } from 'node:path';
 import { parse } from './vendor/acorn.mjs';
 import { describe, die, loadWorkspace } from './workspace.mjs';
 
-const VENDORED = /^(data-app|data-app-tableau|tableau\.extensions\..*)\.js$/;
 const NOT_LITERAL = Symbol('not literal');
 
 const workspace = process.argv[2];
@@ -41,7 +40,7 @@ function sourceFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return sourceFiles(path);
-    return /\.m?js$/.test(name) && !VENDORED.test(name) ? [path] : [];
+    return /\.m?js$/.test(name) ? [path] : [];
   });
 }
 

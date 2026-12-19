@@ -168,7 +168,7 @@ def preflight(workspace, entries):
             by_package.setdefault(parts[1], []).append((path, parts))
     for pkg, files in sorted(by_package.items()):
         declared = requested_origins(os.path.join(workspace, 'Packages', pkg))
-        legacy = not os.path.isfile(os.path.join(workspace, 'Packages', pkg, 'content', 'src', 'data-app-tableau.js'))
+        legacy = not os.path.isfile(os.path.join(workspace, 'Packages', pkg, 'content', 'libs', 'data-app-tableau.js'))
         undeclared, relative_fetch, secrets = {}, [], []
         for path, parts in files:
             name, rel = parts[-1], '/'.join(parts[1:])

@@ -98,9 +98,10 @@ locally, no CDN** (mirroring how `tableau.extensions.1.latest.min.js` is already
 before `app.js`); prefer 2D (SVG/Canvas/DOM) over WebGL; use safe DOM APIs
 (`textContent` / `createElement`), never `innerHTML` with live values.
 
-**Third-party libraries go in `content/libs/`** (e.g. `content/libs/d3.v7.min.js`), loaded from
-`index.html` with `<script src="libs/...">` before `app.js`. Keep `content/src/` for code you
-write: `check_app.mjs` parses everything there and warns about `*.min.js` files it finds.
+**Third-party libraries go in `content/libs/`** (e.g. `content/libs/d3.v7.min.js`), next to the
+vendored Extensions API and data app library, loaded from `index.html` with
+`<script src="libs/...">` before `app.js`. Keep `content/src/` for code you write: `check_app.mjs`
+parses everything there and warns about `*.min.js` files it finds.
 
 **Package hosting.** Only web assets under the package's `content/` folder are served. Files at
 the package root still go into the `.twbx` but 404 at runtime; hidden files are never packaged.

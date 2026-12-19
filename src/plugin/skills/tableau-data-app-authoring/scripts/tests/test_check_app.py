@@ -36,8 +36,10 @@ def make_workspace(tmp_path, app_js, manifest=MANIFEST):
     src = workspace / 'Packages' / 'com.example.demo' / 'content' / 'src'
     src.mkdir(parents=True)
     (src.parent / 'app-manifest.json').write_text(json.dumps(manifest))
-    (src / 'data-app.js').write_text(STUB_LIBRARY)
-    (src / 'data-app-tableau.js').write_text('export const hbiDialect = {};')
+    libs = src.parent / 'libs'
+    libs.mkdir()
+    (libs / 'data-app.js').write_text(STUB_LIBRARY)
+    (libs / 'data-app-tableau.js').write_text('export const hbiDialect = {};')
     (src / 'app.js').write_text(app_js)
     return workspace
 
@@ -48,7 +50,7 @@ def run_check(workspace):
 
 def test_passes_an_app_that_matches_its_manifest(tmp_path):
     app = """
-import { createDataApp } from './data-app-tableau.js';
+import { createDataApp } from '../libs/data-app-tableau.js';
 const app = await createDataApp();
 app.view('map').render(({ byState }) => draw(byState.data), { onError: show });
 await app.query('tip').run({ overrides: { hoveredState: 'Ohio' } });
@@ -119,7 +121,7 @@ def test_fails_on_a_syntax_error_or_a_bad_manifest(tmp_path):
 
 
 def test_fails_when_an_app_never_signals_ready(tmp_path):
-    app = "import { createDataApp } from './data-app-tableau.js';\nconst app = await createDataApp();\napp.view('map').render(() => {});\n"
+    app = "import { createDataApp } from '../libs/data-app-tableau.js';\nconst app = await createDataApp();\napp.view('map').render(() => {});\n"
     result = run_check(make_workspace(tmp_path, app))
     assert result.returncode == 1
     assert result.stdout.startswith('Packages/com.example.demo/content/src/app.js:1:1 error the app never signals ready')
@@ -177,9 +179,7 @@ def test_warns_about_minified_libraries_in_src_without_parsing_them(tmp_path):
     workspace = make_workspace(tmp_path, "const app = await createDataApp();\napp.ready();\n")
     src = workspace / 'Packages' / 'com.example.demo' / 'content' / 'src'
     (src / 'd3.v7.min.js').write_text('this is not javascript (')
-    libs = src.parent / 'libs'
-    libs.mkdir()
-    (libs / 'chart.min.js').write_text('this is not javascript (')
+    (src.parent / 'libs' / 'chart.min.js').write_text('this is not javascript (')
     result = run_check(workspace)
     assert result.returncode == 0, result.stdout
     assert result.stdout.splitlines() == [
