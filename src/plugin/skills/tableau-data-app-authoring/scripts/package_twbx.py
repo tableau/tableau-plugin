@@ -19,8 +19,9 @@ anything but one space-separated string (Tableau silently ignores other shapes).
 
 Warns (never fails) about things that break or leak at runtime: external origins
 referenced in content/ but not declared with declare_origins.py, fetch() of
-package-relative paths (fails in the null-origin sandbox), and secret-looking
-keys in any file that gets packaged (hidden files are skipped, so never shipped).
+package-relative paths in a legacy package (no data app library; its server may
+not send CORS headers for package files), and secret-looking keys in any file that
+gets packaged (hidden files are skipped, so never shipped).
 In minified or bundled files, only origins used as a request target (fetch,
 src/href, url(), import, WebSocket, ...) or written as a bare origin string (an
 API base URL) count, so library doc links in a React or esbuild bundle don't
@@ -167,6 +168,7 @@ def preflight(workspace, entries):
             by_package.setdefault(parts[1], []).append((path, parts))
     for pkg, files in sorted(by_package.items()):
         declared = requested_origins(os.path.join(workspace, 'Packages', pkg))
+        legacy = not os.path.isfile(os.path.join(workspace, 'Packages', pkg, 'content', 'src', 'data-app-tableau.js'))
         undeclared, relative_fetch, secrets = {}, [], []
         for path, parts in files:
             name, rel = parts[-1], '/'.join(parts[1:])
@@ -189,7 +191,7 @@ def preflight(workspace, entries):
                 origin = origin.lower()
                 if origin not in declared and origin not in NON_NETWORK_ORIGINS:
                     undeclared.setdefault(origin, rel)
-            if RELATIVE_FETCH.search(text):
+            if legacy and RELATIVE_FETCH.search(text):
                 relative_fetch.append(rel)
         if undeclared:
             warn(f'{pkg}: content references origins not in requestedOrigins: ' +
@@ -197,8 +199,9 @@ def preflight(workspace, entries):
                  '. Requests, images, scripts, or styles from them are blocked by the CSP unless declared '
                  'with declare_origins.py (plain links that only navigate are fine).')
         if relative_fetch:
-            warn(f'{pkg}: fetch() of a package-relative path in {", ".join(relative_fetch)} fails in the '
-                 'sandbox (null origin, no CORS). Ship data/config as a .js file loaded with <script src>.')
+            warn(f'{pkg}: fetch() of a package-relative path in {", ".join(relative_fetch)} may fail in a '
+                 'legacy data app (servers without the data app library send no CORS headers for package '
+                 'files). Ship data/config as a .js file loaded with <script src>.')
         if secrets:
             warn(f'{pkg}: secret-looking keys in {", ".join(secrets)}. Anyone who can open or download '
                  'the workbook can read them; see Security best practices in SKILL.md.')

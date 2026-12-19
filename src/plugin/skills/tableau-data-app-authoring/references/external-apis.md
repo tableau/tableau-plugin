@@ -44,9 +44,11 @@ origin exactly against the site list.
 The extension's origin is `null`, so every external request is cross-origin. Allowlisting only
 gets the request past the CSP; the API must also answer with `Access-Control-Allow-Origin: *`
 (or echo `null`). APIs that only allow specific origins, or send no CORS headers, can't be called
-from a data app no matter what is allowlisted. The same goes for the package's own files:
-`fetch()` of anything in `content/` is cross-origin and fails, because the package host sends no
-CORS headers. `<script src>` and `<link>` still load. Check an API with:
+from a data app no matter what is allowlisted. The package's own files are cross-origin too. On
+servers that support the data app library (`sdk` template), the package host sends
+`Access-Control-Allow-Origin: *`, so a relative `fetch()` of anything in `content/` works. With the
+`legacy` template, assume it doesn't: `fetch()` of package files may fail, while `<script src>` and
+`<link>` still load. Check an API with:
 
 ```bash
 curl -sI -X OPTIONS -H 'Origin: null' -H 'Access-Control-Request-Method: GET' https://api.example.com/<path> | grep -i access-control

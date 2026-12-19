@@ -35,7 +35,12 @@ the two bundled guides before authoring: [Design a data app](references/design-d
 (what to build) and [Build a data app](references/build-data-app.md) (how, using this
 skill's local tools). Only skip authoring `app.js` if the human explicitly says
 they want to write it themselves for this app (rare) — see the exception at
-the end of Author `app.js` below.
+the end of Author `app.js` below. When the scaffold result's `template` is
+`sdk`, build on the bundled data app library (`data-app.js` and
+`data-app-tableau.js`): read [The data app library](references/data-app-library.md)
+before writing `app-manifest.json` or `app.js`. When it is `legacy`, the server
+doesn't support the library yet: write `app.js` against the Extensions API
+directly (see Author `app.js` below).
 
 **External APIs can come up at any point.** If the user asks for a
 third-party API, remote images, or any other outside host, whether at the
@@ -124,6 +129,12 @@ with an expired-link error, call `scaffold-data-app` again for a fresh link.
 
 The result also carries:
 
+- `template: "sdk" | "legacy"` — which starter the zip holds. `sdk` includes
+  the data app library; `legacy` (servers that don't support it yet) has no
+  library, no `app-manifest.json`, and a classic-script `app.js`. If the field
+  is absent, treat the workspace as `sdk` only when
+  `content/src/data-app-tableau.js` exists after unzipping.
+
 - `allowedOrigins: string[]` — the external origins the site lets data apps
   reach. May be empty, in which case the app can't fetch any external origin.
 - `requestedOrigins` — which file declares the origins the app requests
@@ -189,9 +200,13 @@ At the end of this stage you have a finalized workspace directory:
     manifest.json           ← requestedOrigins lives here
     extensions/data-app.trex
     content/index.html
+    content/app-manifest.json     <- sdk only: state keys + named queries (fetched by the library)
     content/src/app.js      ← the authoring surface
     content/src/styles.css
+    content/src/data-app.js               <- sdk only: data app library (ES module); don't edit
+    content/src/data-app-tableau.js       <- sdk only: its Tableau adapter; don't edit
     content/src/tableau.extensions.1.latest.min.js
+    content/libs/                         <- create for third-party libraries (d3, ...); not checked
   Data/.gitkeep             ← placeholder; embedded datasource files go here
   Resources/.agents/README.md   ← which agent docs travel with the workbook
 ```
@@ -375,12 +390,50 @@ fallback.** The human vibe-codes: they describe what they want (criteria,
 theme, target insights, audience) and you turn that into the actual
 `ds.queryAsync(...)` → chart implementation.
 
-Read [Design a data app](references/design-data-app.md) (what to build) and
+Read [Design a data app](references/design-data-app.md) (what to build),
 [Build a data app](references/build-data-app.md) (how — introspect the
-datasource, design the chart, edit `content/src/app.js`, follow the sandbox
-rules in its `AUTHOR YOUR APP HERE` comment) and follow that workflow; it is
-not restated here. There is no local preview — the visual review happens live
-in Tableau, after publish.
+datasource, design the chart, follow the sandbox rules in the `AUTHOR YOUR APP
+HERE` comment of `content/src/app.js`) and
+[The data app library](references/data-app-library.md) (the manifest and the
+`app.js` pattern; `sdk` only), and follow that workflow; it is not restated here.
+
+Branch on the scaffold result's `template`:
+
+**`legacy`:** authoring is one file, `content/src/app.js`, a classic script
+(not a module). Follow "Without the library" in
+[Build a data app](references/build-data-app.md): build VDS queries, call
+`ds.queryAsync(query)` inside the `AUTHOR YOUR APP HERE` block, and render the
+rows. Don't add `app-manifest.json`, `data-app.js` or `data-app-tableau.js`,
+don't import `createDataApp`, and don't switch `index.html` to
+`type="module"`; the server can't run them. `check_app.mjs` and
+`explain_queries.mjs` need a manifest, so skip them and preview each query with
+`query-datasource` instead.
+
+**`sdk`:** with the library, authoring is two files:
+
+1. **`content/app-manifest.json`** -- the app's state keys, named queries and
+   one view per visual.
+   Each `datasources[].datasourceId` is that datasource's `caption`
+   from the `wire_datasource.py` descriptor.
+2. **`content/src/app.js`** -- an ES module calling `createDataApp(...)`,
+   controls that write `app.state`, an `app.view(id).render` renderer per view, and
+   `app.reportReadyWhenSettled()` (or `app.ready()` once the screen is current).
+
+Then check the app locally (requires `node`) and preview each expanded
+query's rows with `query-datasource`:
+
+```bash
+node "$SKILL_DIR/scripts/check_app.mjs" "<App Name>"
+node "$SKILL_DIR/scripts/explain_queries.mjs" "<App Name>" [--state '<json>']
+```
+
+`check_app.mjs` compares the code in `content/src/` with the manifest: view,
+query and datasource ids, state keys and literal state values, the results
+each `render` callback destructures, and that the app calls
+`app.reportReadyWhenSettled()` or `app.ready()`. Snapshots and load timing
+depend on that signal; if unsure, call `app.reportReadyWhenSettled()`. It prints `<file>:<line>:<col>` per
+finding. Fix every error either script reports before packaging. There is no local preview of the
+rendered app — the visual review happens live in Tableau, after publish.
 
 **Record context in `Resources/.agents/`** when it would help whoever edits the
 app next: `spec.md` (what it does, for whom), `design.md` (datasources, queries,
@@ -459,8 +512,8 @@ never packed.
 It writes `<App Name>.twbx` next to the workspace dir (pass a second arg to
 override), overwriting any existing file, and prints the path for Publish.
 It also prints `⚠` warnings for problems that only show up at runtime:
-undeclared external origins, package-relative `fetch()`, and secret-looking
-keys. They don't stop packaging, but fix them or tell the user
+undeclared external origins, package-relative `fetch()` in a `legacy` package, and
+secret-looking keys. They don't stop packaging, but fix them or tell the user
 about them before publishing.
 
 > The template these workspaces come from is already publish-valid (`.twb`
@@ -544,8 +597,10 @@ constraints:
   each be unique across the set, or the script hard-fails. Captions matter
   most: they are how `app.js` finds each datasource.
 - **Find by name in `app.js`, never by position.** `getAllDataSourcesAsync()`
-  doesn't return datasources in wiring order. The starter's `pickDataSource()`
-  takes `list[0]`, so a multi-datasource app must replace it with a lookup by
+  doesn't return datasources in wiring order. With the library, declare one
+  `datasources[]` entry per wired datasource, each with its caption as
+  `datasourceId`. Without it, the starter's `findDataSource()` takes
+  `list[0]`, so a multi-datasource app must replace it with a lookup by
   `ds.name` (the caption).
 - **No blending or joins.** Query each datasource separately with its own
   `queryAsync()` and combine the rows in `app.js`. Don't add blend or
@@ -557,7 +612,7 @@ Read [Calling external APIs](references/external-apis.md) before building
 anything that leaves the package: it covers what the sandbox blocks no matter
 what, allowlisting, CORS, and how to debug a blocked call. What the package
 host serves is in [Build a data app](references/build-data-app.md), Sandbox and
-lifecycle rules. `package_twbx.py` warns about undeclared origins and
+lifecycle rules. `package_twbx.py` warns about undeclared origins and, for `legacy` packages,
 package-relative `fetch()`.
 
 ## Security best practices
@@ -602,6 +657,9 @@ package-relative `fetch()`.
   before authoring.
 - Don't guess `repositoryId`. It's the datasource's `contentUrl` from
   `list-datasources`, not its name or LUID; a wrong one fails at publish.
+- (`sdk`) Don't edit or remove `content/src/data-app.js` or `data-app-tableau.js`. Keep
+  `content/app-manifest.json` plain JSON and let `createDataApp()` fetch it;
+  don't turn it into a `.js` file or a `<script>`.
 - Don't hand off `app.js` to the human unprompted. Authoring `app.js` yourself
   is the fixed default — always write it from the human's stated
   criteria/vibe. Only hand off when the human explicitly says they want to

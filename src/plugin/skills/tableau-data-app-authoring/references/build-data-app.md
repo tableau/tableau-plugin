@@ -69,8 +69,15 @@ packed into the `.twbx` and is current only as of packaging. Two consequences:
 
 ## Author `app.js`
 
-There is no upsert tool — **edit the file on disk.** Inside the `AUTHOR YOUR APP HERE` block, replace
-the `renderStarter(...)` call with the real flow:
+There is no upsert tool — **edit the files on disk.** When the scaffold result's `template` is
+`sdk`, build on the bundled data app library: declare state keys, named queries and views in
+`content/app-manifest.json`, then render each view in `app.js`. [data-app-library.md](data-app-library.md) has the manifest format, the `app.js`
+pattern, and `scripts/explain_queries.mjs` for checking the manifest locally. Use the expanded
+queries it prints in the `query-datasource` previews of step 3.
+
+Without the library (`template` is `legacy`, the user asked for raw `queryAsync`, or for one-off
+queries), inside the
+`AUTHOR YOUR APP HERE` block, replace the `renderStarter(...)` call with the real flow:
 
 - Build a VDS query (fields + optional filters/aggregations) and call `ds.queryAsync(query)`.
 - Read rows with the provided `extractData()` helper (returns `result.data`); match columns by field
@@ -91,13 +98,19 @@ locally, no CDN** (mirroring how `tableau.extensions.1.latest.min.js` is already
 before `app.js`); prefer 2D (SVG/Canvas/DOM) over WebGL; use safe DOM APIs
 (`textContent` / `createElement`), never `innerHTML` with live values.
 
+**Third-party libraries go in `content/libs/`** (e.g. `content/libs/d3.v7.min.js`), loaded from
+`index.html` with `<script src="libs/...">` before `app.js`. Keep `content/src/` for code you
+write: `check_app.mjs` parses everything there and warns about `*.min.js` files it finds.
+
 **Package hosting.** Only web assets under the package's `content/` folder are served. Files at
 the package root still go into the `.twbx` but 404 at runtime; hidden files are never packaged.
-`fetch()` of package files also fails (see [external-apis.md](external-apis.md), Origin `null`
-and CORS), and `package_twbx.py` warns about it. Don't ship data in the package:
-publish it as a Tableau datasource and query it, so it refreshes and row-level security and user
-filters apply. Small static config can be a `.js` file that sets a global, loaded with
-`<script src>` before `app.js`.
+With the library (`sdk`), package files can be read with a relative `fetch()` (the package host
+sends `Access-Control-Allow-Origin: *`); that is how the library loads `app-manifest.json`. With
+`legacy`, assume the server may not send that header: don't `fetch()` package files, and
+`package_twbx.py` warns if you do. Don't ship data in the package: publish it as a Tableau
+datasource and query it, so it refreshes and row-level security and user filters apply. Small
+static config can be a `.json` file next to `index.html` (`sdk`), or a `.js` file that sets a
+global, loaded with `<script src>` before `app.js` (either template).
 
 **External origins.** Rules: [external-apis.md](external-apis.md). Declare origins with
 `scripts/declare_origins.py` (SKILL.md, Add external origins).

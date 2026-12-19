@@ -328,9 +328,21 @@ def test_warns_about_runtime_problems(tmp_path):
     # Hidden files are never packaged, so they're neither shipped nor flagged.
     assert f'{PACKAGE}/content/.env' not in names(result.stdout.strip())
     assert '.env' not in result.stderr
-    assert 'package-relative path' in result.stderr
+    assert 'package-relative path in com.tableau.mcp.sales-demo/content/src/app.js' in result.stderr
     assert 'secret-looking keys in com.tableau.mcp.sales-demo/content/src/config.js' in result.stderr
     assert 'abcdef0123456789' not in result.stderr
+
+
+def test_relative_fetch_is_quiet_in_a_package_with_the_data_app_library(tmp_path):
+    workspace = make_workspace(tmp_path)
+    src = workspace / PACKAGE / 'content' / 'src'
+    (src / 'data-app-tableau.js').write_text('export const hbiDialect = {};\n')
+    (src / 'app.js').write_text("fetch('app-manifest.json');\n")
+
+    result = run_package(str(workspace))
+
+    assert result.returncode == 0, result.stderr
+    assert 'package-relative path' not in result.stderr
 
 
 def test_template_literal_fetch_and_placeholder_values_stay_quiet(tmp_path):
