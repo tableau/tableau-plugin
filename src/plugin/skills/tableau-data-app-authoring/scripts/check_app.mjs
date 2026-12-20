@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Checks a data app's code against its app-manifest.json before publishing: the literal view ids, query ids,
 // datasource ids, state keys and state values passed to the library, the results a render callback reads, and that
-// the app signals ready. Parses only content/src/; third-party libraries belong in content/libs/.
+// the app signals ready. Also checks that each manifest datasourceId names a datasource in the workspace's .twb.
+// Parses only content/src/; third-party libraries belong in content/libs/.
 //
 // Usage: node check_app.mjs <workspace dir>
 // Prints one line per finding as <file>:<line>:<col> <error|warning> <message>.
@@ -34,6 +35,25 @@ let createdIn;
 function list(values) {
   const all = [...values];
   return all.length ? all.join(', ') : 'none';
+}
+
+function xmlAttr(tag, key) {
+  const m = tag.match(new RegExp(`\\s${key}=(?:'([^']*)'|"([^"]*)")`));
+  if (!m) return undefined;
+  const entities = { apos: "'", quot: '"', lt: '<', gt: '>', amp: '&' };
+  return (m[1] ?? m[2]).replace(/&(apos|quot|lt|gt|amp);/g, (_, e) => entities[e]);
+}
+
+// Maps each datasource name in the workspace's .twb to its caption; undefined when there isn't exactly one .twb.
+function twbDatasources(dir) {
+  const twbs = readdirSync(dir).filter((name) => name.endsWith('.twb'));
+  if (twbs.length !== 1) return undefined;
+  const names = new Map();
+  for (const [tag] of readFileSync(join(dir, twbs[0]), 'utf8').matchAll(/<datasource\s[^>]*>/g)) {
+    const name = xmlAttr(tag, 'name');
+    if (name && name !== 'Parameters') names.set(name, xmlAttr(tag, 'caption'));
+  }
+  return { file: twbs[0], names };
 }
 
 function sourceFiles(dir) {
@@ -295,6 +315,24 @@ for (const path of files) {
   }
   const where = relative(workspace, path);
   findings.push({ where: `${where}:1:1`, file: where, line: 0, level: 'warning', message: 'looks like a third-party library; move it to content/libs/ (not checked)' });
+}
+const twb = twbDatasources(workspace);
+if (twb) {
+  const manifestFile = relative(workspace, join(content, 'app-manifest.json'));
+  for (const d of manifest.datasources ?? []) {
+    if (typeof d.datasourceId !== 'string' || twb.names.has(d.datasourceId)) continue;
+    const byCaption = [...twb.names].find(([, caption]) => caption === d.datasourceId)?.[0];
+    const hint = byCaption
+      ? `; that is its caption, use its name "${byCaption}" (named queries send datasourceId to the server, which does not match captions)`
+      : ` (names in ${twb.file}: ${list(twb.names.keys())})`;
+    findings.push({
+      where: `${manifestFile}:1:1`,
+      file: manifestFile,
+      line: 0,
+      level: 'error',
+      message: `datasource "${d.id}": datasourceId "${d.datasourceId}" is not a datasource name in ${twb.file}${hint}`,
+    });
+  }
 }
 if (createdIn && !signalsReady) {
   findings.push({

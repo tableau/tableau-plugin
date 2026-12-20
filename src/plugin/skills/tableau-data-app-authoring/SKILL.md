@@ -413,8 +413,11 @@ don't import `createDataApp`, and don't switch `index.html` to
 
 1. **`content/app-manifest.json`** -- the app's state keys, named queries and
    one view per visual.
-   Each `datasources[].datasourceId` is that datasource's `caption`
-   from the `wire_datasource.py` descriptor.
+   Each `datasources[].datasourceId` is that datasource's `connectionName`
+   (`sqlproxy.<hash>` or `federated.<hash>`), which `wire_datasource.py`
+   reports for each datasource it wires; it is the `name` of the `<datasource>`
+   in the `.twb`. Not the caption: named queries send `datasourceId` to the
+   server as is, and the server does not match captions.
 2. **`content/src/app.js`** -- an ES module calling `createDataApp(...)`,
    controls that write `app.state`, an `app.view(id).render` renderer per view, and
    `app.reportReadyWhenSettled()` (or `app.ready()` once the screen is current).
@@ -594,11 +597,11 @@ constraints:
   listed there. Only the primary gets `datasource-dependencies`; the others are
   reached through `getAllDataSourcesAsync()`.
 - **Distinct identities.** `caption`, `repositoryId`, and `connectionName` must
-  each be unique across the set, or the script hard-fails. Captions matter
-  most: they are how `app.js` finds each datasource.
+  each be unique across the set, or the script hard-fails. Without the
+  library, captions matter most: they are how `app.js` finds each datasource.
 - **Find by name in `app.js`, never by position.** `getAllDataSourcesAsync()`
   doesn't return datasources in wiring order. With the library, declare one
-  `datasources[]` entry per wired datasource, each with its caption as
+  `datasources[]` entry per wired datasource, each with its `connectionName` as
   `datasourceId`. Without it, the starter's `findDataSource()` takes
   `list[0]`, so a multi-datasource app must replace it with a lookup by
   `ds.name` (the caption).

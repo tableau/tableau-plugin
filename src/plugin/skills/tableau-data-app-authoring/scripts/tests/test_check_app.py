@@ -203,3 +203,43 @@ def test_explain_queries_rejects_an_unknown_query_id(tmp_path):
     result = subprocess.run([NODE, script, str(workspace), '--query', 'byStat'], capture_output=True, text=True)
     assert result.returncode == 1
     assert "--query byStat isn't declared in app-manifest.json (declared: byState, tip)" in result.stderr
+
+
+TWB = """<?xml version='1.0' encoding='utf-8' ?>
+<workbook>
+  <datasources>
+    <datasource caption='Superstore &amp; Co' inline='true' name='sqlproxy.abc123' version='18.1'>
+    </datasource>
+  </datasources>
+</workbook>
+"""
+
+READY_APP = """
+const app = await createDataApp();
+app.reportReadyWhenSettled();
+"""
+
+
+def make_wired_workspace(tmp_path, datasource_id):
+    manifest = dict(MANIFEST, datasources=[{'id': 'superstore', 'datasourceId': datasource_id}])
+    workspace = make_workspace(tmp_path, READY_APP, manifest)
+    (workspace / 'Demo.twb').write_text(TWB)
+    return workspace
+
+
+def test_accepts_a_datasource_id_that_names_a_wired_datasource(tmp_path):
+    result = run_check(make_wired_workspace(tmp_path, 'sqlproxy.abc123'))
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_rejects_a_caption_as_datasource_id_and_names_the_datasource(tmp_path):
+    result = run_check(make_wired_workspace(tmp_path, 'Superstore & Co'))
+    assert result.returncode == 1
+    assert 'Packages/com.example.demo/content/app-manifest.json:1:1 error' in result.stdout
+    assert 'use its name "sqlproxy.abc123"' in result.stdout
+
+
+def test_rejects_an_unknown_datasource_id_and_lists_the_names(tmp_path):
+    result = run_check(make_wired_workspace(tmp_path, 'sqlproxy.nope'))
+    assert result.returncode == 1
+    assert '(names in Demo.twb: sqlproxy.abc123)' in result.stdout

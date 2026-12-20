@@ -38,7 +38,9 @@ same file.
 
 ## The manifest
 
-`datasourceId` is the datasource's caption from the `wire_datasource.py` descriptor.
+`datasourceId` is the datasource's `connectionName` (`sqlproxy.<hash>` or `federated.<hash>`) that
+`wire_datasource.py` reports, the `name` of its `<datasource>` in the `.twb`. Not its caption: named queries
+send `datasourceId` to the server as is, and the server does not match captions.
 `filters` holds reusable filter fragments, referenced from queries with
 `{ "$ref": "#/filters/<name>" }`.
 `sdkVersion` is the version in the header of the vendored `libs/data-app.js`; keep the scaffold's value.
@@ -47,7 +49,7 @@ same file.
 {
   "manifestVersion": "0.6",
   "sdkVersion": "0.2.0",
-  "datasources": [{ "id": "sales", "datasourceId": "Superstore" }],
+  "datasources": [{ "id": "sales", "datasourceId": "sqlproxy.0a1b2c3d4e5f6g" }],
   "state": {
     "region": { "dataType": "STRING", "cardinality": "list", "label": "Region" },
     "orderDate": { "dataType": "DATE", "cardinality": "range", "label": "Order date" },
