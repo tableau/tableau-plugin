@@ -2,7 +2,7 @@
 
 > Adapted from the Tableau visualization advisor.
 
-For data apps, prefer the named tokens in [Design system](design-system.md) and [`resources/design-tokens.css`](../resources/design-tokens.css) over the hex suggestions below. Status still needs a non-color cue.
+For data apps, prefer the named tokens in [Design system](3-design/design-system.md) and [`design-tokens/tableau.css`](2-discover/design-tokens/tableau.css) over the hex suggestions below. Status still needs a non-color cue.
 
 ## Color
 
@@ -26,7 +26,7 @@ Do not claim accessibility from a palette list. State intended foreground/backgr
 
 ## Typography and labels
 
-Specify roles—dashboard title, context/subtitle, KPI value/label, chart title, axis, annotation, tooltip—then choose sizes and weights suited to the target viewport and available fonts. Avoid naming a font that is not known to be installed or permitted.
+For data apps, the roles, the cadence between tiers, and the scale are in [Design system](3-design/design-system.md) (Type hierarchy), and chart text roles are in [Chart design](3-design/chart-design.md). Avoid naming a font that is not known to be installed or permitted.
 
 Use plain-language display names, units, period context, and consistent number formats. Prefer direct labels when practical. Never put required information only in a tooltip.
 

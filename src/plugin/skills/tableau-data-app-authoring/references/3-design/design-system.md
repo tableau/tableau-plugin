@@ -6,6 +6,27 @@ Templates decide layout. This file decides how it looks. Specs and code referenc
 
 Whatever the source, the result is **one CSS file with the names below**: `$WORK/design/design-tokens.css` in Phase 3, then `content/src/design-tokens.css` in the package. It is the only place token values live.
 
+## Style layers
+
+An app has two kinds of parts, and three layers decide how they look.
+
+- **Content** is everything the app draws for the spec: titles and text, KPI figures, charts and everything that belongs to a chart (its labels, legend, annotations, and its **chart tooltip**, the tooltip of a data mark), controls, and the loading, empty, and error states. Content is styled by layers 1 and 2.
+- **The shell** is a ready-made frame a template ships around the content, with its own HTML, CSS, and JS in the template's `resources/`: for a Slide Deck, the deck stage (the views, menu, nav, rail, grid, zoom, notes, and presenter window). A template that has one says so in a `## Shell` section of its template.md. The shell is layer 3. Most templates have none.
+
+| Layer | What | Decides | Applies to |
+|---|---|---|---|
+| **1. Style** (final say) | The app's `design-tokens.css` (the preset the user chose, the look they described, or their file), the rules in this file, and [chart-design.md](chart-design.md) | Families, colors, surfaces, borders, shadows, radii, spacing, motion; the type roles and cadence; how each chart element and the chart tooltip use them | All content |
+| **2. Template** | The template's Typography section and its content CSS (for a deck, `slide-layouts.css`) | The type scale (each role's size, weight, case, and tracking; the number of tiers, the largest size, the floor; the density budget) and the layout. Never a family, color, border, or shadow | The content of an app on that template |
+| **3. Shell** | The template's shell files, as shipped | Its own look (its interface font, sizes, and `--deck-*`-style knobs) and behavior | Only the shell |
+
+How they combine:
+
+- **Layer 1 has the final say.** Everything in the app's own CSS (`styles.css` and the chart code) uses its tokens and roles. Layer 2 sets each role's size, weight, case, and tracking, and the layout, and nothing else: it never picks a family, color, border, or shadow; those come from the tokens. When a template treats a role (uppercase eyebrows, say), every element in that role gets it, chart text included. When layer 2 is silent, the default scale below applies.
+- **The user's explicit request wins over every layer.** A size, color, or treatment the user asked for is kept, and recorded in DESIGN.md.
+- **The shell is used as shipped.** Copy its files and don't restyle them, unless the user explicitly asks for a change to the shell (or the template lists a knob for it). It is not content: the content rules and the content checks in [verify-app.md](../4-build/verify-app.md) don't apply to it. It keeps its own look: its interface font, its sizes, and whatever its CSS reads, as shipped. Don't restyle it to match the content, and don't style content to match it.
+- **Content never inherits from the shell.** Content that has to sit in the shell's DOM, such as a chart tooltip placed outside a scaled stage, sets its own family, sizes, and colors from layers 1 and 2. Otherwise it picks up the shell's interface font and reads as part of the frame.
+- **Other tooltips are not chart tooltips.** A help tooltip on a content control is content (layer 1, Body or Meta). A tooltip on a shell button is shell.
+
 ## Token contract
 
 Prefix `--da-`. These are the only names guaranteed to exist.
@@ -34,6 +55,7 @@ Phase 2 recorded the source ([design-tokens/routing.md](../2-discover/design-tok
 - **`preset`:** copy the preset file verbatim. Don't edit values to taste. For the `tableau` preset, the `[EXT]` values (status, space, ramps, motion) are provisional. Say so once, and don't present them as final.
 - **`described`:** copy the default preset, then change the *values* to the look the user described. Keep every name. Say which values now differ from the default.
 - **`file`:** read the user's file (CSS variables, a design-token JSON or YAML, or a brand guide) and map its values onto the contract **by role**: their background to `color-surface`, their body text to `color-text`, their primary or brand color to `color-accent`, their fonts to the `font-*` families, and so on. A name the file already gives as `--da-*` is used as is. A role the file doesn't cover keeps the default preset's value. Put a one-line comment at the top naming the source file, and record in DESIGN.md which roles came from the file and which stayed default. Don't ship the user's file itself: the app loads only `design-tokens.css`.
+- **Tooltip and elevation follow the look.** Unless the source gives them, derive the tooltip tokens from the rest of the look rather than leaving the default: `tooltip-bg` is the panel or surface color, `tooltip-text` is `color-text`, `tooltip-border` is `color-border`, and `shadow-popover` matches how the look uses depth (a flat or editorial look gets `none` and relies on the hairline border).
 - **One theme given, both wanted:** derive the other (dark surfaces and text, the same accent) and say so. One theme given and chosen alone: no derived theme is needed.
 
 ## Rules
@@ -51,22 +73,73 @@ Phase 2 recorded the source ([design-tokens/routing.md](../2-discover/design-tok
 - **Known weak spots in the `tableau` preset:** `series-2` (orange) and `series-6` (yellow) fall short on white. Label those marks directly or outline them, instead of relying on the fill.
 - **Reduced motion.** Use motion tokens only inside `@media (prefers-reduced-motion: no-preference)`.
 
-## Typography
+## Type hierarchy
 
-Use the family for the role:
+Type works in three layers, and every app uses all three:
 
-| Element | Family | Size |
+| Layer | Owns | Where |
 |---|---|---|
-| Page or dashboard title | `font-text` | `text-title` |
-| Slide or story title | `font-story` | `text-title` |
-| Panel and chart titles | `font-title`, at `weight-light` | `text-heading` |
-| Big numbers (KPI values) | `font-display` | `text-display` |
-| Legend, filter, and control titles | `font-label` | `text-caption` |
-| Everything else: body, annotations, axis labels, tooltips | `font-text` | `text-body` or `text-caption` |
+| Roles and cadence | What each text role is for, and how tiers differ from each other | This section |
+| Scale | Each role's size, and its weight, case, and tracking where the template treats it; the number of tiers, the largest size and the floor | The template's Typography section; the default scale below when it has none |
+| Chart text | Which role each chart element uses | [chart-design.md](chart-design.md), Chart text |
 
-**Fonts: name them, don't bundle or link them.** Extensions API v1.9 and later loads the Tableau families (`"Tableau Book"`, `"Tableau Light"`, `"Tableau Regular"`, `"Tableau Medium"`, `"Tableau Semibold"`, `"Tableau Bold"`, each at normal weight) and `"Benton Sans"` (Light `100`, Book `400`, Medium `700`, Book italic) during `initializeAsync()`. Name them in CSS and they render inside Tableau. Until initialization finishes, and outside Tableau, `font-fallback` shows, so the layout must hold in either case; re-measure text-sized chart parts after `document.fonts.ready`. Never copy these font files into the package: Tableau is a licensed user of them, and they are not redistributable. Don't `<link>` a font CDN either: a remote font needs an allowlisted origin (see [external-apis.md](../4-build/external-apis.md)). For any other font, bundle it only if the user confirms it may be redistributed.
+**Role variables carry the scale.** The root of the app's content (the template's root, `.deck` for a deck, else `#app`) sets one CSS variable per role: `--type-display`, `--type-title`, `--type-dek`, `--type-heading`, `--type-body`, `--type-label`, `--type-eyebrow`, `--type-meta`, and `--type-floor`. Page CSS and chart code both read sizes from these, so a chart lands on the same ladder as the text around it, inside any template. They are container variables, not tokens: they are set by template or app CSS, not by `design-tokens.css`.
 
-Benton Sans is Tableau's UI font. Use it for app chrome that should feel native to Tableau (menus, nav, panels), mostly Book; Medium for section titles; Light rarely. Data and titles in views use the Tableau families above.
+### Roles
+
+| Role | Job | Family | Color | Leading |
+|---|---|---|---|---|
+| Display | The one big statement or figure: a title slide, a KPI value | `font-story` for words, `font-display` for numbers | `color-text` | 1.0–1.1, tracking about −0.015em |
+| Title | The page, slide, or story title: the answer or the question | `font-text` on a dashboard, `font-story` on a slide or story | `color-text` | 1.1–1.2 |
+| Dek | One line of scope or context under the title | `font-text` | `color-text-muted` | 1.3 |
+| Heading | Panel, chart, and piece titles | `font-title` on a dashboard; `font-label` where the heading must stand out from body text | `color-text` | 1.2 |
+| Body | Paragraphs, bullets, annotations, help tooltips on controls (a chart tooltip follows [chart-design.md](chart-design.md)) | `font-text` | `color-text` | 1.4–1.5 |
+| Label | Chart category and value labels, legends, control titles | `font-text`; the focal label in `font-label` | `color-text`; the focal label in `color-accent` | 1.2 |
+| Eyebrow | A short section label above a title (optional) | `font-label`, uppercase, tracking +0.06 to +0.08em | `color-accent` | 1.2 |
+| Meta | Axis ticks, units, source and as-of line, captions | `font-text` | `color-text-muted` | 1.3 |
+
+### Cadence rules
+
+- **Adjacent tiers differ in at least two of size, family (weight), and color.** A dek is smaller and muted; a heading is a heavier family than body text; meta is smaller and muted.
+- **One ratio between steps**, about 1.25–1.33. Irregular jumps read as mistakes.
+- **Four or five tiers on a surface at most.** Needing more means the surface is doing two jobs.
+- **A three-step color ladder:** `color-text` for what is read first, `color-text-muted` for secondary text, `color-accent` only for the eyebrow and the focal label. Never a fourth grey.
+- **Provenance and meta sit at the smallest tier**, never at the label or body size.
+- **The floor is a rendered size.** No text renders below about 11px on screen. A scaled canvas sets its floor in its own units (a deck's is 20 canvas px).
+- **Over budget, cut or split.** When text doesn't fit, shorten it or move it to another slide, step, or panel. Don't shrink it below its tier.
+- **Weight comes from the family.** Each Tableau family loads at one weight, so a heavier tier switches family (`font-label` is Tableau Medium) and keeps `font-weight` at `weight-regular`. The `weight-*` tokens are for the fallback font.
+
+### Default scale
+
+For templates with no Typography section (and for `none`), set the role variables on `#app` from the tokens:
+
+| Role | Value |
+|---|---|
+| `--type-display` | `var(--da-text-display)` |
+| `--type-title` | `var(--da-text-title)` |
+| `--type-heading` | `var(--da-text-heading)` |
+| `--type-dek`, `--type-body`, `--type-label` | `var(--da-text-body)` |
+| `--type-eyebrow`, `--type-meta` | `var(--da-text-caption)` |
+| `--type-floor` | `11px` |
+
+The `tableau` preset's small sizes sit close together (`text-caption` 12px, `text-body` 13.3px), as in Tableau's own worksheets. At those sizes, separate the tiers by family and color rather than size: a dek and meta are muted, a label for the focal mark is `font-label` in the accent.
+
+### Template scale
+
+A template's Typography section sets its own scale. Its sizes win; the roles and cadence rules above still apply. It states:
+
+- the size of each role (or which roles it doesn't use);
+- the maximum number of tiers on one surface;
+- the largest size and the floor;
+- a density budget for text, when the surface doesn't scroll (a deck, a fixed panel).
+
+A chart inside a template keeps the chart rules ([chart-design.md](chart-design.md)) and takes its sizes from the template's role variables, so it matches the surface around it.
+
+### Fonts
+
+**Name them, don't bundle or link them.** Extensions API v1.9 and later loads the Tableau families (`"Tableau Book"`, `"Tableau Light"`, `"Tableau Regular"`, `"Tableau Medium"`, `"Tableau Semibold"`, `"Tableau Bold"`, each at normal weight) and `"Benton Sans"` (Light `100`, Book `400`, Medium `700`, Book italic) during `initializeAsync()`. Name them in CSS and they render inside Tableau. Until initialization finishes, and outside Tableau, `font-fallback` shows, so the layout must hold in either case; re-measure text-sized chart parts after `document.fonts.ready`. Never copy these font files into the package: Tableau is a licensed user of them, and they are not redistributable. Don't `<link>` a font CDN either: a remote font needs an allowlisted origin (see [external-apis.md](../4-build/external-apis.md)). For any other font, bundle it only if the user confirms it may be redistributed.
+
+Benton Sans is Tableau's UI font. A shell uses it so it feels native to Tableau (menus, nav, panels), mostly Book; Medium for section titles; Light rarely. Content, chart tooltips included, uses the `font-*` families from the tokens, not the shell's font.
 
 ## Number formats
 
