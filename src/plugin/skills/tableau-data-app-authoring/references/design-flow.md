@@ -182,9 +182,10 @@ For any template other than `none`, read before writing `app.js`:
 
 1. The template's spec.
 2. `Resources/.agents/insight.md`, for storytelling: the headline, beats, and limits to build around. Numbers in the app still come from the data.
-3. [design-system.md](design-system.md): the tokens and how to wire them.
-4. [chart-selection.md](chart-selection.md), [layout-and-interaction.md](layout-and-interaction.md), and [visual-system.md](visual-system.md).
+3. [design-system.md](3-design/design-system.md): the tokens and how to wire them, and the type hierarchy.
+4. [chart-selection.md](3-design/chart-selection.md), [chart-design.md](3-design/chart-design.md) (fitting labels, chart text, default interactivity), [layout-and-interaction.md](3-design/layout-and-interaction.md), and [visual-system.md](visual-system.md).
 5. [data-binding.md](data-binding.md): how to structure `app.js` and its state.
-6. [build-data-app.md](build-data-app.md): the workflow, sandbox rules, and publish gate.
+6. [author-app.md](4-build/author-app.md): the workflow, sandbox rules, and publish gate.
+7. [verify-app.md](4-build/verify-app.md): how the app is rendered and checked before packaging. Write the code so it passes.
 
-[design-data-app.md](design-data-app.md) still applies for its principles (message first, honest encodings, integrity, verify). Where it differs from a template spec, [chart-selection.md](chart-selection.md), or the tokens, those win. For `none`, follow design-data-app.md and build-data-app.md, and still wire the tokens unless `Design system:` is `none`.
+[design-data-app.md](3-design/design-data-app.md) still applies for its principles (message first, honest encodings, integrity, verify). Where it differs from a template spec, [chart-selection.md](3-design/chart-selection.md), or the tokens, those win. For `none`, follow design-data-app.md and author-app.md, and still wire the tokens unless `Design system:` is `none`.

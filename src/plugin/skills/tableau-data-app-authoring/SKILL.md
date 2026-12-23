@@ -30,14 +30,14 @@ starter as-is to prove packaging works does not need it.)
 actually wired (not empty) and the package layout is correct, since none of
 this skill's tooling has run against it.
 
-**Modifying an existing app?** Read every file in its `Resources/.agents/`
-first (unzip a `.twbx` to reach it). Those docs hold the app's spec, design,
-and past decisions, including its `Template:` and `Design system:`
-lines in `design.md`; if `README.md` is the only file, none have been written
-yet. Keep its template and look; don't re-offer templates unless the user asks
-to change them (see [Design the app](references/design-flow.md), "When to skip").
-When you change the app, update `design.md` in the same turn, before you
-re-package (see Author `app.js` below).
+**Modifying an existing app?** Read every file in its `Resources/`, including
+`Resources/Agent/`, first (unzip a `.twbx` to reach them). Those docs hold the
+app's spec, design (including its `Template:` and `Design system:` lines in
+`DESIGN.md`), data contract, changelog, and the user's business preferences;
+if `README.md` is the only doc and `Agent/BusinessPreferences.md` has no `#`
+headings below its front matter, none have been written yet. Keep its template
+and look; don't re-offer templates unless the user asks to change them. When
+you change the app, update `DESIGN.md` in the same turn, before you re-package.
 
 **Division of labor: you write ALL the code, every stage, always — including
 `app.js`.** The human "vibe codes" by describing what they want (criteria,
@@ -261,7 +261,8 @@ At the end of this stage you have a finalized workspace directory:
     content/src/styles.css
     content/src/tableau.extensions.1.latest.min.js
   Data/.gitkeep             ← placeholder; embedded datasource files go here
-  Resources/.agents/README.md   ← which agent docs travel with the workbook
+  Resources/README.md       ← which agent docs travel with the workbook
+  Resources/Agent/BusinessPreferences.md   ← the user's business rules; Tableau Agent reads them
 ```
 
 **Sheet name:** the worksheet is named after the app's display name. It's a
@@ -446,51 +447,67 @@ theme, target insights, audience) and you turn that into the actual
 Author from the design spec. With a template (any key but `none`),
 read before writing code, in this order (see
 [Design the app](references/design-flow.md), "Reading order when authoring"):
-the template's spec under `references/templates/`, `Resources/.agents/insight.md`
-for a story, [Design system](references/design-system.md) (and wire the tokens
+the template's spec under `references/2-discover/templates/`, `Resources/.agents/insight.md`
+for a story, [Design system](references/3-design/design-system.md) (and wire the tokens
 into the workspace as it says, unless `Design system:` is `none`),
-[Chart selection](references/chart-selection.md),
-[Layout and interaction](references/layout-and-interaction.md),
+[Chart selection](references/3-design/chart-selection.md),
+[Chart design](references/3-design/chart-design.md) (fitting labels, chart text,
+default interactivity),
+[Layout and interaction](references/3-design/layout-and-interaction.md),
 [Data binding](references/data-binding.md), and
-[Build a data app](references/build-data-app.md) (how — introspect the
+[Build a data app](references/4-build/author-app.md) (how — introspect the
 datasource, edit `content/src/app.js`, follow the sandbox rules in its
-`AUTHOR YOUR APP HERE` comment). [Design a data app](references/design-data-app.md)
+`AUTHOR YOUR APP HERE` comment). [Design a data app](references/3-design/design-data-app.md)
 still applies for its principles; where it differs from the template, chart
 selection, or the tokens, those win. With no template, follow Design a data app
 and Build a data app, and still wire the tokens unless `Design system:` is
-`none`. None of this is restated here. There is no local preview — the visual
-review happens live in Tableau, after publish.
+`none`. None of this is restated here.
 
-Before packaging, reconcile at least three headline numbers in the app against
-a `query-datasource` result and tell the user both values. A number that comes
-from the data is never typed in.
+**Verify the app before packaging** with
+[Verify the app](references/4-build/verify-app.md): save each `query-datasource`
+result the app uses in `$WORK/fixtures/`, render the app locally with
+`scripts/preview_app.py`, look at the screenshots, and fix every clipped,
+overlapping, or overflowing label and every checklist failure until the check is
+clean. Part of it is reconciling at least three headline numbers in the app
+against a `query-datasource` result; tell the user both values. A number that
+comes from the data is never typed in.
 
-**Record the design in `Resources/.agents/`.** `design.md` is the design spec
-and is always written for a new app: the `Template:`, `Variant:`,
-`Combined with:`, `Design system:`, `Tokens source:`, and `Theme:` lines from
-[Design the app](references/design-flow.md), then the audience, datasources,
-fields, queries, chart choices, controls, and assumptions. Also keep `spec.md`
-(what it does, for whom), `insight.md` (the confirmed story, for a storytelling
-template), and `memories.md` (decisions, gotchas, the user's preferences) when
-they help whoever edits the app next. They are packed into the `.twbx`, and the
-look travels as `content/src/design-tokens.css`.
+**Record context in `Resources/`.** `DESIGN.md` is the design spec and is
+always written for a new app: the `Template:`, `Variant:`, `Combined with:`,
+`Design system:`, `Tokens source:`, and `Theme:` lines, then the audience,
+datasources, queries, chart choices, controls, the story (storytelling
+templates), and assumptions. Also keep `SPEC.md` (what it does, for whom),
+`DATA-CONTRACT.md` (the fields the app reads, their types, and what it assumes
+about them), and `CHANGELOG.md` (what changed and why, newest first, with
+decisions and gotchas). The look travels as `content/src/design-tokens.css`.
 
 **Keep the design spec current.** Whenever you change the app (template,
-regions, questions, fields, charts, controls, datasources, origins, or the look),
-update `design.md`, and `insight.md` or `spec.md` if they are affected, in the
-same turn and before you re-package. A change to the look also edits
+regions, questions, fields, charts, controls, datasources, origins, or the
+look), update `DESIGN.md`, and the other docs if they are affected, in the same
+turn and before you re-package. A change to the look also edits
 `design-tokens.css` and the `Tokens source:` and `Theme:` lines. Follow the
 folder's `README.md`: no secrets, tokens, or personal data (anyone who can
 download the workbook can read them), and never put these docs under
 `Packages/<id>/content/`.
+
+**Business preferences go in `Resources/Agent/BusinessPreferences.md`:** the
+user's rules for reading the data, such as which year to default to, what a
+metric means, or which currency to show. Tableau Agent applies every one when
+it answers questions about the workbook, for everyone who uses it, so add only
+rules the user stated, and keep styling choices in `DESIGN.md`. Each `# H1`
+heading is one preference, with optional detail lines under it. Tableau drops
+preferences past its count and size limits, so keep them few and short, most
+important first. Keep the front matter block at the top and write nothing
+between it and the first heading: Tableau drops that text. Tableau reads only
+this path, so don't rename the file or its folder.
 
 **Exception — the human wants to write `app.js` themselves:** only skip
 authoring if the human explicitly says they want to write `app.js` themselves
 for this app — an override of the default, not the norm. Stop and hand off:
 tell them the workspace path
 (`Packages/com.tableau.mcp.<slug>/content/src/app.js`) and point them at
-[Design a data app](references/design-data-app.md),
-[Build a data app](references/build-data-app.md), and the design
+[Design a data app](references/3-design/design-data-app.md),
+[Build a data app](references/4-build/author-app.md), and the design
 spec as their own reference.
 Resume at Package into a .twbx once they say it's authored.
 
@@ -553,9 +570,8 @@ hand:
 python3 "$SKILL_DIR/scripts/package_twbx.py" "<App Name>"   # the finalized workspace dir
 ```
 
-It also packs `Data/` and `Resources/.agents/` at the archive root. Under
-`Data/`, only the files the `.twb` references are packed. Hidden files are
-never packed.
+It also packs `Data/` and `Resources/` at the archive root. Under `Data/`,
+only the files the `.twb` references are packed. Hidden files are never packed.
 
 It writes `<App Name>.twbx` next to the workspace dir (pass a second arg to
 override), overwriting any existing file, and prints the path for Publish.
@@ -702,7 +718,7 @@ package-relative `fetch()`.
 - Combine templates only as the user chose, and say what the viewer meets where
   they join. Don't offer `insight-chart`, `infographic`, or `animated`.
 - Don't zip the `.twbx` freehand. Use `scripts/package_twbx.py` — it keeps
-  `.twb`, `Packages/`, and any `Data/`/`Resources/.agents/` at the archive root, never
+  `.twb`, `Packages/`, and any `Data/`/`Resources/` at the archive root, never
   nested under `<App Name>/`.
 - Don't apply a postUnzip plan freehand. Use `scripts/apply_plan.py` — edits
   before renames, renames deepest-first, verified; see its header comment for

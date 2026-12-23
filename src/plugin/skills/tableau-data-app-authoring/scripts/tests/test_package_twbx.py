@@ -43,8 +43,9 @@ def make_workspace(tmp_path, with_trex=True):
 def add_template_dirs(workspace):
     (workspace / 'Data').mkdir()
     (workspace / 'Data' / '.gitkeep').write_text('')
-    (workspace / 'Resources' / '.agents').mkdir(parents=True)
-    (workspace / 'Resources' / '.agents' / 'README.md').write_text('# Resources/.agents/')
+    (workspace / 'Resources' / 'Agent').mkdir(parents=True)
+    (workspace / 'Resources' / 'README.md').write_text('# Resources/')
+    (workspace / 'Resources' / 'Agent' / 'BusinessPreferences.md').write_text('---\n# guidance\n---\n')
 
 
 def names(twbx_path):
@@ -117,8 +118,9 @@ def test_template_data_dir_with_only_placeholder_is_not_packed(tmp_path):
     assert result.returncode == 0, result.stderr
     entries = names(result.stdout.strip())
     assert not any(entry.startswith('Data') for entry in entries)
-    assert 'Resources/.agents/README.md' in entries
-    assert '✓ Packaged Sales Demo.twb + Packages/, Resources/.agents/ into' in result.stderr
+    assert 'Resources/README.md' in entries
+    assert 'Resources/Agent/BusinessPreferences.md' in entries
+    assert '✓ Packaged Sales Demo.twb + Packages/, Resources/ into' in result.stderr
 
 
 def test_fails_when_twb_references_missing_data_file(tmp_path):
@@ -171,22 +173,22 @@ def test_checks_directory_plus_filename_connections(tmp_path):
     assert 'Data/orders.csv' in names(result.stdout.strip())
 
 
-def test_packs_only_agents_under_resources(tmp_path):
+def test_packs_every_doc_under_resources(tmp_path):
     workspace = make_workspace(tmp_path)
-    agents = workspace / 'Resources' / '.agents'
-    (agents / 'history').mkdir(parents=True)
-    (agents / 'README.md').write_text('# agents')
-    (agents / 'history' / 'spec.md').write_text('# old spec')
-    (workspace / 'Resources' / 'scratch.md').write_text('scratch')
+    resources = workspace / 'Resources'
+    (resources / 'Agent').mkdir(parents=True)
+    (resources / 'SPEC.md').write_text('# spec')
+    (resources / 'CHANGELOG.md').write_text('# changelog')
+    (resources / 'Agent' / 'BusinessPreferences.md').write_text('# Prefer fiscal year')
 
     result = run_package(str(workspace))
 
     assert result.returncode == 0, result.stderr
     entries = names(result.stdout.strip())
-    assert 'Resources/.agents/README.md' in entries
-    assert 'Resources/.agents/history/spec.md' in entries
-    assert 'Resources/scratch.md' not in entries
-    assert '✓ Packaged Sales Demo.twb + Packages/, Resources/.agents/ into' in result.stderr
+    assert 'Resources/SPEC.md' in entries
+    assert 'Resources/CHANGELOG.md' in entries
+    assert 'Resources/Agent/BusinessPreferences.md' in entries
+    assert '✓ Packaged Sales Demo.twb + Packages/, Resources/ into' in result.stderr
 
 
 def test_skips_hidden_entries_below_packed_dirs(tmp_path):
@@ -201,20 +203,20 @@ def test_skips_hidden_entries_below_packed_dirs(tmp_path):
     data = workspace / 'Data'
     data.mkdir()
     (data / '.env').write_text('SECRET=x')
-    agents = workspace / 'Resources' / '.agents'
-    agents.mkdir(parents=True)
-    (agents / 'README.md').write_text('# agents')
-    (agents / '.env').write_text('SECRET=x')
+    resources = workspace / 'Resources'
+    (resources / '.cache').mkdir(parents=True)
+    (resources / 'README.md').write_text('# Resources/')
+    (resources / '.env').write_text('SECRET=x')
+    (resources / '.cache' / 'notes.md').write_text('x')
 
     result = run_package(str(workspace))
 
     assert result.returncode == 0, result.stderr
     entries = names(result.stdout.strip())
-    assert 'Resources/.agents/README.md' in entries
-    assert not any(part.startswith('.') for entry in entries
-                   for part in entry.removeprefix('Resources/.agents/').split('/'))
+    assert 'Resources/README.md' in entries
+    assert not any(part.startswith('.') for entry in entries for part in entry.split('/'))
     assert not any(entry.startswith('Data') for entry in entries)
-    assert '✓ Packaged Sales Demo.twb + Packages/, Resources/.agents/ into' in result.stderr
+    assert '✓ Packaged Sales Demo.twb + Packages/, Resources/ into' in result.stderr
 
 
 def test_skips_other_workspace_dirs(tmp_path):

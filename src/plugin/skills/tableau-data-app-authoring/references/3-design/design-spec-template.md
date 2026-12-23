@@ -49,8 +49,8 @@ Actions: source → trigger → type → targets → on clear.
 | q_... | | Sales (SUM), Region | sort Sales desc | Region | region | primary-view |
 
 ## Views
-| Region id | Form | Encodings | Title | Benchmark and annotations | Tooltip | Caveat |
-|---|---|---|---|---|---|---|
+| Region id | Form | Encodings | Title | Benchmark and annotations | Label plan | Interaction | Caveat |
+|---|---|---|---|---|---|---|---|
 
 ## Story                                       (storytelling templates)
 Headline, beats (claim | region | query | fields), what the data doesn't show,
@@ -66,6 +66,7 @@ figures with source tags (observed | override | calculated) and their inputs.
 - Accent used for:
 - Palettes: categorical / sequential / diverging, per view
 - Status cues:
+- Type scale: the template's Typography section, or the default scale (design-system.md)
 - Values changed from the source, and why (contrast fixes):
 - Roles from the user's file / roles left at the default   (Tokens source: file)
 

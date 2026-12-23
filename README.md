@@ -43,7 +43,7 @@ platforms/
     vars.yaml
   quick/
     overlay/
-      README.md.j2                              # setup: connector + skills
+      README.md                                 # setup: connector + skills
       connector/mcp.json                        # MCP server config to import as a connector
     vars.yaml                                   # skills_package: standalone skills + zip
 build/

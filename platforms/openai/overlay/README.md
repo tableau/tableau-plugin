@@ -107,6 +107,7 @@ Skills:
 - `tableau-content-viewer` — find a view, dashboard, or workbook and show it
 - `tableau-workbook-authoring` — create, edit, copy, or republish a workbook
 - `tableau-data-app-authoring` — scaffold, wire, package, and publish a data app
+- `tableau-data-app-build-record` — record how a data app was built, and read it back to resume or hand off
 - `tableau-dashboard-advisor` — turn a question and a schema into a dashboard plan
 - `tableau-viz-critique` — score an existing dashboard
 - `tableau-data-quality-sentinel` — scan published datasource metadata

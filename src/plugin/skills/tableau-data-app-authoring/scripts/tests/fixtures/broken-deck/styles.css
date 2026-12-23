@@ -1,0 +1,29 @@
+/* The fixture app's own CSS (test_preview_app.py). The chart tooltip follows
+   chart-design.md, Chart tooltip: tokens for the look, the chart's type roles at
+   screen size (role size x --deck-scale, at least 12px). FIXED = false in app.js
+   uses an inline-styled tooltip instead. */
+.chart-tooltip {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  max-width: 22em;
+  padding: var(--da-space-sm) var(--da-space-md);
+  background: var(--da-tooltip-bg);
+  color: var(--da-tooltip-text);
+  border: 1px solid var(--da-tooltip-border);
+  border-radius: var(--da-radius-sm);
+  box-shadow: var(--da-shadow-popover);
+  font-family: var(--da-font-text);
+  font-size: max(12px, calc(var(--type-meta) * var(--deck-scale, 1)));
+  line-height: var(--da-leading-tight);
+}
+.chart-tooltip[hidden] { display: none; }
+.chart-tooltip-title {
+  margin: 0 0 var(--da-space-xs);
+  font-family: var(--da-font-label);
+  font-size: max(12px, calc(var(--type-label) * var(--deck-scale, 1)));
+}
+.chart-tooltip-rows { margin: 0; }
+.chart-tooltip-rows div { display: flex; justify-content: space-between; gap: var(--da-space-md); }
+.chart-tooltip-rows dt { color: var(--da-color-text-muted); }
+.chart-tooltip-rows dd { margin: 0; font-variant-numeric: tabular-nums; }

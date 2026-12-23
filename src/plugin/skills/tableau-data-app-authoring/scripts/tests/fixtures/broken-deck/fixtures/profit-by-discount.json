@@ -1,0 +1,12 @@
+{
+  "datasource": "Superstore",
+  "query": {"fields": [{"fieldCaption": "Discount"}, {"fieldCaption": "Profit", "function": "SUM"}]},
+  "data": [
+    {"Discount": "No discount", "SUM(Profit)": 8420},
+    {"Discount": "10% off", "SUM(Profit)": 3110},
+    {"Discount": "20% off", "SUM(Profit)": 1260},
+    {"Discount": "30% off", "SUM(Profit)": -980},
+    {"Discount": "50% off", "SUM(Profit)": -3840},
+    {"Discount": "70% off", "SUM(Profit)": -2710}
+  ]
+}

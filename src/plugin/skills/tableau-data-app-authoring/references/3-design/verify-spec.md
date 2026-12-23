@@ -36,7 +36,8 @@ Report in one short block to the user: what you fixed that changes what they gav
 - [ ] Warn-list forms (6+ line series, lines across unordered categories, radar, gauges, a table for a pattern question) have a stated reason.
 - [ ] Categorical color is used for at most 7 categories, with the rest grouped as "Other".
 - [ ] **Titles:** a title states an answer only when the answer is fixed (storytelling or a stable finding). Otherwise it names the question or measure, and a data-filled status line carries the answer. No title, annotation, or story text contains a typed number.
-- [ ] Every view names its benchmark (or "none") and its tooltip.
+- [ ] Every view names its benchmark (or "none"), its label plan, and its interaction ([chart-design.md](chart-design.md)).
+- [ ] **Labels fit the space.** For each bar, row, or column view, the item count fits the piece at the label size (chart-design.md, Fit before you draw), or the label plan says how it is cut (top N, truncation, a second slide).
 
 ## design-tokens.css
 

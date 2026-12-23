@@ -462,8 +462,6 @@ def build_platform(platform: str, out_root: Path = DIST_DIR, variant: str = "pro
         # The setup guide names the connector and, for a remote variant, its URL.
         variables["variant_label"] = f" ({spec['label']})" if spec else ""
         variables["server_key"] = server_key
-        if spec:
-            variables["mcp_url"] = spec.get("url")  # None: dev runs over stdio
 
         # 1. standalone skills -> dist/<platform>/<skills_package.dir>/<skill>/
         skills_dir = build_skills_package(dist, variables, exclude)

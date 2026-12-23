@@ -6,7 +6,7 @@ Use this after Phase 1 (frame and ground). It decides which templates to *offer*
 
 ## The templates
 
-Each template is a folder named by its key, holding `template.md` and, where the build needs them, a `resources/` folder of files to copy into the app. Each `template.md` starts with frontmatter that holds everything used to select it. Read the frontmatter of all five first. Read a template's body only once it is picked or is a close candidate.
+Each template is a folder named by its key, holding `template.md` and, where the build needs them, a `resources/` folder of files to copy into the app. Those files may include a **shell**, a ready-made frame around the content (the Slide Deck's deck stage); a template that has one describes it in a `## Shell` section ([design-system.md](../../3-design/design-system.md), Style layers). Each `template.md` starts with frontmatter that holds everything used to select it. Read the frontmatter of all five first. Read a template's body only once it is picked or is a close candidate.
 
 | `name` | File |
 |---|---|
@@ -33,7 +33,7 @@ Each template is a folder named by its key, holding `template.md` and, where the
 | `combines_with` | Templates it is often joined to |
 | `build_cost` | Tie-break order; 1 is the cheapest build |
 
-To add a template, add a folder `<name>/` with a `template.md` that has the same frontmatter fields and sections, put any build files under `<name>/resources/`, and add a row to the table above. It must be a key the scaffold accepts.
+To add a template, add a folder `<name>/` with a `template.md` that has the same frontmatter fields and sections, put any build files under `<name>/resources/` (and a `## Shell` section if they include a shell), and add a row to the table above. It must be a key the scaffold accepts.
 
 ## 1. The category tag
 

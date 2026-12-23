@@ -5,10 +5,10 @@ Package a finalized data-app workspace into a `.twbx`. Workspace shape:
     <App Name>.twb
     Packages/<package id>/extensions/*.trex, content/...
     Data/...                (optional: files the .twb references)
-    Resources/.agents/...   (optional: agent docs)
+    Resources/...           (optional: agent docs; Tableau reads Agent/BusinessPreferences.md)
 
 The archive holds the `.twb` (written first), `Packages/`, `Data/`, and
-`Resources/.agents/` at its ROOT, never nested under `<App Name>/`: nesting fails
+`Resources/` at its ROOT, never nested under `<App Name>/`: nesting fails
 to open on publish with `PackageValidationException: Package directory contains
 no extension .trex files under extensions/`.
 
@@ -40,7 +40,7 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-PACKED_DIRS = ('Packages', 'Data', 'Resources/.agents')
+PACKED_DIRS = ('Packages', 'Data', 'Resources')
 
 FILE_PATH_ATTRS = ('filename', 'dbname')
 

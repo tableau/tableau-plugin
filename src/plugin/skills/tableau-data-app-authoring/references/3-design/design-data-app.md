@@ -70,7 +70,8 @@ For each region, choose the form that answers its item, following [chart-selecti
 - the chart or form, and why it fits the task and the data shape;
 - the encodings (what goes on position, color, size), sort, and benchmark or reference;
 - the title, and any annotation or callout;
-- the tooltip (field order, formats, comparison);
+- the label plan: which labels show, their type role, and what happens when they don't fit ([chart-design.md](chart-design.md));
+- the interaction: the tooltip (field order, formats, comparison), hover, selection, and keyboard ([chart-design.md](chart-design.md), Default interactivity);
 - the caveat that would invalidate the choice.
 
 **Titles follow the message.** When the answer is known and stable (storytelling, a fixed finding), the title states it as a sentence: "West drove 60% of Q3 growth". When the answer changes as the viewer explores, the title names the question or the measure, and a status line or annotation filled from the data states the current answer. A title never contains a typed number.
@@ -84,7 +85,7 @@ Build `$WORK/design/design-tokens.css` from the Phase 2 choice, following [desig
 - **A preset:** copy the preset file from [design-tokens/](../2-discover/design-tokens/routing.md) verbatim.
 - **Described** or **file:** start from the default preset and change the values by role, as design-system.md, Deriving values, says.
 
-Then apply the design-system rules to the views from Step 4: which marks are the neutral grey and which get the accent, the status colors and their non-color cues, the categorical, sequential, or diverging palette for each view, and the typography role of each text element. Check contrast for every color you generated or mapped.
+Then apply the design-system rules to the views from Step 4: which marks are the neutral grey and which get the accent, the status colors and their non-color cues, the categorical, sequential, or diverging palette for each view, and the type role of each text element, on the template's scale or the default scale (design-system.md, Type hierarchy). Check contrast for every color you generated or mapped.
 
 **Output:** `$WORK/design/design-tokens.css`, and DESIGN.md `## Look`.
 

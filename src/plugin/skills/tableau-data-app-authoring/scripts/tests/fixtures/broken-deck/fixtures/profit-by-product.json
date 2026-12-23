@@ -1,0 +1,14 @@
+{
+  "datasource": "Superstore",
+  "query": {"fields": [{"fieldCaption": "Sub-Category"}, {"fieldCaption": "Profit", "function": "SUM"}]},
+  "data": [
+    {"Sub-Category": "Copiers and Multifunction Devices", "SUM(Profit)": 9210},
+    {"Sub-Category": "Phones and Communication Accessories", "SUM(Profit)": 7120},
+    {"Sub-Category": "Binders and Binder Accessories", "SUM(Profit)": 4950},
+    {"Sub-Category": "Chairs and Chairmats for Offices", "SUM(Profit)": 3230},
+    {"Sub-Category": "Storage and Organization Cabinets", "SUM(Profit)": 2410},
+    {"Sub-Category": "Appliances and Small Kitchen Goods", "SUM(Profit)": 1820},
+    {"Sub-Category": "Bookcases and Display Shelving", "SUM(Profit)": -1470},
+    {"Sub-Category": "Machines and Office Equipment", "SUM(Profit)": -5840}
+  ]
+}

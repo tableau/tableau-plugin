@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Test fixture: a Slide Deck that reproduces three layout failures
+     (test_preview_app.py). Built with the briefing-deck resources. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Broken deck</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="deck-stage.css">
+  <link rel="stylesheet" href="slide-layouts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="deck" id="deck" data-deck-id="broken" data-view="presentation" data-notes="off" data-notes-editable="false" data-transition="none">
+    <div class="deck-main">
+      <div class="deck-screen">
+        <div class="deck-viewport">
+          <div class="deck-stage">
+            <section id="answer" class="slide layout-title" data-section="Answer">
+              <header class="slide-header">
+                <h1 class="slide-title">Two product lines and deep discounts drove the loss</h1>
+                <p class="slide-subtext">Profit review · Superstore</p>
+              </header>
+            </section>
+            <section id="products" class="slide layout-top-columns" data-section="Evidence">
+              <header class="slide-header">
+                <h2 class="slide-title">Machines lost more than any other product line</h2>
+              </header>
+              <div class="slide-pieces">
+                <figure class="piece piece-chart">
+                  <figcaption class="piece-title">Profit by sub-category</figcaption>
+                  <div class="piece-body" id="bars"></div>
+                </figure>
+              </div>
+              <p class="slide-source">Source: Superstore</p>
+            </section>
+            <section id="discounts" class="slide layout-top-columns" data-section="Evidence">
+              <header class="slide-header">
+                <h2 class="slide-title">Orders above 30% off lost money</h2>
+              </header>
+              <div class="slide-pieces">
+                <figure class="piece piece-chart">
+                  <figcaption class="piece-title">Profit by discount</figcaption>
+                  <div class="piece-body" id="columns"></div>
+                </figure>
+                <figure class="piece piece-text">
+                  <div class="piece-body" id="takeaway"></div>
+                </figure>
+              </div>
+              <p class="slide-source">Source: Superstore</p>
+            </section>
+          </div>
+        </div>
+        <div class="deck-nav deck-chrome" role="group" aria-label="Slide navigation">
+          <button type="button" class="deck-icon-button" data-action="prev" aria-label="Previous slide"></button>
+          <span class="deck-page" aria-hidden="true"></span>
+          <button type="button" class="deck-icon-button" data-action="next" aria-label="Next slide"></button>
+        </div>
+        <div class="deck-zoom deck-chrome" role="group" aria-label="Grid zoom">
+          <button type="button" class="deck-icon-button" data-action="zoom-out" aria-label="Smaller slides"></button>
+          <span class="deck-zoom-readout" aria-live="polite"></span>
+          <button type="button" class="deck-icon-button" data-action="zoom-in" aria-label="Larger slides"></button>
+        </div>
+        <div class="deck-hint" aria-hidden="true"></div>
+        <p class="deck-notes-status" role="status" hidden></p>
+      </div>
+      <div class="deck-notes" hidden>
+        <label class="deck-notes-label" for="deck-notes-field">Speaker notes</label>
+        <textarea id="deck-notes-field"></textarea>
+      </div>
+    </div>
+    <nav class="deck-rail" aria-label="Slides"></nav>
+    <button type="button" class="deck-menu-button deck-chrome deck-icon-button" aria-label="Deck menu" aria-haspopup="menu" aria-expanded="false" aria-controls="deck-menu"></button>
+    <div class="deck-menu" id="deck-menu" role="menu" aria-label="Deck" hidden>
+      <div role="group" aria-label="View">
+        <button type="button" role="menuitemradio" aria-checked="true" data-view="presentation" tabindex="-1">Presentation view</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-view="slide" tabindex="-1">Slide view</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-view="grid" tabindex="-1">Grid view</button>
+      </div>
+      <button type="button" role="menuitemcheckbox" aria-checked="false" data-action="notes" tabindex="-1">Show speaker notes</button>
+    </div>
+    <div class="deck-live deck-sr-only" aria-live="polite"></div>
+  </div>
+  <script src="tableau.extensions.1.latest.min.js"></script>
+  <script src="deck-stage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
