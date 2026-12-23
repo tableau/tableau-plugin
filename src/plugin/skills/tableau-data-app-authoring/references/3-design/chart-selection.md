@@ -1,6 +1,6 @@
 # Chart selection and encoding
 
-Rules for choosing and drawing each view (Phase 3, Step 4). Choose by the analytical task, the data shape, the audience, and the available space, not by novelty. Colors come from the tokens ([design-system.md](design-system.md)).
+Rules for choosing and encoding each view (Phase 3, Step 4). Choose by the analytical task, the data shape, the audience, and the available space, not by novelty. Colors come from the tokens ([design-system.md](design-system.md)). How a view is drawn (fitting its labels, chart text, and default interactivity) is in [chart-design.md](chart-design.md).
 
 ## Choose the form by task
 
@@ -76,4 +76,4 @@ Cut what doesn't carry data or help read it: decoration that dominates the data,
 
 ## Specify each view
 
-For each view, the spec records: the region and item it serves, the form, the fields and aggregation (by query id), the sort or order, the benchmark, the encodings, the title and key labels, the tooltip, and the caveat that would invalidate the choice.
+For each view, the spec records: the region and item it serves, the form, the fields and aggregation (by query id), the sort or order, the benchmark, the encodings, the title and key labels, the label plan and interaction ([chart-design.md](chart-design.md)), and the caveat that would invalidate the choice.
