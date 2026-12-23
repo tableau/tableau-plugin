@@ -1,8 +1,33 @@
-# What-if template
+---
+name: what-if
+label: What-if
+description: >-
+  Levers the viewer moves to see what a model says happens to an outcome,
+  compared with a fixed baseline that stays visible. Covers sensitivity, named
+  cases, goal seek ("what would it take"), and driver ranking. The viewer
+  drives. Needs a formula or model that links the levers to the outcome.
+category: exploratory
+drives: viewer
+seen_as: [checked-regularly, working-session]
+goals: [try-a-change, reach-a-target]
+variants: []
+aliases: [what-if, scenario, simulator, sensitivity, levers, goal seek, break-even, "try changing …", "if we set …", "what would it take to …"]
+data_gate: >-
+  At least one outcome measure, one input the viewer can change, and a formula
+  or model that links the input to the outcome.
+fallback: >-
+  Say which part is missing. With no model, offer to define the model first, or
+  use general-dashboard.
+inputs: [outcome, scope, questions-offered, levers, cases, baseline, model]
+combines_with: [general-dashboard, briefing-deck, report]
+build_cost: 2
+---
 
-Exploratory. Question: what happens if we change this, and what would it take to reach a goal? It covers sensitivity, case comparison, goal seek, and driver ranking, not only named scenarios. A fixed baseline stays visible for comparison. The template is generic: no sample domain, no sample story.
+# What-if
 
-Chart choice, tokens, accessibility, keyboard behavior, and general filter and action rules stay in the skill. This file only adds what is particular to a what-if app.
+What happens if we change this, and what would it take to reach a goal? Covers sensitivity, case comparison, goal seek, and driver ranking, not only named scenarios. A fixed baseline stays visible for comparison. The template is generic: no sample domain, no sample story.
+
+This file adds only what is particular to a what-if app. Generic layout, chart, and look rules are in [3-design/](../../3-design/design-data-app.md).
 
 ## Purpose
 
@@ -14,8 +39,20 @@ Chart choice, tokens, accessibility, keyboard behavior, and general filter and a
   - **Case comparison:** "How do these named sets of assumptions compare?"
   - **Goal seek:** "What inputs reach this target, within these limits?"
   - **Driver ranking:** "Which inputs move the outcome most?"
-- **Seen as.** Returned to as assumptions change. Sometimes used live in a working session.
-- **Aliases.** What-if, scenario, simulator, sensitivity, levers, goal seek, break-even, "try changing …", "if we set …", "what would it take to …".
+
+## Inputs to confirm
+
+Ask these in Phase 2b, in one message, with a suggestion drawn from the frame and the profile for each. They are the parts most often lost when a what-if is drafted from a one-line request, and the app can look right while answering a different question.
+
+1. **Outcome:** the outcome field, its direction (higher or lower is better), and the goal, if any.
+2. **Scope:** the segment or slice the model covers.
+3. **Questions offered:** which of sensitivity, case comparison, goal seek, and driver ranking. Case comparison is the default. Goal seek, sensitivity, and driver ranking stay off unless the decision asks for them. For goal seek, also the objective and the bounds on each lever.
+4. **Levers:** each lever's meaning, range, and the basis for the range (history, a policy or contract limit, a capacity, or the user's judgment), plus any dependencies between levers.
+5. **Cases:** about three to five named cases, and which levers each one changes.
+6. **Baseline:** what the unchanged case is (usually the current observed values).
+7. **Model:** the formula or method that links the levers to the outcome, and a reliability measure if one exists (otherwise it is "unverified"). **If there is no formula or model, stop and ask.** Say so, and offer to define the model first. This is the one input you can't suggest, because the model can't be invented.
+
+Break-even points and reliability are recorded only when the model or the user supplies them. Otherwise mark them unverified.
 
 ## Layout or structure
 
@@ -99,16 +136,7 @@ Secondary: run a goal seek within stated limits, save its plan as a case, and st
 
 ### What the spec records
 
-Before building, the spec names each of these. They are the parts most often lost when a what-if app is drafted from a one-line request, and the app can look right while answering a different question. Check them in review.
-
-- Outcome field, its direction (higher or lower is better), and the goal, if any
-- Scope: the segment or slice the model covers
-- Questions offered: sensitivity, case comparison, goal seek, driver ranking
-- Each lever: meaning, range, range basis, and dependencies
-- Each case: its name and the levers it changes
-- Goal seek, if offered: objective and bounds
-- Model: formula or method, reliability if supplied (otherwise "unverified"), and limits
-- Source tags for every figure (below)
+The spec's Model section records every input from Inputs to confirm, plus the model's limits and a source tag for every figure (below). [verify-spec.md](../../3-design/verify-spec.md) checks them.
 
 ### Two stores, so a what-if cannot overwrite a query
 

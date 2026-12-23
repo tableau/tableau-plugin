@@ -1,10 +1,12 @@
 /*
- * Tableau data app design tokens: the default Tableau look (the "Smooth" theme).
+ * Tableau data app design tokens, preset "tableau": the default Tableau look
+ * (the "Smooth" theme).
  *
- * Copy this file to Packages/<id>/content/src/design-tokens.css and load it
- * BEFORE styles.css. App and template CSS use these names via var(), never raw
- * colors, so the look can be replaced by editing values here only. The contract
- * (names and roles) is in references/design-system.md.
+ * Phase 3 copies this file to $WORK/design/design-tokens.css, and Phase 4 puts
+ * it at Packages/<id>/content/src/design-tokens.css, loaded BEFORE styles.css.
+ * App and template CSS use these names via var(), never raw colors, so the look
+ * can be replaced by editing values here only. The contract (names and roles)
+ * is in references/3-design/design-system.md.
  *
  * Where each value comes from (the tag at the end of each line):
  *   [SMOOTH] Tableau's default light theme (Smooth.json), only the elements a

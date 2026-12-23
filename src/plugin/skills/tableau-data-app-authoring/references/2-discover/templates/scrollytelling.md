@@ -1,14 +1,36 @@
-# Scrollytelling template
+---
+name: scrollytelling
+label: Scrollytelling
+description: >-
+  A story read at the reader's own pace: as they scroll or step through 3–6
+  short text steps, one sticky chart changes to prove each claim. Made for
+  readers alone who won't be walked through slides. The author drives.
+category: storytelling
+drives: author
+seen_as: [read-alone]
+goals: [explain, engage]
+variants: []
+aliases: [scrollytelling, scrolly, "scroll through", "story that unfolds", "explain step by step to readers"]
+data_gate: A headline finding with 3–6 beats that one chart can show in turn.
+fallback: Suggest briefing-deck.
+inputs: [headline, beats, limits, chart-state-per-step]
+combines_with: [general-dashboard, briefing-deck]
+build_cost: 5
+---
 
-Storytelling. Vehicle: scroll down and the chart changes with each step. The insight, the narrative, and the evidence are the same as in other storytelling templates. This file only changes the vehicle.
+# Scrollytelling
+
+Scroll down and the chart changes with each step. The insight, the narrative, and the evidence work as in the other storytelling templates. This file only sets the vehicle.
+
+## Inputs to confirm
+
+Run [confirm-story.md](confirm-story.md) in Phase 2b: the headline, 3–6 beats (each beat becomes a step), and what the data doesn't show (the closing step). For each beat, also draft the chart state it needs (what is highlighted, what range), so the user confirms the steps against one shared chart.
 
 ## Purpose
 
 - **Goal.** Explain a multi-step argument to people reading alone, at their own pace.
 - **Task.** Advance through beats while one view updates to prove each claim.
-- **Audience.** Readers alone online who will not be walked through slides.
-- **Seen as.** Read alone. Interaction is stepping: scroll or previous/next.
-- **Aliases.** Scrollytelling, scrolly, "scroll through", "story that unfolds", "explain step by step to readers".
+- **Audience.** Readers alone online who won't be walked through slides.
 
 ## Layout or structure
 

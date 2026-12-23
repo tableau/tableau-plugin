@@ -1,14 +1,37 @@
-# Report template
+---
+name: report
+label: Report
+description: >-
+  A page read top to bottom: the answer first, then one section per finding
+  with prose beside the chart that supports it, and a method section with the
+  caveats. Made for readers on their own who need the reasoning and limits, not
+  only the answer. The author drives.
+category: storytelling
+drives: author
+seen_as: [read-alone]
+goals: [document-evidence, explain]
+variants: []
+aliases: [report, write-up, long-form, memo, "document the analysis", evidence, "with methodology", "findings and caveats"]
+data_gate: At least two dimensions or two measures, enough for several analyses.
+fallback: Suggest briefing-deck if a live walk-through fits.
+inputs: [headline, beats, limits]
+combines_with: [general-dashboard, what-if]
+build_cost: 4
+---
 
-Storytelling. Vehicle: a page read top to bottom, with charts beside text, reasoning, and caveats. The insight, the narrative, and the evidence are the same as in other storytelling templates. This file only changes the vehicle.
+# Report
+
+A page read top to bottom, with charts beside text, reasoning, and caveats. The insight, the narrative, and the evidence work as in the other storytelling templates. This file only sets the vehicle.
+
+## Inputs to confirm
+
+Run [confirm-story.md](confirm-story.md) in Phase 2b: the headline (the summary in the header), 3–5 beats (each beat becomes a section), and what the data doesn't show (the method section).
 
 ## Purpose
 
 - **Goal.** Explain findings so a reader can follow the reasoning and the limits.
-- **Task.** Document what was analyzed, what was found, and what the data cannot say.
+- **Task.** Document what was analyzed, what was found, and what the data can't say.
 - **Audience.** Readers who need evidence and caveats, not only the answer.
-- **Seen as.** Read alone. Light interaction: scroll and jump to sections.
-- **Aliases.** Report, write-up, long-form, memo, "document the analysis", "evidence", "with methodology", "findings and caveats".
 
 ## Layout or structure
 
