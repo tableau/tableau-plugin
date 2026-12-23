@@ -8,8 +8,11 @@ description: >-
 category: storytelling
 drives: author
 seen_as: [presented-live]
-goals: [decide-in-a-meeting, persuade]
-variants: []
+signals:
+  strong: [decide-in-a-meeting, persuade, headline-and-beats]
+  partial: [document-evidence]
+  against: [react-now, look-up-items, try-a-change, reach-a-target, many-fields-no-headline]
+variants: {}
 aliases: [slide deck, slide show, slides, deck, presentation, present, briefing, briefing deck, walk through, talk track, "for the meeting"]
 data_gate: At least three findings that can build to a recommendation.
 fallback: Suggest report if two findings hold; otherwise settle the insight first.
@@ -69,6 +72,8 @@ The shell is the files in [resources/](resources/), except `slide-layouts.css`, 
 | [slide-layouts.css](resources/slide-layouts.css) | Content: the slide canvas, the layouts below, and the type role variables on `.deck` |
 | [deck-stage.js](resources/deck-stage.js) | A classic script that exposes `DeckStage`. It wires the shell controls, builds thumbnails and sections, and scales the stage, publishing the scale as `--deck-scale` on `.deck`. It doesn't call Tableau |
 | [deck-tableau.js](resources/deck-tableau.js) | A classic script that exposes `DeckTableau`. It loads speaker notes from the workbook settings, makes them editable in authoring mode, and saves edits back |
+
+The deck root in `deck-stage.html` carries `data-shell` and `data-shell-content=".slide"`, which tell the preview check that everything outside the slides is the shell. Keep both attributes when you merge the markup.
 
 Copy the files; don't rewrite them. Edit only the slides in the HTML, and tune the `--deck-*` knobs if the spec asks for it. Load order: Extensions API, `deck-stage.js`, `deck-tableau.js`, then `app.js`. In `app.js`, mount the deck and render first, then initialize the Extensions API and connect the deck:
 
@@ -191,9 +196,15 @@ Set the deck default on the root (`data-transition`), and override it per slide 
 
 Use one transition for the whole deck, and at most one other for a deliberate break, such as a push into each new section. Instant or slow fade suit most data decks; a moving transition draws the eye away from the chart.
 
-## Recording it in the spec
+## Spec sections
 
-For each slide, the design spec records its section, layout (and alignment for title slides), its pieces and what each proves, the transition if it differs from the deck default, and its speaker notes (the user's, or the drafted talk track). It also records the deck default transition and the starting view.
+Add a `## Slides` section to `DESIGN.md`. For each slide it records the slide `id`, its section, layout (and alignment for title slides), its pieces and what each proves, the transition if it differs from the deck default, and its speaker notes (the user's, or the drafted talk track). It also records the deck default transition and the starting view.
+
+**Checks** ([verify-spec.md](../../../3-design/verify-spec.md)):
+
+- [ ] Every beat in the Story section maps to a slide, and the first slide states the headline.
+- [ ] Every slide has a stable `id`, a layout from Slide layouts, and no more than six pieces.
+- [ ] The last slide states the recommendation and what the data doesn't show.
 
 ## Practices for this template
 
@@ -207,6 +218,15 @@ For each slide, the design spec records its section, layout (and alignment for t
   - **`Additional info:`** not part of the talk track: one fact the slide leaves out but the presenter may be asked about: how a measure is defined, a caveat, the scope or date range, or the figure behind the chart. It comes from the data or from the user, never a guess.
 - Notes are saved text and don't refresh with the data. Use only figures you checked against the aggregates, and put any figure that has to stay current on the slide, filled from the data.
 - Typical failures: slides that are data dumps; titles that name a topic so the sequence does not read as a story; text over the density budget, which clips or runs into the source line.
+
+## Verify
+
+App checks for [verify-app.md](../../../4-build/verify-app.md), Template:
+
+- [ ] **The titles read as the story**, in order, with no other text (the report's `slides` list). *Read.*
+- [ ] **Every slide is within the density budget** (Typography) and has a stable `id`. *Report, grep.*
+- [ ] **Each slide's chart is drawn when its slide is shown**, in Presentation, Slide, and Grid views. *Report (the check renders Grid view first).*
+- [ ] **Every slide has a speaker note** in its `<aside class="slide-notes">`: a talk track, then an `Additional info:` paragraph (Practices for this template). *Read.*
 
 ## Tricky builds
 

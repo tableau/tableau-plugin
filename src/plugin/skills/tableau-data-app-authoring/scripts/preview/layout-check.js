@@ -31,8 +31,9 @@
  * inside [data-interaction="static"], slide by slide on a deck
  * (chart-design.md, Chart tooltip and Default interactivity).
  *
- * The shell (on a deck, everything in .deck outside the slides, except chart
- * tooltips) is not content and is not checked.
+ * The shell (everything inside [data-shell] outside its data-shell-content
+ * containers, except chart tooltips; on a deck, everything in .deck outside the
+ * slides) is not content and is not checked.
  *
  * Works for any template. Hidden deck slides use visibility: hidden, which keeps
  * their layout, so every slide is checked in one pass. Thumbnail copies
@@ -55,8 +56,16 @@
     // Screen-reader-only text is clipped to 1px on purpose.
     if (el.closest('.is-thumb, script, style, template, noscript, .slide-notes, ' +
       '.sr-only, .visually-hidden, [class*="sr-only"], [data-layout-check="off"]')) return true;
-    // The shell is not content (design-system.md, Style layers).
-    return !!(el.closest('.deck') && !el.closest('.slide') && !el.closest(TIP_SELECTOR));
+    // The shell is not content (design-system.md, Style layers). A shell root
+    // carries data-shell, and data-shell-content names its content containers
+    // (templates/routing.md, Body sections). .deck covers decks built before that.
+    if (el.closest(TIP_SELECTOR)) return false;
+    var shell = el.closest('[data-shell]');
+    if (shell) {
+      var content = shell.getAttribute('data-shell-content');
+      return !(content && el.closest(content));
+    }
+    return !!(el.closest('.deck') && !el.closest('.slide'));
   }
 
   function px(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }

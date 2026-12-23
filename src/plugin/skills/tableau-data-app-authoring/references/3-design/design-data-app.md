@@ -58,7 +58,7 @@ For every region that shows data, define the queries that feed it.
 - **Which state it depends on**: the filters, selection, levers, or step that change its result. Phase 4 re-runs exactly these queries when that state changes.
 - Query at the grain the view draws. Aggregate and derive in the query, not in JS. Never pull a full table to the client to group it, and load row-level detail only when a detail view opens.
 - Fields must be `COLUMN` fields from the Phase 1 profile, or be marked `assumed` or `unverified` with their fallback. A sensitive field needs the user's confirmation.
-- For what-if, tag every figure `observed`, `override`, or `calculated`, and keep the observed store and the what-if store apart ([what-if/template.md](../2-discover/templates/what-if/template.md)).
+- Add what the template's `## Spec sections` asks of the Data map (what-if, for example, tags every figure `observed`, `override`, or `calculated`).
 - Several datasources are queried separately and combined in `app.js`. There is no blending or joins.
 
 **Output:** DESIGN.md `## Data map`. The union of the fields becomes `Resources/DATA-CONTRACT.md` and the wiring descriptor in Phase 4.
@@ -91,7 +91,7 @@ Then apply the design-system rules to the views from Step 4: which marks are the
 
 ## Step 6: Create the spec
 
-Fill [design-spec-template.md](design-spec-template.md) into `$WORK/design/DESIGN.md`: the header lines from Phase 2, the frame, and the outputs of Steps 1–5, plus the template's own section (the Story for storytelling, the Model for what-if), the assumptions, and the open items. Record everything the user didn't say as an assumption.
+Fill [design-spec-template.md](design-spec-template.md) into `$WORK/design/DESIGN.md`: the header lines from Phase 2, the frame, and the outputs of Steps 1–5, plus the Story for a storytelling template and every section in the template's `## Spec sections`, the assumptions, and the open items. Record everything the user didn't say as an assumption.
 
 The user's own instructions win over any template default. If a request contradicts a template (a deck with two charts per slide), follow the request, keep the rest of the template, and note the departure.
 

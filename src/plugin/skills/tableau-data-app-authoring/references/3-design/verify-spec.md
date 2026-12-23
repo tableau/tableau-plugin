@@ -26,9 +26,8 @@ Report in one short block to the user: what you fixed that changes what they gav
 
 ## DESIGN.md: template inputs
 
-- [ ] **`general-dashboard`:** a variant, 2–5 ranked questions, and for monitoring either the four action points or "flags unverified".
-- [ ] **`what-if`:** a Model section with the outcome, direction and goal, scope, questions offered, each lever's range and its basis, cases, baseline, the formula or method, reliability or "unverified", and limits. Every figure carries a source tag. Goal seek, if offered, has an objective and a bound on every lever. Observed and what-if stores are separate.
-- [ ] **Storytelling:** a Story section with a headline, 3–5 beats (3–6 for scrollytelling), each beat with a query that was validated, at least one limit, and "Confirmed by user: yes". Each beat maps to a region.
+- [ ] **The template's own checks:** every item in the **Checks** list of its `## Spec sections` ([templates/routing.md](../2-discover/templates/routing.md), Body sections), for the lead template and each combined one. A template with no such section adds none.
+- [ ] **Storytelling:** a Story section with a headline, the beat count the template's `## Inputs to confirm` sets (3–5 by default), each beat with a query that was validated, at least one limit, and "Confirmed by user: yes". Each beat maps to a region.
 
 ## DESIGN.md: views
 

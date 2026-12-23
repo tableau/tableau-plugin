@@ -9,8 +9,12 @@ description: >-
 category: exploratory
 drives: viewer
 seen_as: [checked-regularly]
-goals: [react-now, review-goals, look-up-items, how-are-we-doing]
-variants: [monitoring, performance, item]
+signals:
+  strong: [many-fields-no-headline]
+variants:
+  monitoring: [react-now, how-are-we-doing]
+  performance: [review-goals]
+  item: [look-up-items]
 aliases: [dashboard, explorer, scorecard, KPI tracker, monitor, status board, self-serve, "track our …", "show me the key numbers", "let people slice it"]
 data_gate: At least two dimensions or two measures worth slicing.
 fallback: Ask for another datasource, or offer a thinner page with what exists.
@@ -60,6 +64,15 @@ Define the metric hierarchy before placing anything.
 ## Primary interaction
 
 Filter, select, and drill. Highlight by default, so other views keep their context. Filter when the task is to narrow everything. Clearing is defined: the same mark again, Escape, or a clear chip. Keyboard reaches every control.
+
+## Spec sections
+
+No extra section. The `Variant:` line holds the variant, the Priorities table holds the ranked questions, and for monitoring the flag thresholds go under Views (each flagged view's Benchmark and annotations), or "flags unverified".
+
+**Checks** ([verify-spec.md](../../../3-design/verify-spec.md)):
+
+- [ ] A `Variant:` line, and 2–5 ranked questions in Priorities.
+- [ ] For monitoring: the four action points on each flagged view, or "flags unverified".
 
 ## Practices for this template
 

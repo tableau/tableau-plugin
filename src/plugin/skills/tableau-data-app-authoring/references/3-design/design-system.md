@@ -11,13 +11,13 @@ Whatever the source, the result is **one CSS file with the names below**: `$WORK
 An app has two kinds of parts, and three layers decide how they look.
 
 - **Content** is everything the app draws for the spec: titles and text, KPI figures, charts and everything that belongs to a chart (its labels, legend, annotations, and its **chart tooltip**, the tooltip of a data mark), controls, and the loading, empty, and error states. Content is styled by layers 1 and 2.
-- **The shell** is a ready-made frame a template ships around the content, with its own HTML, CSS, and JS in the template's `resources/`: for a Slide Deck, the deck stage (the views, menu, nav, rail, grid, zoom, notes, and presenter window). A template that has one says so in a `## Shell` section of its template.md. The shell is layer 3. Most templates have none.
+- **The shell** is a ready-made frame a template ships around the content, with its own HTML, CSS, and JS in the template's `resources/`. To find out whether a template has one, look for a `## Shell` section in its template.md: that section names the shell's files, how to wire them, and which parts are content. With no such section, there is no shell and layer 3 doesn't apply. The shell is layer 3.
 
 | Layer | What | Decides | Applies to |
 |---|---|---|---|
 | **1. Style** (final say) | The app's `design-tokens.css` (the preset the user chose, the look they described, or their file), the rules in this file, and [chart-design.md](chart-design.md) | Families, colors, surfaces, borders, shadows, radii, spacing, motion; the type roles and cadence; how each chart element and the chart tooltip use them | All content |
-| **2. Template** | The template's Typography section and its content CSS (for a deck, `slide-layouts.css`) | The type scale (each role's size, weight, case, and tracking; the number of tiers, the largest size, the floor; the density budget) and the layout. Never a family, color, border, or shadow | The content of an app on that template |
-| **3. Shell** | The template's shell files, as shipped | Its own look (its interface font, sizes, and `--deck-*`-style knobs) and behavior | Only the shell |
+| **2. Template** | The template's Typography section and any content CSS it ships in `resources/` (its `## Shell` section says which files are content) | The type scale (each role's size, weight, case, and tracking; the number of tiers, the largest size, the floor; the density budget) and the layout. Never a family, color, border, or shadow | The content of an app on that template |
+| **3. Shell** | The template's shell files, as shipped | Its own look (its interface font, sizes, and the knobs its `## Shell` section lists) and behavior | Only the shell |
 
 How they combine:
 
@@ -83,7 +83,7 @@ Type works in three layers, and every app uses all three:
 | Scale | Each role's size, and its weight, case, and tracking where the template treats it; the number of tiers, the largest size and the floor | The template's Typography section; the default scale below when it has none |
 | Chart text | Which role each chart element uses | [chart-design.md](chart-design.md), Chart text |
 
-**Role variables carry the scale.** The root of the app's content (the template's root, `.deck` for a deck, else `#app`) sets one CSS variable per role: `--type-display`, `--type-title`, `--type-dek`, `--type-heading`, `--type-body`, `--type-label`, `--type-eyebrow`, `--type-meta`, and `--type-floor`. Page CSS and chart code both read sizes from these, so a chart lands on the same ladder as the text around it, inside any template. They are container variables, not tokens: they are set by template or app CSS, not by `design-tokens.css`.
+**Role variables carry the scale.** The root of the app's content (the root the template's Typography section names, else `#app`) sets one CSS variable per role: `--type-display`, `--type-title`, `--type-dek`, `--type-heading`, `--type-body`, `--type-label`, `--type-eyebrow`, `--type-meta`, and `--type-floor`. Page CSS and chart code both read sizes from these, so a chart lands on the same ladder as the text around it, inside any template. They are container variables, not tokens: they are set by template or app CSS, not by `design-tokens.css`.
 
 ### Roles
 

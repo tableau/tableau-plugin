@@ -42,9 +42,9 @@ you change the app, update `DESIGN.md` in the same turn, before you re-package.
 **Division of labor: you write ALL the code, every stage, always — including
 `app.js`.** The human "vibe codes" by describing what they want (criteria,
 theme, vibe, target insights) — they do not write `app.js` themselves. Read
-the bundled guides before authoring: [Design the app](references/design-flow.md)
-(settle the frame, template, and spec with the user), [Design a data app](references/design-data-app.md)
-(principles for what to build), and [Build a data app](references/build-data-app.md) (how, using this
+the bundled guides before authoring: the design phases (Design the app below: settle the frame, template, and spec
+with the user), [Design a data app](references/3-design/design-data-app.md)
+(principles for what to build), and [Build a data app](references/4-build/author-app.md) (how, using this
 skill's local tools). Only skip authoring `app.js` if the human explicitly says
 they want to write it themselves for this app (rare) — see the exception at
 the end of Author `app.js` below.
@@ -113,46 +113,41 @@ it as completion.
 
 ## Design the app
 
-**Do not call `scaffold-data-app` until the steps below are done** (or a skip
-rule in the design flow applied and you said so in one line). Once Preflight
-passes, design every **new** app with the user. **Read
-[Design the app](references/design-flow.md) first.** It has the skip rules, the
-prompts, and how to record the answers. In order:
+**Do not call `scaffold-data-app` until the phases below are done** (or a skip
+rule in one of them applied and you said so in one line). Once Preflight
+passes, design every **new** app with the user, reading each phase's guide as
+you reach it. Each guide has its own skip rules, prompts, and output.
 
-1. **Frame and ground.** Ask what the conversation hasn't answered, in one
-   message with a suggested answer for each: purpose, audience, the decision,
-   and how it will be seen. Find the datasource, then profile it (metadata and
-   aggregates; never sample rows; confirm sensitive fields). See
-   [Intake and data evidence](references/intake-and-data.md).
+1. **Frame and ground** ([frame-and-ground.md](references/1-frame/frame-and-ground.md)).
+   Ask what the conversation hasn't answered, in one message with a suggested
+   answer for each: purpose, audience, the decision, and how it will be seen.
+   Find the datasource, then profile it (metadata and aggregates; never sample
+   rows; confirm sensitive fields).
 2. **Template and look.** One message, two questions. First, which template:
-   you choose the top one to three from what Frame and ground found, using
-   [routing](references/templates/routing.md), with a reason tied to this data
-   that says who drives. Each template carries a category tag, exploratory (the
-   viewer drives) or storytelling (the author drives), and the tag is one main
-   factor in the choice (see [categories](references/templates/categories.md)).
-   There is no separate category question. Offer combine and no template, and
-   let the user just type a template. Second, which design tokens: the Tableau
-   tokens in light, dark, or both; their own file; or a description in words
-   you turn into tokens. Wait for both answers. The template the user chose is
-   what `scaffold-data-app` receives. See
-   [Design system](references/design-system.md).
-3. **Confirm the story (storytelling templates only).** Confirm the headline and
-   beats against the data ([Confirm the insight](references/insight-checkpoint.md)).
-   Other templates skip this step.
-4. **Design spec.** Settle the questions, controls, and (for what-if) the model
-   from the frame and the data, and map each question to fields and a chart
-   ([Chart selection](references/chart-selection.md),
-   [Layout and interaction](references/layout-and-interaction.md),
-   [Visual system](references/visual-system.md)). **Don't ask for confirmation.**
-   The app is treated as an internal product: say in one line what you are
-   building and go straight to scaffolding. Show the spec and wait only if the
-   user asked to review it first.
+   choose the top one to three from what Frame and ground found, using
+   [template routing](references/2-discover/templates/routing.md), with a
+   reason tied to this data that says who drives. The templates are the folders
+   in `references/2-discover/templates/`; routing reads their frontmatter, so
+   don't work from a list of names. There is no separate category question.
+   Offer combine and no template, and let the user just type a template.
+   Second, which design tokens
+   ([design-tokens routing](references/2-discover/design-tokens/routing.md)).
+   Wait for both answers. Then confirm the picked template's inputs, as its
+   `## Inputs to confirm` section says: for a storytelling template, that is
+   the story check ([confirm-story.md](references/2-discover/templates/confirm-story.md)).
+3. **Design spec** ([design-data-app.md](references/3-design/design-data-app.md)).
+   Settle the questions, controls, views, and look from the frame, the data,
+   and the template's sections, and write `DESIGN.md` from
+   [the spec template](references/3-design/design-spec-template.md) until
+   [verify-spec.md](references/3-design/verify-spec.md) passes. **Don't ask for
+   confirmation.** The app is treated as an internal product: say in one line
+   what you are building and go straight to scaffolding. Show the spec and wait
+   only if the user asked to review it first.
 
-The user's own instructions win over any template default. The answers are held
-until the workspace exists, then recorded in `Resources/.agents/design.md` (and
-`insight.md` for a story). That spec, and the tokens in
-`content/src/design-tokens.css`, are packed into the `.twbx` and kept current as
-the app changes.
+The user's own instructions win over any template default. The design is held
+in `$WORK/design/` until the workspace exists, then copied into `Resources/`.
+That spec, and the tokens in `content/src/design-tokens.css`, are packed into
+the `.twbx` and kept current as the app changes.
 
 ## Scaffold and finalize the workspace
 
@@ -164,13 +159,13 @@ user chose:
 
 > scaffold-data-app({ datappName: "Sales Demo", template: "briefing-deck" })
 
-`template` is the canonical key from `Template:` (`general-dashboard`,
-`what-if`, `briefing-deck`, `report`, or `scrollytelling`): never an alias, a
-category name, or the variant. For combined templates send the lead template.
-For no template, omit it. Send it only when the tool's schema lists `template`
-and the key is one of its allowed values; otherwise leave it out and carry on.
-Repeat the same value on every scaffold call. The rules are in
-[Pass the template to the scaffold](references/design-flow.md#pass-the-template-to-the-scaffold).
+`template` is the canonical key from `Template:` (the template's `name`,
+which is its folder name): never an alias, a label, a category name, or the
+variant. For combined templates send the lead template. For no template, omit
+it. Send it only when the tool's schema lists `template` and the key is one of
+its allowed values; otherwise leave it out and carry on. Repeat the same value
+on every scaffold call. The rules are in
+[Pass the template to the scaffold](references/2-discover/templates/routing.md#pass-the-template-to-the-scaffold).
 
 The preflight must establish that `scaffold-data-app` is callable. If the tool
 is present but the scaffold call fails, report the error and stop. Do not
@@ -445,16 +440,15 @@ theme, target insights, audience) and you turn that into the actual
 `ds.queryAsync(...)` → chart implementation.
 
 Author from the design spec. With a template (any key but `none`),
-read before writing code, in this order (see
-[Design the app](references/design-flow.md), "Reading order when authoring"):
-the template's spec under `references/2-discover/templates/`, `Resources/.agents/insight.md`
-for a story, [Design system](references/3-design/design-system.md) (and wire the tokens
+read before writing code, in this order:
+the template's `template.md` under `references/2-discover/templates/<name>/` (and
+its `resources/`, if it has a shell), the Story section of `DESIGN.md` for a story, [Design system](references/3-design/design-system.md) (and wire the tokens
 into the workspace as it says, unless `Design system:` is `none`),
 [Chart selection](references/3-design/chart-selection.md),
 [Chart design](references/3-design/chart-design.md) (fitting labels, chart text,
 default interactivity),
 [Layout and interaction](references/3-design/layout-and-interaction.md),
-[Data binding](references/data-binding.md), and
+[Data binding](references/4-build/data-binding.md), and
 [Build a data app](references/4-build/author-app.md) (how — introspect the
 datasource, edit `content/src/app.js`, follow the sandbox rules in its
 `AUTHOR YOUR APP HERE` comment). [Design a data app](references/3-design/design-data-app.md)
@@ -517,7 +511,7 @@ Run this whenever the app needs to reach a host outside its package: the user
 asks for an external API (at the start of the session or after the app is
 published), or `app.js` calls one. The rules behind these steps (two-part
 allowlisting, origin format, CORS) live in
-[Calling external APIs](references/external-apis.md).
+[Calling external APIs](references/4-build/external-apis.md).
 
 1. **Get a fresh site allow-list.** Call `scaffold-data-app` again with the
    app's name and the same `template` (from `design.md`), and use only its `allowedOrigins`; ignore the zip and plan. The
@@ -671,10 +665,10 @@ constraints:
 
 ### External origins and package hosting
 
-Read [Calling external APIs](references/external-apis.md) before building
+Read [Calling external APIs](references/4-build/external-apis.md) before building
 anything that leaves the package: it covers what the sandbox blocks no matter
 what, allowlisting, CORS, and how to debug a blocked call. What the package
-host serves is in [Build a data app](references/build-data-app.md), Sandbox and
+host serves is in [Build a data app](references/4-build/author-app.md), Sandbox and
 lifecycle rules. `package_twbx.py` warns about undeclared origins and
 package-relative `fetch()`.
 
@@ -705,14 +699,15 @@ package-relative `fetch()`.
   template, so offer templates anyway.
 - Don't ask the user to confirm the design spec by default: the app is treated
   as an internal product, and the only design stops are the Step 2 questions,
-  the story check for a storytelling template, and a what-if with no model.
+  the story check for a storytelling template, and a template input that may
+  not be suggested (such as a what-if model).
 - Don't package a changed app without updating `Resources/.agents/design.md`.
 - Don't send anything but an exact template key as `template`: no alias, no
   category (`exploratory`, `storytelling`), no variant. Send it only when the
   tool's schema accepts it, and send the same value on every scaffold call for
   the app. Don't ask the user a separate category question.
 - Don't put raw colors in app CSS or JS where a design token exists. Use the
-  names in [Design system](references/design-system.md), and only names listed
+  names in [Design system](references/3-design/design-system.md), and only names listed
   there. The tokens live in `content/src/design-tokens.css`, whether they are
   Tableau's, generated from a description, or mapped from the user's file.
 - Combine templates only as the user chose, and say what the viewer meets where

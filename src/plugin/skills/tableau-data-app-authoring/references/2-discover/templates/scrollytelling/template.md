@@ -8,8 +8,10 @@ description: >-
 category: storytelling
 drives: author
 seen_as: [read-alone]
-goals: [explain, engage]
-variants: []
+signals:
+  strong: [explain, engage, headline-and-beats]
+  against: [react-now, look-up-items, try-a-change, reach-a-target, many-fields-no-headline]
+variants: {}
 aliases: [scrollytelling, scrolly, "scroll through", "story that unfolds", "explain step by step to readers"]
 data_gate: A headline finding with 3–6 beats that one chart can show in turn.
 fallback: Suggest briefing-deck.
@@ -46,12 +48,21 @@ Run [confirm-story.md](../confirm-story.md) in Phase 2b: the headline, 3–6 bea
 
 Scroll sets the active step; buttons and keyboard do the same. The chart state comes from the step index, not from scroll position alone. Motion respects `prefers-reduced-motion`.
 
+## Spec sections
+
+Add a `## Steps` section to `DESIGN.md`: for each step, the beat it carries and the chart state it needs (what is highlighted, what range), all on the one shared chart.
+
+**Checks** ([verify-spec.md](../../../3-design/verify-spec.md)):
+
+- [ ] 3–6 steps, one per beat, each with a defined chart state.
+- [ ] Every chart state is one the shared chart can show.
+
 ## Practices for this template
 
 - One claim per step.
 - The chart state for each step is defined up front (what is highlighted, what range).
 - Text and chart stay in sync: the chart never shows a state its step does not describe.
-- Confirm the headline and 3–5 beats against aggregates before handing off.
+- Confirm the headline and 3–6 beats against aggregates before handing off.
 - Typical failures: animation for its own sake; text and chart out of sync.
 
 ## Tricky builds

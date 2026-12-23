@@ -1,9 +1,9 @@
 # Build a data app — the HOW (workflow + mechanics)
 
-> The **HOW** layer of authoring, adapted for this skill's local MCP tools. The design flow
-> ([design-flow.md](../design-flow.md)) has already settled the frame, template, and spec; read
+> The **HOW** layer of authoring, adapted for this skill's local MCP tools. The design phases
+> ([frame](../1-frame/frame-and-ground.md), [templates](../2-discover/templates/routing.md), [design](../3-design/design-data-app.md)) have already settled the frame, template, and spec; read
 > [design-data-app.md](../3-design/design-data-app.md) for the principles behind them and
-> [data-binding.md](../data-binding.md) for how the spec's regions become queries and state in
+> [data-binding.md](data-binding.md) for how the spec's regions become queries and state in
 > `app.js`. This file owns the workflow;
 > the in-code mechanics (sandbox rules, VDS query shape, safe DOM, Vega-Lite-local) are owned by the
 > `AUTHOR YOUR APP HERE` comment block in the scaffolded `content/src/app.js` — follow it there, this
@@ -45,7 +45,7 @@ packed into the `.twbx` and is current only as of packaging. Two consequences:
    then the starter handoff (the SKILL's 'Author `app.js`' default) is enough.
 2. **Identify the datasource(s).** The design flow already found the target datasource and its LUID
    during Frame and ground; reuse them rather than asking again. If the design was skipped (see
-   "When to skip" in [design-flow.md](../design-flow.md)) or the spec names a datasource you haven't
+   Skip in [frame-and-ground.md](../1-frame/frame-and-ground.md)) or the spec names a datasource you haven't
    resolved, find it with `list-datasources` (ask the user which one if ambiguous). You can wire any
    number if the app genuinely needs them — all in one 'Wire a datasource in' run, primary first.
    Each LUID drives both the `.twb` wiring and your introspection queries. If the user supplies a
@@ -60,7 +60,7 @@ packed into the `.twbx` and is current only as of packaging. Two consequences:
    - `query-datasource({ datasourceLuid, query, limit })` → preview real VDS `{ data: [...] }` rows
      so you can sanity-check the exact query the app will run before you commit to a chart. Match
      columns by field caption/name, not by position. Prefer aggregates to raw rows (see the
-     sensitive-field rule in design-flow.md).
+     sensitive-field rule in [frame-and-ground.md](../1-frame/frame-and-ground.md), Profile it).
    - **Save each result the app will use as a fixture** in `$WORK/fixtures/`, one JSON file per
      query: `{"datasource": "<caption>", "query": {...}, "data": [rows]}`, where `query` is the
      exact query `app.js` will pass to `queryAsync()`. Step 5 renders the app with them. They stay
@@ -95,7 +95,7 @@ the `renderStarter(...)` call with the real flow:
 
 Prefer to derive new fields / change data shapes **at query time** rather than in JS. Follow the
 design spec for regions, charts, and interactions, and structure the code as
-[data-binding.md](../data-binding.md) describes. Apply the tokens from
+[data-binding.md](data-binding.md) describes. Apply the tokens from
 [design-system.md](../3-design/design-system.md) rather than raw colors, and take text sizes from
 the container's type role variables (design-system.md, Type hierarchy). Draw each view as
 [chart-design.md](../3-design/chart-design.md) says: fit the labels to the box before drawing,
@@ -107,14 +107,12 @@ narrative, and integrity.
 
 Write the chart tooltip in `styles.css` from [chart-design.md](../3-design/chart-design.md), Chart tooltip: the tokens' tooltip colors and the chart's type roles, at screen size. It is part of the chart, not a generic tooltip.
 
-For a Slide Deck (`briefing-deck`), start from the template's shell, the deck stage, used as shipped: copy
-`deck-stage.css`, `slide-layouts.css`, `deck-stage.js`, and `deck-tableau.js` into `content/src/`,
-merge `deck-stage.html` into `index.html`, and render each slide from `deck:change`. After
-`initializeAsync()`, call `DeckTableau.connect(deck)` so speaker notes load from and save to the
-workbook settings
-([briefing-deck/template.md](../2-discover/templates/briefing-deck/template.md), Shell: the deck stage).
-Write a speaker note in each slide's `<aside class="slide-notes">`: a short talk track, then an
-`Additional info:` paragraph (same file, Practices for this template).
+If the template has a `## Shell` section, start from its shell, used as shipped: copy the files
+from the template's `resources/` and wire them exactly as that section says (which files go into
+`content/src/`, what merges into `index.html`, load order, and the `app.js` hooks). Then follow
+the template's Practices and Tricky builds sections for the content. A template's own build steps
+live only in its template.md ([templates/routing.md](../2-discover/templates/routing.md), Body
+sections).
 
 Reconciling the headline numbers against the `query-datasource` aggregates is part of
 [verify-app.md](verify-app.md) (Data truth).

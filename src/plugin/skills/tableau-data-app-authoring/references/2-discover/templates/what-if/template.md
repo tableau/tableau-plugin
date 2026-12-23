@@ -9,8 +9,10 @@ description: >-
 category: exploratory
 drives: viewer
 seen_as: [checked-regularly, working-session]
-goals: [try-a-change, reach-a-target]
-variants: []
+signals:
+  strong: [try-a-change, reach-a-target, lever-and-outcome]
+  against: [react-now, review-goals, decide-in-a-meeting, document-evidence, headline-and-beats]
+variants: {}
 aliases: [what-if, scenario, simulator, sensitivity, levers, goal seek, break-even, "try changing …", "if we set …", "what would it take to …"]
 data_gate: >-
   At least one outcome measure, one input the viewer can change, and a formula
@@ -50,7 +52,7 @@ Ask these in Phase 2b, in one message, with a suggestion drawn from the frame an
 4. **Levers:** each lever's meaning, range, and the basis for the range (history, a policy or contract limit, a capacity, or the user's judgment), plus any dependencies between levers.
 5. **Cases:** about three to five named cases, and which levers each one changes.
 6. **Baseline:** what the unchanged case is (usually the current observed values).
-7. **Model:** the formula or method that links the levers to the outcome, and a reliability measure if one exists (otherwise it is "unverified"). **If there is no formula or model, stop and ask.** Say so, and offer to define the model first. This is the one input you can't suggest, because the model can't be invented.
+7. **Model:** the formula or method that links the levers to the outcome, and a reliability measure if one exists (otherwise it is "unverified"). **If there is no formula or model, stop and ask.** Say so, and offer to define the model first. This is the one input you may not fill with a suggestion, because the model can't be invented: it stops the flow until it is settled.
 
 Break-even points and reliability are recorded only when the model or the user supplies them. Otherwise mark them unverified.
 
@@ -76,6 +78,27 @@ Include an optional part only when the decision needs it. Most apps need levers,
 Move a lever, switch or save a named case, reset to baseline. One edit updates every dependent result together, with a live readout while changing. Linked views stay in sync.
 
 Secondary: run a goal seek within stated limits, save its plan as a case, and start a sensitivity sweep from any case. Results flow from one step to the next instead of being retyped. Reason: people rarely stop after one question; they find a plan, then test how robust it is.
+
+## Spec sections
+
+Add a `## Model` section to `DESIGN.md`. It records every input from Inputs to confirm, plus the model's limits and a source tag for every figure (Two stores, below):
+
+```markdown
+## Model
+Outcome (field, direction, goal); scope; questions offered; levers (meaning,
+range, range basis, dependencies); cases (name, levers); baseline; goal-seek
+objective and bounds; formula or method; reliability (or "unverified"); limits;
+figures with source tags (observed | override | calculated) and their inputs.
+```
+
+In the Data map, tag every figure `observed`, `override`, or `calculated`, and keep the observed store and the what-if store apart.
+
+**Checks** ([verify-spec.md](../../../3-design/verify-spec.md)):
+
+- [ ] The Model section has the outcome, direction and goal, scope, questions offered, each lever's range and its basis, cases, baseline, the formula or method, reliability or "unverified", and limits.
+- [ ] Every figure carries a source tag.
+- [ ] Goal seek, if offered, has an objective and a bound on every lever.
+- [ ] The observed and what-if stores are separate.
 
 ## Practices for this template
 
@@ -133,10 +156,6 @@ Secondary: run a goal seek within stated limits, save its plan as a case, and st
 - When the model or the user supplies a reliability measure (fit, error, interval, back-test), state next to the outcome in plain words how far to trust it and what to do if trust is low, such as gathering more data or testing a smaller change. A fit score alone does not tell a viewer what to do. Reason: people will not follow a prediction blindly, and they should not.
 - When no reliability measure exists, say the reliability is unverified. Do not infer one from the data or the formula.
 - The viewer does not have to understand the formula to read the result. The spec still records the formula.
-
-### What the spec records
-
-The spec's Model section records every input from Inputs to confirm, plus the model's limits and a source tag for every figure (below). [verify-spec.md](../../../3-design/verify-spec.md) checks them.
 
 ### Two stores, so a what-if cannot overwrite a query
 

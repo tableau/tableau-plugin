@@ -112,12 +112,6 @@ Each item says how to check it: **report** (preview_app.py), **look** (the scree
 
 ### Template
 
-Apply the template's own practices (its template.md, "Practices for this template").
+Apply the template's own practices (its template.md, "Practices for this template"), and every check in its `## Verify` section, if it has one.
 
-- [ ] **The shell is as shipped**: its files are copied, not restyled, unless the user asked for a change to it, and no content takes its font. *Read (diff the shell files against the template's `resources/`).*
-
-For a Slide Deck:
-
-- [ ] **The titles read as the story**, in order, with no other text (the report's `slides` list). *Read.*
-- [ ] **Every slide is within the density budget** (template.md, Typography) and has a stable `id`. *Report, grep.*
-- [ ] **Each slide's chart is drawn when its slide is shown**, in Presentation, Slide, and Grid views. *Report (the check renders Grid view first).*
+- [ ] **The shell is as shipped** (templates with a `## Shell` section): its files are copied, not restyled, unless the user asked for a change to it, and no content takes its font. Its root keeps `data-shell` and `data-shell-content`. *Read (diff the shell files against the template's `resources/`).*

@@ -9,8 +9,11 @@ description: >-
 category: storytelling
 drives: author
 seen_as: [read-alone]
-goals: [document-evidence, explain]
-variants: []
+signals:
+  strong: [document-evidence, explain, headline-and-beats]
+  partial: [decide-in-a-meeting]
+  against: [react-now, look-up-items, try-a-change, reach-a-target, many-fields-no-headline]
+variants: {}
 aliases: [report, write-up, long-form, memo, "document the analysis", evidence, "with methodology", "findings and caveats"]
 data_gate: At least two dimensions or two measures, enough for several analyses.
 fallback: Suggest briefing-deck if a live walk-through fits.

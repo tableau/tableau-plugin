@@ -4,7 +4,7 @@ The design spec says *what* the app shows and *which state it owns*. This file s
 
 ## What the spec declares
 
-From the template's layout and "What stays and what responds" sections and the question-to-field map ([intake-and-data.md](intake-and-data.md)), name these three before writing code:
+From the template's layout and "What stays and what responds" sections and the question-to-field map ([frame-and-ground.md](../1-frame/frame-and-ground.md)), name these three before writing code:
 
 | Declared | Meaning | Future SDK equivalent |
 |---|---|---|
@@ -16,7 +16,7 @@ Keep these three explicit in the code, using the same ids as the spec. They are 
 
 ## Binding A: use this today
 
-The scaffold gives a raw live-query starter (`ds.queryAsync`, no manifest). Keep its lifecycle and its helpers (`extractData`, `getDataSources`, `renderError`, the `boot()` order) and the sandbox rules in [build-data-app.md](build-data-app.md). Add three things inside the `AUTHOR YOUR APP HERE` block's flow, written in the starter's ES5 style (`var`, `function`) so it runs in the older web engine Tableau Desktop uses.
+The scaffold gives a raw live-query starter (`ds.queryAsync`, no manifest). Keep its lifecycle and its helpers (`extractData`, `getDataSources`, `renderError`, the `boot()` order) and the sandbox rules in [author-app.md](author-app.md). Add three things inside the `AUTHOR YOUR APP HERE` block's flow, written in the starter's ES5 style (`var`, `function`) so it runs in the older web engine Tableau Desktop uses.
 
 ```js
 var ds = null;          // set in boot() after pickDataSource
