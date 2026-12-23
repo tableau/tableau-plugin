@@ -91,6 +91,11 @@ design spec for regions, charts, and interactions, and structure the code as
 file layout or chart count — a good app clearly addresses the user's objective. See
 [design-data-app.md](design-data-app.md) for encoding, narrative, and integrity.
 
+For a Slide Deck (`briefing-deck`), start from the deck stage files: copy
+`deck-stage.css`, `slide-layouts.css`, and `deck-stage.js` into `content/src/`, merge
+`deck-stage.html` into `index.html`, and render each slide from `deck:change`
+([briefing-deck/template.md](../2-discover/templates/briefing-deck/template.md), Deck stage).
+
 Before packaging, reconcile at least three headline numbers in the app against the same
 `query-datasource` aggregates. A chart that renders is not proof that the numbers are right.
 

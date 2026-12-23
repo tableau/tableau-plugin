@@ -24,7 +24,7 @@ Scroll down and the chart changes with each step. The insight, the narrative, an
 
 ## Inputs to confirm
 
-Run [confirm-story.md](confirm-story.md) in Phase 2b: the headline, 3–6 beats (each beat becomes a step), and what the data doesn't show (the closing step). For each beat, also draft the chart state it needs (what is highlighted, what range), so the user confirms the steps against one shared chart.
+Run [confirm-story.md](../confirm-story.md) in Phase 2b: the headline, 3–6 beats (each beat becomes a step), and what the data doesn't show (the closing step). For each beat, also draft the chart state it needs (what is highlighted, what range), so the user confirms the steps against one shared chart.
 
 ## Purpose
 

@@ -1,0 +1,189 @@
+<!doctype html>
+<!--
+  deck-stage.html: the markup of a Slide Deck data app (template `briefing-deck`).
+  Merge into the scaffolded content/index.html (the files go in content/src/,
+  so prefix the paths with src/). Keep the scaffold's own <script> tags (the
+  Extensions API first); add the stylesheets, deck-stage.js and deck-tableau.js
+  as shown. The shell controls below are static; deck-stage.js wires it and builds the
+  thumbnails, the grid sections, and the per-slide notes fields.
+
+  Slides are the only part you write. Each <section class="slide"> is a
+  1920x1080 canvas with one layout class (slide-layouts.css):
+    layout-title · layout-subtitle · layout-top-columns · layout-top-rows · layout-left-rows
+  Per-slide attributes:
+    id="…"                required and stable: speaker notes are saved by slide id,
+                          so they stay with their slide when slides are reordered
+    data-section="…"      groups slides in the rail and the grid (consecutive slides)
+    data-align="center"   title and subtitle slides only; default left
+    data-transition="…"   none | fade | push | move; default is the deck's data-transition
+  Slot text that comes from data is filled by app.js with textContent.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slide Deck</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="deck-stage.css">
+  <link rel="stylesheet" href="slide-layouts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="deck" id="deck" data-deck-id="sales-review" data-view="presentation" data-notes="off" data-notes-editable="false" data-transition="fade">
+
+    <div class="deck-main">
+      <div class="deck-screen">
+        <div class="deck-viewport">
+          <div class="deck-stage">
+
+            <!-- 1. Title: the answer, not the topic -->
+            <section id="answer" class="slide layout-title" data-section="Answer" data-align="left">
+              <header class="slide-header">
+                <h1 class="slide-title" data-slot="headline">West region drove 60% of Q3 growth</h1>
+                <p class="slide-subtext" data-slot="headline-sub">Q3 review · Sales Superstore</p>
+              </header>
+              <aside class="slide-notes">
+                Lead with the answer: West drove most of our Q3 growth. The next slides show where it came from and what we should do about it.
+
+                Additional info: growth is Q3 sales vs Q2 sales, all regions, from Sales Superstore.
+              </aside>
+            </section>
+
+            <!-- 2. Subtitle: a section divider -->
+            <section id="why" class="slide layout-subtitle" data-section="Evidence" data-align="left">
+              <header class="slide-header">
+                <p class="slide-eyebrow">Part 1</p>
+                <h2 class="slide-title">Where the growth came from</h2>
+              </header>
+              <aside class="slide-notes">
+                First, where the growth came from: by region, then by product line.
+
+                Additional info: the regions are the four in the data: Central, East, South, and West.
+              </aside>
+            </section>
+
+            <!-- 3. Top header and columns: one point, its proof -->
+            <section id="drivers" class="slide layout-top-columns" data-section="Evidence" data-transition="push">
+              <header class="slide-header">
+                <h2 class="slide-title">West grew three times faster than any other region</h2>
+                <p class="slide-subtext">Quarterly sales growth by region, Q3 vs Q2</p>
+              </header>
+              <div class="slide-pieces">
+                <figure class="piece piece-chart">
+                  <figcaption class="piece-title">Growth by region</figcaption>
+                  <div class="piece-body" id="slide-3-visual"></div>
+                </figure>
+              </div>
+              <p class="slide-source" data-slot="source">Source: Superstore · as of …</p>
+              <aside class="slide-notes">
+                West grew about three times faster than the next region. This is the gap the rest of the deck explains.
+
+                Additional info: growth is the percent change in sales from Q2 to Q3, per region.
+              </aside>
+            </section>
+
+            <!-- 4. Left header and rows -->
+            <section id="regions" class="slide layout-left-rows" data-section="Evidence">
+              <header class="slide-header">
+                <h2 class="slide-title">Two product lines carried it</h2>
+                <p class="slide-subtext">Share of West's Q3 growth</p>
+              </header>
+              <div class="slide-pieces">
+                <figure class="piece piece-chart"><div class="piece-body" id="slide-4-a"></div></figure>
+                <figure class="piece piece-text">
+                  <div class="piece-body">
+                    <p class="piece-value" data-slot="share">72%</p>
+                    <p>of the growth came from Phones and Chairs.</p>
+                  </div>
+                </figure>
+              </div>
+              <aside class="slide-notes">
+                Inside West, two product lines did most of the work: Phones and Chairs. That's where to act.
+
+                Additional info: the other lines in West grew in line with the other regions.
+              </aside>
+            </section>
+
+            <!-- 5. Close: the recommendation and what the data does not show -->
+            <section id="next-steps" class="slide layout-top-rows" data-section="Recommendation">
+              <header class="slide-header">
+                <h2 class="slide-title">Shift Q4 inventory toward West Phones and Chairs</h2>
+              </header>
+              <div class="slide-pieces">
+                <figure class="piece piece-text"><div class="piece-body"><p>Recommendation…</p></div></figure>
+                <figure class="piece piece-text"><div class="piece-body"><p>What the data doesn't show…</p></div></figure>
+              </div>
+              <aside class="slide-notes">
+                Ask for the decision: move Q4 inventory toward West Phones and Chairs. Then say what we don't know yet.
+
+                Additional info: the data covers sales, not margin or stock levels; check supply before committing.
+              </aside>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- Bottom-center navigation: presentation and slide views -->
+        <div class="deck-nav deck-chrome" role="group" aria-label="Slide navigation">
+          <button type="button" class="deck-icon-button" data-action="prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="deck-page" aria-hidden="true"></span>
+          <button type="button" class="deck-icon-button" data-action="next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Bottom-center zoom: grid view -->
+        <div class="deck-zoom deck-chrome" role="group" aria-label="Grid zoom">
+          <button type="button" class="deck-icon-button" data-action="zoom-out" aria-label="Smaller slides">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="deck-zoom-readout" aria-live="polite"></span>
+          <button type="button" class="deck-icon-button" data-action="zoom-in" aria-label="Larger slides">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </div>
+
+        <div class="deck-hint" aria-hidden="true"></div>
+
+        <!-- Speaker notes save status (Slide and Grid views), set by deck-tableau.js -->
+        <p class="deck-notes-status" role="status" hidden></p>
+      </div>
+
+      <!-- Speaker notes for the active slide: Slide view only (Grid view shows them per slide; Presentation view never does). Editable in authoring mode only (deck-tableau.js) -->
+      <div class="deck-notes" hidden>
+        <label class="deck-notes-label" for="deck-notes-field">Speaker notes</label>
+        <textarea id="deck-notes-field" placeholder="Speaker notes"></textarea>
+      </div>
+    </div>
+
+    <!-- Slide view rail: after main in the DOM so getElementById finds the
+         real slide, not a thumbnail; CSS places it on the left. -->
+    <nav class="deck-rail" aria-label="Slides"></nav>
+
+    <!-- Top-right menu; right-click on any slide opens the same menu -->
+    <button type="button" class="deck-menu-button deck-chrome deck-icon-button"
+            aria-label="Deck menu" aria-haspopup="menu" aria-expanded="false" aria-controls="deck-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="deck-menu" id="deck-menu" role="menu" aria-label="Deck" hidden>
+      <div role="group" aria-label="View">
+        <button type="button" role="menuitemradio" aria-checked="true" data-view="presentation" tabindex="-1">Presentation view</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-view="slide" tabindex="-1">Slide view</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-view="grid" tabindex="-1">Grid view</button>
+      </div>
+      <div class="deck-menu-separator" role="separator"></div>
+      <button type="button" role="menuitemcheckbox" aria-checked="false" data-action="notes" tabindex="-1">Show speaker notes</button>
+      <p class="deck-menu-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> move · <kbd>R</kbd> restart · <kbd>N</kbd> notes</p>
+    </div>
+
+    <div class="deck-live deck-sr-only" aria-live="polite"></div>
+  </div>
+
+  <!-- Scaffold scripts stay as generated (Extensions API first), then: -->
+  <script src="deck-stage.js"></script>
+  <script src="deck-tableau.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

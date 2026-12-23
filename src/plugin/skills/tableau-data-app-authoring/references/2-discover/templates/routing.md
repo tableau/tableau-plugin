@@ -6,15 +6,15 @@ Use this after Phase 1 (frame and ground). It decides which templates to *offer*
 
 ## The templates
 
-Each template file starts with frontmatter that holds everything used to select it. Read the frontmatter of all five first. Read a template's body only once it is picked or is a close candidate.
+Each template is a folder named by its key, holding `template.md` and, where the build needs them, a `resources/` folder of files to copy into the app. Each `template.md` starts with frontmatter that holds everything used to select it. Read the frontmatter of all five first. Read a template's body only once it is picked or is a close candidate.
 
 | `name` | File |
 |---|---|
-| `general-dashboard` | [general-dashboard.md](general-dashboard.md) |
-| `what-if` | [what-if.md](what-if.md) |
-| `briefing-deck` | [briefing-deck.md](briefing-deck.md) |
-| `report` | [report.md](report.md) |
-| `scrollytelling` | [scrollytelling.md](scrollytelling.md) |
+| `general-dashboard` | [general-dashboard/template.md](general-dashboard/template.md) |
+| `what-if` | [what-if/template.md](what-if/template.md) |
+| `briefing-deck` | [briefing-deck/template.md](briefing-deck/template.md) |
+| `report` | [report/template.md](report/template.md) |
+| `scrollytelling` | [scrollytelling/template.md](scrollytelling/template.md) |
 
 | Field | Meaning |
 |---|---|
@@ -33,7 +33,7 @@ Each template file starts with frontmatter that holds everything used to select 
 | `combines_with` | Templates it is often joined to |
 | `build_cost` | Tie-break order; 1 is the cheapest build |
 
-To add a template, add a file with the same frontmatter fields and sections, and add a row to the table above. It must be a key the scaffold accepts.
+To add a template, add a folder `<name>/` with a `template.md` that has the same frontmatter fields and sections, put any build files under `<name>/resources/`, and add a row to the table above. It must be a key the scaffold accepts.
 
 ## 1. The category tag
 
@@ -121,7 +121,7 @@ Send **one message with two questions**: the template (below) and the look ([des
 - In one line, name the closest template you left out, if something scored well.
 
 > **1. Which template fits? (based on 14 monthly periods across 3 regions)**
-> 1. **Briefing deck** (you drive): slides you click through, one message each. You have three findings that build to a recommendation. *(Recommended)*
+> 1. **Slide Deck** (you drive): slides you click through, one message each. You have three findings that build to a recommendation. *(Recommended)*
 > 2. **General dashboard, performance variant** (viewers drive): key numbers and drill-down people check against goals.
 > 3. **No template**: I'll design the layout around what you describe.
 >
@@ -149,8 +149,8 @@ After the pick, each template needs a few inputs before it can be designed. Its 
 
 | Template | Inputs | How |
 |---|---|---|
-| `general-dashboard` | Variant, 2–5 ranked questions, flag thresholds (monitoring) | [general-dashboard.md](general-dashboard.md#inputs-to-confirm) |
-| `what-if` | Outcome, scope, questions offered, levers, cases, baseline, model | [what-if.md](what-if.md#inputs-to-confirm) |
+| `general-dashboard` | Variant, 2–5 ranked questions, flag thresholds (monitoring) | [general-dashboard/template.md](general-dashboard/template.md#inputs-to-confirm) |
+| `what-if` | Outcome, scope, questions offered, levers, cases, baseline, model | [what-if/template.md](what-if/template.md#inputs-to-confirm) |
 | `briefing-deck`, `report`, `scrollytelling` | Headline, 3–5 beats, limits | [confirm-story.md](confirm-story.md) |
 | No template | None beyond Phase 1 | Phase 3 ranks the questions from the frame |
 

@@ -58,7 +58,7 @@ For every region that shows data, define the queries that feed it.
 - **Which state it depends on**: the filters, selection, levers, or step that change its result. Phase 4 re-runs exactly these queries when that state changes.
 - Query at the grain the view draws. Aggregate and derive in the query, not in JS. Never pull a full table to the client to group it, and load row-level detail only when a detail view opens.
 - Fields must be `COLUMN` fields from the Phase 1 profile, or be marked `assumed` or `unverified` with their fallback. A sensitive field needs the user's confirmation.
-- For what-if, tag every figure `observed`, `override`, or `calculated`, and keep the observed store and the what-if store apart ([what-if.md](../2-discover/templates/what-if.md)).
+- For what-if, tag every figure `observed`, `override`, or `calculated`, and keep the observed store and the what-if store apart ([what-if/template.md](../2-discover/templates/what-if/template.md)).
 - Several datasources are queried separately and combined in `app.js`. There is no blending or joins.
 
 **Output:** DESIGN.md `## Data map`. The union of the fields becomes `Resources/DATA-CONTRACT.md` and the wiring descriptor in Phase 4.

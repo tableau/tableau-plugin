@@ -25,13 +25,13 @@ How are we doing, and why? Key numbers, one primary view, and filters and drill-
 
 Name one **variant** in the spec: monitoring, performance, or item. A practice that fits one variant is often wrong for another.
 
-This file adds only what is particular to this template. Generic layout, chart, and look rules are in [3-design/](../../3-design/design-data-app.md).
+This file adds only what is particular to this template. Generic layout, chart, and look rules are in [3-design/](../../../3-design/design-data-app.md).
 
 ## Inputs to confirm
 
 Ask these in Phase 2b, in one message with a suggested answer for each:
 
-1. **Variant:** monitoring, performance, or item, suggested from the frame (see [routing](routing.md), section 2).
+1. **Variant:** monitoring, performance, or item, suggested from the frame (see [routing](../routing.md), section 2).
 2. **Ranked questions:** two to five questions the viewer will bring, ranked by the action each answer enables. Suggest them from the Phase 1 question-to-field map. A question the data can't support is reframed, proxied, or dropped, never invented.
 3. **Flag thresholds (monitoring only):** the four action points, if the user can name them (see Monitoring variant). If they can't, the app shows values and marks flags unverified. Don't invent the numbers.
 

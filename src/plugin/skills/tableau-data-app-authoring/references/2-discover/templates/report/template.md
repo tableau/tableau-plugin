@@ -25,7 +25,7 @@ A page read top to bottom, with charts beside text, reasoning, and caveats. The 
 
 ## Inputs to confirm
 
-Run [confirm-story.md](confirm-story.md) in Phase 2b: the headline (the summary in the header), 3–5 beats (each beat becomes a section), and what the data doesn't show (the method section).
+Run [confirm-story.md](../confirm-story.md) in Phase 2b: the headline (the summary in the header), 3–5 beats (each beat becomes a section), and what the data doesn't show (the method section).
 
 ## Purpose
 

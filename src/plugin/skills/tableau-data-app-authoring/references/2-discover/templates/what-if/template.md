@@ -27,7 +27,7 @@ build_cost: 2
 
 What happens if we change this, and what would it take to reach a goal? Covers sensitivity, case comparison, goal seek, and driver ranking, not only named scenarios. A fixed baseline stays visible for comparison. The template is generic: no sample domain, no sample story.
 
-This file adds only what is particular to a what-if app. Generic layout, chart, and look rules are in [3-design/](../../3-design/design-data-app.md).
+This file adds only what is particular to a what-if app. Generic layout, chart, and look rules are in [3-design/](../../../3-design/design-data-app.md).
 
 ## Purpose
 
@@ -136,7 +136,7 @@ Secondary: run a goal seek within stated limits, save its plan as a case, and st
 
 ### What the spec records
 
-The spec's Model section records every input from Inputs to confirm, plus the model's limits and a source tag for every figure (below). [verify-spec.md](../../3-design/verify-spec.md) checks them.
+The spec's Model section records every input from Inputs to confirm, plus the model's limits and a source tag for every figure (below). [verify-spec.md](../../../3-design/verify-spec.md) checks them.
 
 ### Two stores, so a what-if cannot overwrite a query
 

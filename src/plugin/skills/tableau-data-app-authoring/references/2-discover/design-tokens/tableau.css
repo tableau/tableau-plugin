@@ -80,10 +80,10 @@
   --da-color-skeleton: #eeeeee;       /* [EXT] */
 
   /* --- Type ---------------------------------------------------------- */
-  /* The Tableau families are named, not vendored: they resolve where the viewer's
-     machine has them and fall back to the system stack otherwise. TODO(user): confirm
-     whether the Tableau fonts may be shipped under content/ (see references/external-apis.md
-     for remote fonts, which need an allowlisted origin). */
+  /* The Tableau families are named, never vendored. Extensions API v1.9+ loads them
+     (and "Benton Sans", the Tableau UI font) during initializeAsync(), so they render
+     inside Tableau. Outside Tableau, or before initialization, the system stack shows.
+     Don't copy the font files into the package: Tableau licenses them. */
   --da-font-fallback: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --da-font-text: "Tableau Book", var(--da-font-fallback);       /* [SMOOTH] body, axis, header, legend, filter, tooltip, dashboard title */
   --da-font-title: "Tableau Light", var(--da-font-fallback);     /* [SMOOTH] worksheet (panel) titles */

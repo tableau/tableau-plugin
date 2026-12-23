@@ -1,0 +1,427 @@
+/*
+ * deck-stage.css: the chrome of a Slide Deck data app (template `briefing-deck`).
+ * Load after design-tokens.css and before slide-layouts.css. Colors, type, space
+ * and motion come from --da-* tokens only. --deck-* names are local knobs of
+ * this file, not tokens. Chrome sizes are screen px; slide sizes (in
+ * slide-layouts.css) are canvas px on the 1920x1080 stage.
+ */
+
+html, body { height: 100%; margin: 0; overflow: hidden; }
+
+.deck {
+  --deck-backdrop: var(--da-color-grid);      /* behind the slide in Slide and Grid views */
+  --deck-letterbox: #000;                     /* Presentation view: black around the slide in
+                                                 every theme, as on a projector. The one raw
+                                                 color in the deck chrome; there is no token for it */
+  --deck-rail-width: 15rem;
+  --deck-thumb-scale: 0.09;                   /* rail thumbnail: 1920px x 0.09 = 173px wide */
+  --deck-grid-scale: 0.15;                    /* set by deck-stage.js from the zoom level */
+  --deck-notes-height: 24%;
+  /* Chrome type: Benton Sans, the Tableau UI font, so the menu, nav, rail and
+     notes read as Tableau. Slides keep the --da-font-* (Tableau) families.
+     Don't bundle either font: Extensions API v1.9+ loads "Benton Sans" and the
+     Tableau families during initializeAsync(). Benton Sans registers by weight:
+     Light 100, Book 400, Medium 700 (there is no 500 or bold face). */
+  --deck-font-ui: "Benton Sans", var(--da-font-fallback);
+  --deck-weight-ui: 400;          /* Book */
+  --deck-weight-ui-strong: 700;   /* Medium */
+  --deck-fade-duration: calc(var(--da-dur-slow) * 2);   /* "slow fade-in" */
+  --deck-move-duration: calc(var(--da-dur-slow) * 1.25);
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: var(--deck-backdrop);
+  color: var(--da-color-text);
+  font-family: var(--deck-font-ui);
+  font-weight: var(--deck-weight-ui);
+  font-size: var(--da-text-body);
+}
+
+.deck-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.deck-screen { position: relative; flex: 1; min-height: 0; }
+.deck-viewport { position: absolute; inset: 0; overflow: hidden; }
+.deck[data-view="presentation"] .deck-viewport { background: var(--deck-letterbox); }
+
+/* ---- The 1920x1080 stage (presentation and slide views) ----------------- */
+
+.deck-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;        /* deck-stage.js sets translate(...) scale(...) */
+  overflow: hidden;
+  background: var(--da-color-surface);
+}
+.deck-section,
+.deck-section-slides { display: contents; }
+.deck-section-title,
+.slide-number,
+.slide-notes-edit { display: none; }
+
+.slide-frame { position: absolute; inset: 0; visibility: hidden; z-index: 0; }
+.slide-frame.is-leaving { visibility: visible; z-index: 1; }
+.slide-frame.is-active { visibility: visible; z-index: 2; }
+.slide-box { width: 100%; height: 100%; }
+
+/* ---- Slide view: thumbnail rail on the left ----------------------------- */
+
+.deck-rail { display: none; }
+.deck[data-view="slide"] .deck-rail {
+  order: -1;                    /* after main in the DOM, first on screen */
+  display: block;
+  flex: 0 0 var(--deck-rail-width);
+  overflow-y: auto;
+  padding: var(--da-space-md) var(--da-space-sm);
+  background: var(--da-color-panel);
+  border-right: 1px solid var(--da-color-border);
+}
+.deck[data-view="slide"] .deck-viewport { padding: var(--da-space-lg); }
+
+.deck-rail-section + .deck-rail-section { margin-top: var(--da-space-lg); }
+.deck-rail-title {
+  margin: 0 0 var(--da-space-sm) var(--da-space-xs);
+  font-family: var(--deck-font-ui);
+  font-size: var(--da-text-caption);
+  font-weight: var(--deck-weight-ui-strong);
+  color: var(--da-color-text-muted);
+}
+.deck-rail-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--da-space-sm); }
+.deck-thumb {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--da-space-sm);
+  width: 100%;
+  padding: var(--da-space-xs);
+  border: 0;
+  border-radius: var(--da-radius-sm);
+  background: none;
+  color: var(--da-color-text-muted);
+  font: inherit;
+  font-size: var(--da-text-caption);
+  text-align: left;
+  cursor: pointer;
+}
+.deck-thumb-number { flex: 0 0 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.deck-thumb-box {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(1920px * var(--deck-thumb-scale));
+  height: calc(1080px * var(--deck-thumb-scale));
+  overflow: hidden;
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-sm);
+  background: var(--da-color-surface);
+}
+.slide.is-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: scale(var(--deck-thumb-scale));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.deck-thumb:hover .deck-thumb-box { border-color: var(--da-color-text-muted); }
+.deck-thumb[aria-current="true"] { color: var(--da-color-text); font-weight: var(--deck-weight-ui-strong); }
+.deck-thumb[aria-current="true"] .deck-thumb-box { outline: 2px solid var(--da-color-accent); outline-offset: 1px; }
+
+/* ---- Grid view: every slide, left to right, one band per section --------- */
+
+.deck[data-view="grid"] .deck-viewport { overflow: auto; padding: var(--da-space-xl); padding-bottom: 6rem; }
+.deck[data-view="grid"] .deck-stage {
+  position: static;
+  width: auto;
+  height: auto;
+  transform: none;
+  overflow: visible;
+  background: none;
+}
+.deck[data-view="grid"] .deck-section { display: block; }
+.deck[data-view="grid"] .deck-section + .deck-section {
+  margin-top: var(--da-space-xl);
+  padding-top: var(--da-space-lg);
+  border-top: 1px solid var(--da-color-border);
+}
+.deck[data-view="grid"] .deck-section-title {
+  display: block;
+  margin: 0 0 var(--da-space-md);
+  font-family: var(--deck-font-ui);
+  font-size: var(--da-text-heading);
+  font-weight: var(--deck-weight-ui-strong);
+}
+.deck[data-view="grid"] .deck-section-slides { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--da-space-lg); }
+.deck[data-view="grid"] .slide-frame {
+  position: relative;
+  inset: auto;
+  visibility: visible;
+  display: flex;
+  flex-direction: column;
+  gap: var(--da-space-xs);
+  width: calc(1920px * var(--deck-grid-scale));
+  outline: none;
+}
+.deck[data-view="grid"] .slide-box {
+  width: calc(1920px * var(--deck-grid-scale));
+  height: calc(1080px * var(--deck-grid-scale));
+  overflow: hidden;
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-sm);
+  background: var(--da-color-surface);
+  cursor: pointer;
+}
+.deck[data-view="grid"] .slide-box .slide {
+  transform: scale(var(--deck-grid-scale));
+  transform-origin: 0 0;
+  pointer-events: none;         /* a click selects the slide, not a mark */
+}
+.deck[data-view="grid"] .slide-number {
+  display: block;
+  font-size: var(--da-text-caption);
+  color: var(--da-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.deck[data-view="grid"] .slide-frame.is-active .slide-box { outline: 3px solid var(--da-color-accent); outline-offset: 2px; }
+.deck[data-view="grid"] .slide-frame.is-active .slide-number { color: var(--da-color-text); font-weight: var(--deck-weight-ui-strong); }
+.deck[data-view="grid"] .slide-frame:focus-visible .slide-box { outline: 3px solid var(--da-color-text); outline-offset: 2px; }
+
+/* ---- Speaker notes ------------------------------------------------------- */
+
+.deck-notes {
+  flex: 0 0 var(--deck-notes-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--da-space-xs);
+  padding: var(--da-space-sm) var(--da-space-md) var(--da-space-md);
+  background: var(--da-color-panel);
+  border-top: 1px solid var(--da-color-border);
+}
+.deck-notes[hidden],
+.deck[data-view="grid"] .deck-notes { display: none; }
+.deck-notes-label { font-family: var(--deck-font-ui); font-weight: var(--deck-weight-ui-strong); font-size: var(--da-text-caption); color: var(--da-color-text-muted); }
+.deck-notes textarea,
+.slide-notes-edit {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--da-space-sm);
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-sm);
+  background: var(--da-color-surface);
+  color: var(--da-color-text);
+  font-family: var(--deck-font-ui);
+  font-size: var(--da-text-body);
+  line-height: var(--da-leading-normal);
+  resize: none;
+}
+.deck-notes textarea { flex: 1; }
+.deck[data-view="grid"][data-notes="on"] .slide-notes-edit { display: block; resize: vertical; }
+
+/* Viewers read notes as plain text: the fields are hidden, so no caret and no
+   focus stop. Empty grid notes take no space. */
+.deck-notes-read,
+.slide-notes-read {
+  padding: var(--da-space-sm);
+  color: var(--da-color-text);
+  font-family: var(--deck-font-ui);
+  font-size: var(--da-text-body);
+  line-height: var(--da-leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.deck-notes-read { flex: 1; overflow: auto; }
+.deck-notes-read.is-empty { color: var(--da-color-text-muted); }
+.deck[data-notes-editable="true"] .deck-notes-read,
+.slide-notes-read { display: none; }
+.deck[data-view="grid"][data-notes="on"][data-notes-editable="false"] .slide-notes-read:not([hidden]) { display: block; }
+.deck[data-notes-editable="false"] .deck-notes textarea,
+.deck[data-view][data-notes][data-notes-editable="false"] .slide-notes-edit { display: none; }
+
+/* Save status: bottom left of the screen, while notes are shown */
+.deck-notes-status {
+  position: absolute;
+  left: var(--da-space-md);
+  bottom: var(--da-space-md);
+  z-index: 3;
+  margin: 0;
+  padding: var(--da-space-xs) var(--da-space-sm);
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-sm);
+  background: var(--da-color-panel);
+  color: var(--da-color-text-muted);
+  font-family: var(--deck-font-ui);
+  font-size: var(--da-text-caption);
+}
+.deck-notes-status[hidden],
+.deck:not([data-notes="on"]) .deck-notes-status { display: none; }
+.deck-notes-status[data-tone="error"] { color: var(--da-color-bad); border-color: var(--da-color-bad); }
+
+/* ---- Overlay chrome: menu button, nav, zoom, hint ------------------------ */
+
+.deck-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--da-color-text);
+  cursor: pointer;
+}
+.deck-icon-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deck-icon-button:hover { background: var(--da-color-grid); }
+.deck-icon-button:disabled { color: var(--da-color-text-muted); opacity: 0.5; cursor: default; background: none; }
+.deck button:focus-visible,
+.deck textarea:focus-visible { outline: 2px solid var(--da-color-accent); outline-offset: 2px; }
+
+.deck-menu-button {
+  position: absolute;
+  top: var(--da-space-md);
+  right: var(--da-space-md);
+  z-index: 10;
+  background: var(--da-color-panel);
+  border: 1px solid var(--da-color-border);
+  box-shadow: var(--da-shadow-popover);
+}
+.deck-menu-button:hover { background: var(--da-color-panel); border-color: var(--da-color-text-muted); }
+
+.deck-nav,
+.deck-zoom {
+  position: absolute;
+  left: 50%;
+  bottom: var(--da-space-lg);
+  z-index: 5;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-xs);
+  padding: var(--da-space-xs);
+  background: var(--da-color-panel);
+  border: 1px solid var(--da-color-border);
+  border-radius: 999px;
+  box-shadow: var(--da-shadow-popover);
+}
+.deck-zoom,
+.deck[data-view="grid"] .deck-nav { display: none; }
+.deck[data-view="grid"] .deck-zoom { display: flex; }
+.deck-page,
+.deck-zoom-readout {
+  min-width: 4.5em;
+  text-align: center;
+  font-size: var(--da-text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--da-color-text-muted);
+}
+.deck-page-current { color: var(--da-color-text); font-weight: var(--deck-weight-ui-strong); }
+
+/* Fade the button and nav after the pointer rests; keyboard focus and an
+   open menu keep them up. The :has() rule is separate so a browser without
+   :has() still fades. */
+.deck.is-idle:not(.is-menu-open) .deck-chrome { opacity: 0; pointer-events: none; }
+.deck .deck-chrome:has(:focus-visible),
+.deck .deck-chrome:focus-visible { opacity: 1; pointer-events: auto; }
+.deck.is-idle[data-view="presentation"] .deck-screen { cursor: none; }
+
+.deck-menu {
+  position: absolute;
+  top: calc(var(--da-space-md) + 2.75rem);
+  right: var(--da-space-md);
+  z-index: 20;
+  min-width: 15rem;
+  padding: var(--da-space-xs);
+  background: var(--da-color-panel);
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-md);
+  box-shadow: var(--da-shadow-popover);
+}
+.deck-menu[style*="left"] { right: auto; }
+.deck-menu[hidden] { display: none; }
+.deck-menu [role^="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-sm);
+  width: 100%;
+  padding: var(--da-space-sm) var(--da-space-md) var(--da-space-sm) var(--da-space-sm);
+  border: 0;
+  border-radius: var(--da-radius-sm);
+  background: none;
+  color: var(--da-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.deck-menu [role^="menuitem"]::before { content: ""; flex: 0 0 1.25em; text-align: center; color: var(--da-color-accent); }
+.deck-menu [aria-checked="true"]::before { content: "✓"; }
+.deck-menu [role^="menuitem"]:hover,
+.deck-menu [role^="menuitem"]:focus { background: var(--da-color-grid); outline: none; }
+.deck-menu [aria-disabled="true"] { color: var(--da-color-text-muted); opacity: 0.6; cursor: default; }
+.deck-menu [aria-disabled="true"]:hover { background: none; }
+.deck-menu [hidden],
+.deck-menu-separator:has(+ [hidden]) { display: none; }
+.deck-menu-separator { margin: var(--da-space-xs) 0; border-top: 1px solid var(--da-color-border); }
+.deck-menu-keys {
+  margin: var(--da-space-xs) 0 0;
+  padding: var(--da-space-sm) var(--da-space-sm) var(--da-space-xs);
+  border-top: 1px solid var(--da-color-border);
+  font-size: var(--da-text-caption);
+  color: var(--da-color-text-muted);
+}
+
+.deck-hint {
+  position: absolute;
+  left: var(--da-space-md);
+  bottom: var(--da-space-lg);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-xs);
+  padding: var(--da-space-xs) var(--da-space-sm);
+  background: var(--da-color-panel);
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-md);
+  box-shadow: var(--da-shadow-popover);
+  font-size: var(--da-text-caption);
+  color: var(--da-color-text-muted);
+  opacity: 0;
+  pointer-events: none;
+}
+.deck-hint.is-shown { opacity: 1; }
+.deck-hint-sep { padding: 0 var(--da-space-xs); }
+.deck kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.35em;
+  border: 1px solid var(--da-color-border);
+  border-bottom-width: 2px;
+  border-radius: var(--da-radius-sm);
+  background: var(--da-color-surface);
+  color: var(--da-color-text);
+  font-family: var(--deck-font-ui);
+  font-size: var(--da-text-caption);
+  text-align: center;
+}
+
+.deck-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck-chrome,
+  .deck-hint { transition: opacity var(--da-dur-slow) var(--da-ease-out); }
+}

@@ -64,7 +64,9 @@ Use the family for the role:
 | Legend, filter, and control titles | `font-label` | `text-caption` |
 | Everything else: body, annotations, axis labels, tooltips | `font-text` | `text-body` or `text-caption` |
 
-**Fonts: name them, don't link them.** The `font-*` families resolve where the viewer has them installed and fall back to `font-fallback` otherwise, so the layout must hold in either case. Don't `<link>` a font CDN: a remote font needs an allowlisted origin (see [external-apis.md](../4-build/external-apis.md)). Don't copy font files into the package unless the user confirms they may be redistributed.
+**Fonts: name them, don't bundle or link them.** Extensions API v1.9 and later loads the Tableau families (`"Tableau Book"`, `"Tableau Light"`, `"Tableau Regular"`, `"Tableau Medium"`, `"Tableau Semibold"`, `"Tableau Bold"`, each at normal weight) and `"Benton Sans"` (Light `100`, Book `400`, Medium `700`, Book italic) during `initializeAsync()`. Name them in CSS and they render inside Tableau. Until initialization finishes, and outside Tableau, `font-fallback` shows, so the layout must hold in either case; re-measure text-sized chart parts after `document.fonts.ready`. Never copy these font files into the package: Tableau is a licensed user of them, and they are not redistributable. Don't `<link>` a font CDN either: a remote font needs an allowlisted origin (see [external-apis.md](../4-build/external-apis.md)). For any other font, bundle it only if the user confirms it may be redistributed.
+
+Benton Sans is Tableau's UI font. Use it for app chrome that should feel native to Tableau (menus, nav, panels), mostly Book; Medium for section titles; Light rarely. Data and titles in views use the Tableau families above.
 
 ## Number formats
 

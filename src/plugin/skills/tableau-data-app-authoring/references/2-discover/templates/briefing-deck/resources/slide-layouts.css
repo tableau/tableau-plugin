@@ -1,0 +1,175 @@
+/*
+ * slide-layouts.css: the slide layouts of a Slide Deck data app (template
+ * `briefing-deck`). Load after deck-stage.css.
+ *
+ * Every slide is a 1920x1080 canvas scaled as a whole, so sizes here are canvas
+ * px. Space comes from the tokens times --deck-k (2.5). Type comes from the
+ * deck's own scale, the --type-* role variables below (template.md, Typography),
+ * because the theme's small sizes sit too close together to give a slide a
+ * clear ladder. Families, weights, and colors still come from the tokens. Every
+ * layout uses the same edge padding, so content keeps the same gap to the slide
+ * edge on every slide.
+ *
+ * The role variables are set on .deck, the root of the content, so content
+ * that lives outside the stage can read them too. Chart code reads them from
+ * the slide (getComputedStyle on the .piece-body), so chart labels sit on the
+ * same ladder as the slide text, and so can a chart tooltip appended to .deck
+ * outside the stage (chart-design.md, Chart tooltip).
+ *
+ * This file styles content (design-system.md, Style layers, layer 2). The
+ * shell, deck-stage.css, is used as shipped.
+ *
+ * Layouts (one class per slide):
+ *   layout-title        title + optional subtext, left or centered (data-align)
+ *   layout-subtitle     section divider: optional eyebrow, subtitle, optional subtext
+ *   layout-top-columns  header on top; pieces left to right, wrapping into rows
+ *   layout-top-rows     header on top; pieces top to bottom, wrapping into columns
+ *   layout-left-rows    header on the left third; pieces top to bottom on the right
+ * deck-stage.js sets --cols and --rows on .slide-pieces from the piece count.
+ */
+
+.deck {
+  /* Type scale, canvas px (template.md, Typography). Steps of about 1.25-1.33. */
+  --type-display: 128px;   /* title slide, hero figure */
+  --type-title: 64px;      /* slide title: the point, as a sentence; 2 lines at most */
+  --type-dek: 40px;        /* subtext under the title: muted */
+  --type-heading: 36px;    /* piece title */
+  --type-body: 32px;       /* text pieces, bullets */
+  --type-label: 26px;      /* chart category and value labels, legend */
+  --type-eyebrow: 24px;    /* section label: medium, uppercase, accent */
+  --type-meta: 22px;       /* axis ticks, source, captions: muted */
+  --type-floor: 20px;      /* nothing on a slide is smaller */
+  --type-tracking-display: -0.015em;
+  --type-tracking-eyebrow: 0.08em;
+}
+
+.slide {
+  --deck-k: 2.5;
+  --slide-pad: calc(var(--da-space-xl) * var(--deck-k));       /* 100px from every edge */
+  --slide-gap: calc(var(--da-space-lg) * var(--deck-k));       /* 60px between header and pieces */
+  --slide-piece-gap: calc(var(--da-space-md) * var(--deck-k)); /* 40px between pieces */
+  --slide-header-share: 36%;                                   /* left-rows: 1/3 to 1/2 of the width */
+
+
+  position: relative;
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: var(--slide-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--slide-gap);
+  overflow: hidden;
+  background: var(--da-color-surface);
+  color: var(--da-color-text);
+  font-family: var(--da-font-text);
+  font-size: var(--type-body);
+  line-height: var(--da-leading-normal);
+}
+.slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide .slide-notes { display: none; }   /* read by deck-stage.js, never drawn */
+
+/* ---- Header -------------------------------------------------------------- */
+
+.slide-header { flex: none; max-width: 75%; }
+.slide-eyebrow {
+  margin: 0 0 calc(var(--da-space-sm) * var(--deck-k));
+  font-family: var(--da-font-label);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--da-weight-regular);
+  text-transform: uppercase;
+  letter-spacing: var(--type-tracking-eyebrow);
+  color: var(--da-color-accent);
+}
+.slide-title {
+  margin: 0;
+  font-family: var(--da-font-story);
+  font-size: var(--type-title);
+  font-weight: var(--da-weight-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-tracking-display);
+  text-wrap: balance;
+}
+.slide-subtext {
+  margin: calc(var(--da-space-sm) * var(--deck-k)) 0 0;
+  font-size: var(--type-dek);
+  line-height: 1.3;
+  color: var(--da-color-text-muted);
+  max-width: 60ch;
+}
+.slide-source {
+  flex: none;
+  margin: 0;
+  font-size: var(--type-meta);
+  color: var(--da-color-text-muted);
+}
+
+/* ---- Title and subtitle slides ------------------------------------------ */
+
+.layout-title,
+.layout-subtitle { justify-content: center; }
+.layout-title .slide-title { font-size: var(--type-display); line-height: 1.0; }
+.layout-subtitle .slide-title { font-size: calc(var(--type-display) * 0.75); line-height: 1.05; }
+.layout-title .slide-subtext,
+.layout-subtitle .slide-subtext { font-size: calc(var(--type-dek) * 1.25); }
+.slide[data-align="center"] { align-items: center; text-align: center; }
+.slide[data-align="center"] .slide-subtext { margin-inline: auto; }
+
+/* ---- Content layouts: header plus a grid of equal pieces ----------------- */
+
+.slide-pieces {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: var(--slide-piece-gap);
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 1), minmax(0, 1fr));
+}
+.layout-top-columns .slide-pieces { grid-auto-flow: row; }      /* last row partial, from the left */
+.layout-top-rows .slide-pieces,
+.layout-left-rows .slide-pieces { grid-auto-flow: column; }     /* last column partial, from the top */
+
+.layout-left-rows { flex-direction: row; align-items: stretch; }
+.layout-left-rows .slide-header { flex: 0 0 var(--slide-header-share); max-width: none; align-self: center; }
+.layout-left-rows[data-header="wide"] { --slide-header-share: 45%; }
+.layout-left-rows .slide-header .slide-source { margin-top: var(--slide-gap); }   /* left-rows: put the source in the header */
+
+/* ---- Pieces: chart, text, image ----------------------------------------- */
+
+.piece {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--da-space-sm) * var(--deck-k));
+  overflow: hidden;
+}
+.piece-title {
+  flex: none;
+  margin: 0;
+  font-family: var(--da-font-label);   /* Tableau Medium: a step heavier than the body text */
+  font-size: var(--type-heading);
+  font-weight: var(--da-weight-regular);
+  line-height: var(--da-leading-tight);
+}
+.piece-body { position: relative; flex: 1; min-height: 0; }    /* a chart mounts here */
+.piece-caption {
+  flex: none;
+  margin: 0;
+  font-size: var(--type-meta);
+  color: var(--da-color-text-muted);
+}
+
+.piece-text .piece-body { display: flex; flex-direction: column; justify-content: safe center; overflow: hidden; }   /* safe: text that runs long overflows at the bottom, where the layout check sees it, instead of losing its first lines */
+.piece-text p { margin: 0 0 0.6em; max-width: 45ch; }
+.piece-value {
+  font-family: var(--da-font-display);
+  font-size: var(--type-display);
+  line-height: 1.0;
+  letter-spacing: var(--type-tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.piece-image .piece-body img { display: block; width: 100%; height: 100%; object-fit: contain; }

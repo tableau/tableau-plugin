@@ -60,11 +60,11 @@ Send **one message with two questions**. Read [routing](templates/routing.md) an
 
 | Template | Spec |
 |---|---|
-| `general-dashboard` | [general-dashboard.md](templates/general-dashboard.md) |
-| `what-if` | [what-if.md](templates/what-if.md) |
-| `briefing-deck` | [briefing-deck.md](templates/briefing-deck.md) |
-| `report` | [report.md](templates/report.md) |
-| `scrollytelling` | [scrollytelling.md](templates/scrollytelling.md) |
+| `general-dashboard` | [general-dashboard/template.md](templates/general-dashboard/template.md) |
+| `what-if` | [what-if/template.md](templates/what-if/template.md) |
+| `briefing-deck` | [briefing-deck/template.md](templates/briefing-deck/template.md) |
+| `report` | [report/template.md](templates/report/template.md) |
+| `scrollytelling` | [scrollytelling/template.md](templates/scrollytelling/template.md) |
 
 **Question 2: the look.** Ask which design tokens the app should use:
 
@@ -77,7 +77,7 @@ Whichever they choose, the tokens end up as one CSS file in the package, `conten
 Use the host's structured question tool if it has one, otherwise a short numbered list, in the user's own words for the app. For example:
 
 > **1. Which template fits? (based on 14 monthly periods across 3 regions)**
-> 1. **Briefing deck** (you drive): slides you click through, one message each. You have three findings that build to a recommendation. *(Recommended)*
+> 1. **Slide Deck** (you drive): slides you click through, one message each. You have three findings that build to a recommendation. *(Recommended)*
 > 2. **General dashboard, performance variant** (viewers drive): key numbers and drill-down people check against goals.
 > 3. **No template**: I'll design the layout around what you describe.
 >
