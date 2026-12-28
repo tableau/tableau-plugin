@@ -156,5 +156,5 @@ data source found" ('Wire a datasource in' wiring missing) or "Live query unavai
 With what they see and the image, apply the design checks in [design-data-app.md](../3-design/design-data-app.md) (5-second +
 takeaway test), view it in a narrow and a wide pane, and check what only the live app shows: that
 it renders real data, and the template's "What stays and what responds" behaves as the spec says.
-To iterate: edit `app.js` (Author `app.js`), update `Resources/.agents/design.md` to match, verify
+To iterate: edit `app.js` (Author `app.js`), update `Resources/DESIGN.md` to match, verify
 again (Workflow step 5), re-package (step 6), and republish (steps 7–8).

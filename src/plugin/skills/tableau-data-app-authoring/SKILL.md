@@ -514,7 +514,7 @@ allowlisting, origin format, CORS) live in
 [Calling external APIs](references/4-build/external-apis.md).
 
 1. **Get a fresh site allow-list.** Call `scaffold-data-app` again with the
-   app's name and the same `template` (from `design.md`), and use only its `allowedOrigins`; ignore the zip and plan. The
+   app's name and the same `template` (from `DESIGN.md`), and use only its `allowedOrigins`; ignore the zip and plan. The
    list from the start of the session may be stale. Save it:
 
    ```bash
@@ -552,7 +552,7 @@ packaged workbook` and `PackageValidationException: Package directory contains n
 extension .trex files under extensions/`.
 
 **Before packaging, bring the design spec up to date.** Read
-`Resources/.agents/design.md` against what the app now does and fix any
+`Resources/DESIGN.md` against what the app now does and fix any
 difference (see Author `app.js`, Keep the design spec current). The package
 carries it, so a stale spec misleads the next person to edit the app.
 
@@ -701,7 +701,7 @@ package-relative `fetch()`.
   as an internal product, and the only design stops are the Step 2 questions,
   the story check for a storytelling template, and a template input that may
   not be suggested (such as a what-if model).
-- Don't package a changed app without updating `Resources/.agents/design.md`.
+- Don't package a changed app without updating `Resources/DESIGN.md`.
 - Don't send anything but an exact template key as `template`: no alias, no
   category (`exploratory`, `storytelling`), no variant. Send it only when the
   tool's schema accepts it, and send the same value on every scaffold call for
