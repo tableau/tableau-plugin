@@ -83,7 +83,7 @@ For each region, choose the form that answers its item, following [chart-selecti
 Build `$WORK/design/design-tokens.css` from the Phase 2 choice, following [design-system.md](design-system.md):
 
 - **A preset:** copy the preset file from [design-tokens/](../2-discover/design-tokens/routing.md) verbatim.
-- **Described** or **file:** start from the default preset and change the values by role, as design-system.md, Deriving values, says.
+- **Described** or **file:** start from the default preset and change the values by role, as design-system.md, Deriving values, says. A described look follows [custom-design-system.md](custom-design-system.md): write the visual thesis first, then derive the values from it.
 
 Then apply the design-system rules to the views from Step 4: which marks are the neutral grey and which get the accent, the status colors and their non-color cues, the categorical, sequential, or diverging palette for each view, and the type role of each text element, on the template's scale or the default scale (design-system.md, Type hierarchy). Check contrast for every color you generated or mapped.
 

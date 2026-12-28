@@ -30,6 +30,7 @@ Ask which design tokens the app should use:
 - When the choice is the `tableau` preset, say once that its extension tokens (status, space, ramps, motion) are provisional.
 - If the user gives a file in one theme and wants both, note that the other theme will be derived in Phase 3.
 - If the host can't read the file the user gives, say so and ask for the values as text.
+- If the user describes the look only vaguely ("modern", "clean", "make it pop"), offer two or three concrete directions instead of guessing ([custom-design-system.md](../../3-design/custom-design-system.md)).
 
 ### When to skip
 

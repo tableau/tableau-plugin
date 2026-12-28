@@ -86,6 +86,7 @@ Each item says how to check it: **report** (preview_app.py), **look** (the scree
 - [ ] **Each chart has `role="img"`** (or a group role) **and an accessible name that states the takeaway.** Focusable marks have their own names. *Grep, read.*
 - [ ] **Keyboard**: every control and focusable mark can be reached with Tab or the arrow keys and shows a visible focus ring; Enter or Space acts. *Read.*
 - [ ] **Reduced motion**: transitions are instant under `prefers-reduced-motion: reduce`. *Grep.*
+- [ ] **A described look reads as authored** (`Tokens source: described`, or a restyled `none` app). The screenshots show the thesis in DESIGN.md `## Look` and pass the swap test. There are no gradients, textures, or images behind chart areas or text, no shadows, glows, or blur on containers unless the thesis calls for them, no looping motion, and no process labels ("Custom theme", "Option B", preset or template names) in the app ([custom-design-system.md](../3-design/custom-design-system.md)). *Look, grep for `gradient(`, `backdrop-filter`, `infinite`.*
 
 ### Interaction
 

@@ -60,6 +60,7 @@ Validated: <date, rows per query>, Confirmed by user: yes. See confirm-story.md.
 Each section the template adds, in the form its template.md gives.
 
 ## Look
+- Visual thesis (Tokens source: described, or Design system: none): one sentence naming the look and why it fits
 - Accent used for:
 - Palettes: categorical / sequential / diverging, per view
 - Status cues:

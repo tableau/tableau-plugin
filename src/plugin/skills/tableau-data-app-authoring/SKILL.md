@@ -444,6 +444,7 @@ read before writing code, in this order:
 the template's `template.md` under `references/2-discover/templates/<name>/` (and
 its `resources/`, if it has a shell), the Story section of `DESIGN.md` for a story, [Design system](references/3-design/design-system.md) (and wire the tokens
 into the workspace as it says, unless `Design system:` is `none`),
+[Custom design system](references/3-design/custom-design-system.md) when `Tokens source:` is `described`,
 [Chart selection](references/3-design/chart-selection.md),
 [Chart design](references/3-design/chart-design.md) (fitting labels, chart text,
 default interactivity),

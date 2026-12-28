@@ -47,3 +47,4 @@ Report in one short block to the user: what you fixed that changes what they gav
 - [ ] **Status pairs.** `good`, `warn`, and `bad` are distinguishable from each other, and each is paired with a non-color cue in the Views.
 - [ ] **Ramps are ordered.** `seq-1` … `seq-5` increase steadily in darkness (light theme). `div-3` is the neutral midpoint, and the two sides are distinguishable.
 - [ ] **No remote fonts or assets.** No `@import` or `url()` to another host.
+- [ ] **A described look has a thesis** (`Tokens source: described`, or restyling `Design system: none`). `## Look` opens with a visual thesis, and the values follow from it: the neutrals share one temperature, there is one dominant tone and one accent, and there is at most one atmospheric device. Nothing from the avoid list in [custom-design-system.md](custom-design-system.md) appears without a reason in DESIGN.md.
