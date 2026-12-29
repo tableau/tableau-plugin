@@ -16,7 +16,7 @@ import preview_app
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(os.path.dirname(HERE))
 DECK = os.path.join(SKILL, 'references', '2-discover', 'templates', 'briefing-deck', 'resources')
-TOKENS = os.path.join(SKILL, 'references', '2-discover', 'design-tokens', 'tableau.css')
+TOKENS = os.path.join(SKILL, 'references', '2-discover', 'design-tokens', 'tableau', 'tokens.css')
 BROKEN = os.path.join(HERE, 'fixtures', 'broken-deck')
 PACKAGE = 'Packages/com.tableau.mcp.preview-test'
 PAGE = ('<!doctype html><html><head><meta charset="utf-8"></head><body>'

@@ -22,7 +22,8 @@
  *   tooltip-missing  focusing (then hovering) a chart's first focusable mark shows no tooltip
  *   tooltip-style    the chart tooltip isn't styled from the tokens: a family that is not a
  *                    --da-font-* family (the shell's or a browser default), text under 12
- *                    screen px, a border over 1px, or colors other than --da-tooltip-*
+ *                    screen px, a border over 1px, a background other than --da-color-panel
+ *                    or --da-color-surface, or a border color other than --da-color-border
  *   tooltip-covers   the tooltip covers the mark it describes
  *   tooltip-outside  the tooltip extends past the viewport
  *
@@ -366,10 +367,10 @@
     });
     var tcs = getComputedStyle(tip);
     var bw = Math.max(px(tcs.borderTopWidth) || 0, px(tcs.borderLeftWidth) || 0);
-    if (bw > 1.5) style.push('border ' + bw + 'px, use 1px tooltip-border');
-    var bg = tokenColor('--da-tooltip-bg'), border = tokenColor('--da-tooltip-border');
-    if (bg && !sameColor(tcs.backgroundColor, bg)) style.push('background ' + tcs.backgroundColor + ', not tooltip-bg ' + bg);
-    if (border && bw > 0 && !sameColor(tcs.borderTopColor, border)) style.push('border color ' + tcs.borderTopColor + ', not tooltip-border ' + border);
+    if (bw > 1.5) style.push('border ' + bw + 'px, use 1px color-border');
+    var panel = tokenColor('--da-color-panel'), surface = tokenColor('--da-color-surface'), border = tokenColor('--da-color-border');
+    if (panel && !sameColor(tcs.backgroundColor, panel) && !(surface && sameColor(tcs.backgroundColor, surface))) style.push('background ' + tcs.backgroundColor + ', not color-panel ' + panel);
+    if (border && bw > 0 && !sameColor(tcs.borderTopColor, border)) style.push('border color ' + tcs.borderTopColor + ', not color-border ' + border);
     style.filter(function (d, i) { return style.indexOf(d) === i; }).forEach(function (d) {
       add({ type: 'tooltip-style', view: view, target: target, text: text, detail: d + ' (chart-design.md, Chart tooltip)' });
     });

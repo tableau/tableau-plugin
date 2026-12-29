@@ -5,8 +5,8 @@
  * Phase 3 copies this file to $WORK/design/design-tokens.css, and Phase 4 puts
  * it at Packages/<id>/content/src/design-tokens.css, loaded BEFORE styles.css.
  * App and template CSS use these names via var(), never raw colors, so the look
- * can be replaced by editing values here only. The contract (names and roles)
- * is in references/3-design/design-system.md.
+ * can be replaced by editing values here only. library.md (next to this file)
+ * describes this library; the core token names are in references/3-design/design-system.md.
  *
  * Where each value comes from (the tag at the end of each line):
  *   [SMOOTH] Tableau's default light theme (Smooth.json), only the elements a
@@ -20,8 +20,9 @@
  *            status colors, ramps, motion) so it's an INTERIM value to confirm.
  *            Search for TODO(user).
  *
- * Only the tokens below are guaranteed. A guessed name resolves to nothing and
- * fails silently, so don't invent --da-* names in app code.
+ * App code may read only names defined here. A name that isn't defined resolves
+ * to nothing and fails silently: add it to this file first, or read an optional
+ * one with a fallback, e.g. var(--da-shadow-raised, none).
  */
 
 :root {
@@ -36,7 +37,7 @@
   --da-color-accent: #4e79a7;         /* [SMOOTH] mark color. The ONE highlight hue for the insight mark */
   --da-color-neutral-mark: #949494;   /* [EXT] every non-focal mark (grey is the default) */
   --da-color-good: #59a14f;           /* [EXT] never convey status by color alone: add a label or icon */
-  --da-color-warn: #f28e2b;           /* [EXT] */
+  --da-color-warn: #f28e2b;           /* [EXT] under 3:1 on white: see library.md, Known weak spots */
   --da-color-bad: #e15759;            /* [EXT] */
 
   /* --- Color: chart furniture ---------------------------------------- */
@@ -46,8 +47,8 @@
   --da-color-reference: var(--da-color-text-muted); /* [EXT] target / prior-period / average lines; TODO(user) */
 
   /* --- Color: categorical series (<= 7; group the rest as "Other") ---- */
-  /* [EXT] Tableau 10 order; series-1 is the theme's mark color. series-2 and series-6
-     are under 3:1 on white, so label those marks directly. TODO(user) */
+  /* [EXT] Tableau 10 order; series-1 is the theme's mark color. series-2, -4, and -6
+     are under 3:1 on white: see library.md, Known weak spots. TODO(user) */
   --da-series-1: #4e79a7;
   --da-series-2: #f28e2b;
   --da-series-3: #e15759;
@@ -69,15 +70,10 @@
   --da-div-4: #92c5de;
   --da-div-5: #0571b0;
 
-  /* --- Tooltip and elevation ----------------------------------------- */
-  --da-tooltip-bg: #ffffff;           /* [EXT] the light theme sets only the tooltip text */
-  --da-tooltip-text: #333333;         /* [SMOOTH] */
-  --da-tooltip-border: var(--da-color-border);
-  --da-shadow-card: none;             /* [EXT] Tableau containers are flat */
-  --da-shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.18);   /* [EXT] */
-
-  /* --- Loading skeleton ---------------------------------------------- */
-  --da-color-skeleton: #eeeeee;       /* [EXT] */
+  /* --- Elevation (optional tokens) ------------------------------------ */
+  /* Tableau containers are flat, so there is no shadow-raised. Floating surfaces
+     (chart tooltips, menus, popovers) lift slightly. [EXT] */
+  --da-shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.18);
 
   /* --- Type ---------------------------------------------------------- */
   /* The Tableau families are named, never vendored. Extensions API v1.9+ loads them
@@ -140,9 +136,6 @@
     --da-color-border: #5c5c5c;       /* [DARK] container border */
     --da-color-grid: #2e2e2e;
     --da-color-zeroline: #747474;
-    --da-tooltip-bg: #242424;
-    --da-tooltip-text: #f3f3f3;
-    --da-color-skeleton: #2e2e2e;
   }
 }
 
@@ -154,7 +147,4 @@
   --da-color-border: #5c5c5c;
   --da-color-grid: #2e2e2e;
   --da-color-zeroline: #747474;
-  --da-tooltip-bg: #242424;
-  --da-tooltip-text: #f3f3f3;
-  --da-color-skeleton: #2e2e2e;
 }

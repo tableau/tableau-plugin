@@ -154,7 +154,7 @@ The pieces are usually charts. A text piece holds a short blurb or a big figure 
 
 ## Typography
 
-The deck sets its own type scale: the `--type-*` role variables on `.deck` in [slide-layouts.css](resources/slide-layouts.css). This section is layer 2 ([design-system.md](../../../3-design/design-system.md), Style layers): it sets each role's size, and its weight, case, and tracking where the deck treats it. The family and color of each role come from the tokens through design-system.md, Roles, so a user's look reaches every slide. Sizes are canvas px on the 1920×1080 stage, read from across a room.
+The deck sets its own type scale: the `--type-*` role variables on `.deck` in [slide-layouts.css](resources/slide-layouts.css). This section is layer 2 ([design-system.md](../../../3-design/design-system.md), Style layers): it sets each role's size, and its weight, case, and tracking where the deck treats it. The family and color of each role come from the tokens through design-system.md, Type hierarchy, so a user's look reaches every slide. Sizes are canvas px on the 1920×1080 stage, read from across a room.
 
 | Role | Variable | Size | Weight, case, tracking | Leading | Used for |
 |---|---|---|---|---|---|

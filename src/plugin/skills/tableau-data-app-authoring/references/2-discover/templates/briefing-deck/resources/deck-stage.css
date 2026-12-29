@@ -292,7 +292,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
   z-index: 10;
   background: var(--da-color-panel);
   border: 1px solid var(--da-color-border);
-  box-shadow: var(--da-shadow-popover);
+  box-shadow: var(--da-shadow-floating, none);
 }
 .deck-menu-button:hover { background: var(--da-color-panel); border-color: var(--da-color-text-muted); }
 
@@ -310,7 +310,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
   background: var(--da-color-panel);
   border: 1px solid var(--da-color-border);
   border-radius: 999px;
-  box-shadow: var(--da-shadow-popover);
+  box-shadow: var(--da-shadow-floating, none);
 }
 .deck-zoom,
 .deck[data-view="grid"] .deck-nav { display: none; }
@@ -343,7 +343,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
   background: var(--da-color-panel);
   border: 1px solid var(--da-color-border);
   border-radius: var(--da-radius-md);
-  box-shadow: var(--da-shadow-popover);
+  box-shadow: var(--da-shadow-floating, none);
 }
 .deck-menu[style*="left"] { right: auto; }
 .deck-menu[hidden] { display: none; }
@@ -390,7 +390,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
   background: var(--da-color-panel);
   border: 1px solid var(--da-color-border);
   border-radius: var(--da-radius-md);
-  box-shadow: var(--da-shadow-popover);
+  box-shadow: var(--da-shadow-floating, none);
   font-size: var(--da-text-caption);
   color: var(--da-color-text-muted);
   opacity: 0;

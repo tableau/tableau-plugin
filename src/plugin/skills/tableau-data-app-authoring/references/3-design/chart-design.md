@@ -46,10 +46,10 @@ The chart tooltip is the tooltip of a data mark. It is part of the chart, so it 
 
 This section is the whole definition; there is no shared stylesheet. Write the CSS in the app's `styles.css` (one class, such as `.chart-tooltip`, with `role="tooltip"` on the element), or pass the same values into a library's tooltip options.
 
-- **Look, from the tokens.** Background `tooltip-bg`, text `tooltip-text`, a 1px `tooltip-border`, corners `radius-sm`, shadow `shadow-popover`, padding from the `space-*` tokens. Use no treatment the rest of the content doesn't use: a look with hairline rules and no shadows gets a hairline tooltip with no shadow (the tokens already say so, design-system.md, Deriving values). No heavy border, no black box. The only other color is the mark's own (a swatch, or the accent for the focal mark).
+- **Look, from the general tokens.** A tooltip is a small floating panel, so it reuses the panel's tokens rather than having its own: background `color-panel` (or `color-surface`), text `color-text`, a 1px `color-border`, corners `radius-sm`, padding from the `space-*` tokens, and `var(--da-shadow-floating, none)` for depth. It uses no treatment the rest of the content doesn't use. No heavy border, no black box. The only other color is the mark's own (a swatch, or the accent for the focal mark).
 - **Type, from the chart.** Two tiers, as on any small surface:
   - the title row (the mark's full name) in the chart's label family (`font-label`) at the **Label** role;
-  - the rows at the **Meta** role in `font-text`: field names in `color-text-muted`, values in `tooltip-text` with tabular figures, aligned right.
+  - the rows at the **Meta** role in `font-text`: field names in `color-text-muted`, values in `color-text` with tabular figures, aligned right.
 
   Each tier takes the role's weight, case, and tracking from the template too, so the tooltip matches the chart's labels.
 - **At screen size.** Read the role sizes from the content root and render them at the size the chart's labels appear on screen: the role size × the template's scale (1 when the content isn't scaled; a deck publishes `--deck-scale`). Never below a screen floor of about 12px.
