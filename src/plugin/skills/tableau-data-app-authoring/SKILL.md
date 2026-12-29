@@ -401,6 +401,46 @@ rules in its `AUTHOR YOUR APP HERE` comment) and follow that workflow; it is
 not restated here. There is no local preview — the visual review happens live
 in Tableau, after publish.
 
+Query the workbook's calculated fields by name; don't re-implement their
+formulas in app code, so later edits to the calc reach the app.
+
+### Workbook data source filters in data apps
+
+A data source (DS) filter set in the workbook is applied by the host when the
+app queries. It is applied early in Tableau's order of operations, before
+context filters and LODs, so every query the app makes already returns
+filtered data. The app's code doesn't see the filter and doesn't need to. If
+the filter's calc depends on the viewer's identity or group membership (for
+example `ISMEMBEROF`), it's enforcing row-level security, and the host
+evaluates it per viewer.
+
+Check for these filters before building. In the workbook XML they appear as
+`<filter>` elements directly under the `<datasource>`, not inside a worksheet
+`<view>`. If you find one, tell the user what it is and how it will behave in
+the app.
+
+Copying a DS filter into the app's own queries is possible, but it's not
+equivalent:
+
+- A query-level filter is applied later than a DS filter, so results can
+  differ when the app also uses context filters or LODs.
+- The copy is fixed at build time. Later edits to the workbook's filter or calc
+  won't reach it.
+- A security filter can't be faithfully reproduced in app code. The copy would
+  be an approximation of the enforced rule, not the rule.
+- If the host already applies the filter, the copy is redundant at best.
+
+Replicating may still be reasonable in some cases, such as showing the user
+which filter is active, or filtering a source the workbook doesn't govern. In
+those cases, say what you're copying and why, and note the tradeoffs above. If
+you're unsure whether the host applies a filter in this environment, say so
+and ask instead of compensating silently.
+
+The app doesn't re-query on its own when a DS filter or parameter changes. The
+scaffold registers the listeners; keep your query and render inside
+`loadAndRender()` so they can re-run it. Check `ctx.isCurrent()` before
+rendering, so a slow older query doesn't overwrite a newer one.
+
 **Record context in `Resources/.agents/`** when it would help whoever edits the
 app next: `spec.md` (what it does, for whom), `design.md` (datasources, queries,
 chart choices), `memories.md` (decisions, gotchas, the user's preferences).

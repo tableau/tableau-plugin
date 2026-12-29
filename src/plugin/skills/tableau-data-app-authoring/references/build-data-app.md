@@ -73,7 +73,10 @@ packed into the `.twbx` and is current only as of packaging. Two consequences:
 ## Author `app.js`
 
 There is no upsert tool — **edit the file on disk.** Inside the `AUTHOR YOUR APP HERE` block, replace
-the `renderStarter(...)` call with the real flow:
+the `renderStarter(...)` call with the real flow. That block is the body of `loadAndRender(ctx)`, which
+the scaffold re-runs on filter, data and parameter changes, so keep the query and render in it and
+check `ctx.isCurrent()` before rendering. Workbook data source filters are applied by the host; see
+Workbook data source filters in the skill's Author `app.js` section.
 
 - Build a VDS query (fields + optional filters/aggregations) and call `ds.queryAsync(query)`.
 - Read rows with the provided `extractData()` helper (returns `result.data`); match columns by field
