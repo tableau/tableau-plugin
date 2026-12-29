@@ -27,7 +27,7 @@ Report in one short block to the user: what you fixed that changes what they gav
 ## DESIGN.md: template inputs
 
 - [ ] **The template's own checks:** every item in the **Checks** list of its `## Spec sections` ([templates/routing.md](../2-discover/templates/routing.md), Body sections), for the lead template and each combined one. A template with no such section adds none.
-- [ ] **Storytelling:** a Story section with a headline, the beat count the template's `## Inputs to confirm` sets (3–5 by default), each beat with a query that was validated, at least one limit, and "Confirmed by user: yes". Each beat maps to a region.
+- [ ] **Storytelling:** a Story section with a headline, the beat count the template's `## Inputs to confirm` sets (3–5 by default), each beat with a query that was validated, at least one limit, and "Confirmed by user: yes" (or "assumed" on an unattended run). Each beat maps to a region.
 
 ## DESIGN.md: views
 

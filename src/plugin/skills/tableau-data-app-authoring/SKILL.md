@@ -80,7 +80,9 @@ ask the user to confirm that they have Creator or Explorer (can publish) and
 permission to publish to the target project.
 
 Do not begin substantive data-app work while this prerequisite remains
-unconfirmed.
+unconfirmed. The exception is an unattended run (scheduled or headless, nobody
+can reply): don't stop to ask. Record publishing access as an assumption and
+continue; `publish-workbook` reports the error if the access is missing.
 
 ### Required Tableau MCP capabilities
 

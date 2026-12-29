@@ -54,7 +54,8 @@ Actions: source → trigger → type → targets → on clear.
 
 ## Story                                       (storytelling templates)
 Headline, beats (claim | region | query | fields), what the data doesn't show,
-Validated: <date, rows per query>, Confirmed by user: yes. See confirm-story.md.
+Validated: <date, rows per query>, Confirmed by user: yes | assumed (unattended).
+See confirm-story.md.
 
 ## <Template sections>                         (from the template's ## Spec sections)
 Each section the template adds, in the form its template.md gives.
