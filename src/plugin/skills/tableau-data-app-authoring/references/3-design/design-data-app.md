@@ -69,12 +69,10 @@ For each region, choose the form that answers its item, following [chart-selecti
 
 - the chart or form, and why it fits the task and the data shape;
 - the encodings (what goes on position, color, size), sort, and benchmark or reference;
-- the title, and any annotation or callout;
-- the label plan: which labels show, their type role, and what happens when they don't fit ([chart-design.md](chart-design.md));
+- the title, and any annotation or callout ([chart-design.md](chart-design.md), Text on the chart);
+- the label plan: which labels show, their type role, and what happens when they don't fit ([chart-design.md](chart-design.md), Fit before you draw);
 - the interaction: the tooltip (field order, formats, comparison), hover, selection, and keyboard ([chart-design.md](chart-design.md), Default interactivity);
 - the caveat that would invalidate the choice.
-
-**Titles follow the message.** When the answer is known and stable (storytelling, a fixed finding), the title states it as a sentence: "West drove 60% of Q3 growth". When the answer changes as the viewer explores, the title names the question or the measure, and a status line or annotation filled from the data states the current answer. A title never contains a typed number.
 
 **Output:** DESIGN.md `## Views`.
 

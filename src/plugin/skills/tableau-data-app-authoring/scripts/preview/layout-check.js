@@ -184,9 +184,13 @@
       // An ancestor that hides overflow (or an <svg>, which clips by default) cuts the text off.
       var a = b.svg ? el.closest('svg') : el.parentElement;
       var view = el.closest(VIEW_SELECTOR);
+      // Text inside a scroll box (a data table) is reached by scrolling, so it may sit
+      // past the box and the view; the overflow pass still flags a scroll box on a slide.
+      var scrolled = getComputedStyle(el).textOverflow === 'ellipsis';
       while (a && a !== document.documentElement) {
         if (a.classList && a.classList.contains('deck-viewport')) break;
         var acs = getComputedStyle(a);
+        if (!b.svg && /(auto|scroll)/.test(acs.overflowX + ' ' + acs.overflowY)) { scrolled = true; break; }
         var clips = a.tagName.toLowerCase() === 'svg' ? acs.overflow !== 'visible' : clipsOverflow(acs);
         if (clips && !inside(b.rect, a.getBoundingClientRect(), 1)) {
           add({ type: 'clipped', view: viewOf(el), target: target, text: snippet(b.text),
@@ -196,7 +200,7 @@
         if (a === view) break;
         a = a.parentElement;
       }
-      if (view && !inside(b.rect, view.getBoundingClientRect(), 1)) {
+      if (view && !scrolled && !inside(b.rect, view.getBoundingClientRect(), 1)) {
         add({ type: 'outside', view: viewOf(el), target: target, text: snippet(b.text),
               detail: 'extends past ' + describe(view) });
       }
@@ -249,6 +253,8 @@
       if (!fixed || !el.clientHeight) return;
       if (/(auto|scroll)/.test(cs.overflowY) && !el.closest('.slide')) return; // a scrolling page region is fine
       var dx = el.scrollWidth - el.clientWidth, dy = el.scrollHeight - el.clientHeight;
+      // One line truncated with an ellipsis is deliberate (chart-design.md, Data tables).
+      if (cs.textOverflow === 'ellipsis' && dy <= 1) return;
       if (dx > 1 || dy > 1) {
         add({ type: 'overflow', view: viewOf(el), target: describe(el), text: snippet(el.textContent),
               detail: 'content is ' + Math.max(dx, 0) + 'px wider and ' + Math.max(dy, 0) + 'px taller than the box' });

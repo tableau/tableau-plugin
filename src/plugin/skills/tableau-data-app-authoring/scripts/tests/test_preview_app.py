@@ -204,3 +204,41 @@ def test_a_chart_without_focusable_marks_is_reported(tmp_path):
                                  str(tmp_path / 'out'), screenshots=False)
     missing = [p for p in report['sizes'][0]['problems'] if p['type'] == 'tooltip-missing']
     assert len(missing) == 2 and all('no focusable mark' in p['detail'] for p in missing)
+
+
+TABLE_PAGE = '''<!doctype html><html><head><meta charset="utf-8"><style>
+  body {{ margin: 0; font: 13px sans-serif; }}
+  [data-tableau-view] {{ width: 480px; height: 300px; }}
+  .table-scroll {{ width: 100%; height: 100%; overflow: auto; }}
+  table {{ border-collapse: collapse; min-width: 720px; }}
+  th, td {{ padding: 4px 8px; white-space: nowrap; }}
+  th {{ position: sticky; top: 0; background: #fff; }}
+  .name {{ max-width: 120px; overflow: hidden; text-overflow: ellipsis; }}
+  .num {{ text-align: right; }}
+</style></head><body>
+<section data-tableau-view="orders"{slide}><div class="table-scroll" tabindex="0" aria-label="Orders">
+<table><thead><tr><th>Order</th><th>Customer</th><th class="num">Sales ($)</th><th>Ship date</th></tr></thead>
+<tbody>{rows}</tbody></table></div></section>
+<script src="tableau.extensions.1.latest.min.js"></script><script src="app.js"></script></body></html>'''
+
+
+def table_page(slide=False):
+    rows = ''.join(f'<tr><td>CA-{i:04d}</td><td class="name">A customer with a very long name {i}</td>'
+                   f'<td class="num">{i * 13.5:,.2f}</td><td>2026-03-{i % 28 + 1:02d}</td></tr>' for i in range(60))
+    return TABLE_PAGE.format(rows=rows, slide=' class="slide"' if slide else '')
+
+
+@needs_browser
+def test_a_scrolling_data_table_is_clean(tmp_path):
+    workspace = make_workspace(tmp_path, page=table_page())
+    report = preview_app.preview(str(workspace), os.path.join(BROKEN, 'fixtures'), [(1024, 768)],
+                                 str(tmp_path / 'out'), screenshots=False)
+    assert report['problemCount'] == 0, json.dumps(report['sizes'][0]['problems'], indent=1)
+
+
+@needs_browser
+def test_a_scrolling_data_table_on_a_slide_is_flagged(tmp_path):
+    workspace = make_workspace(tmp_path, page=table_page(slide=True))
+    report = preview_app.preview(str(workspace), os.path.join(BROKEN, 'fixtures'), [(1024, 768)],
+                                 str(tmp_path / 'out'), screenshots=False)
+    assert 'overflow' in types_by_text(report)

@@ -94,6 +94,7 @@ Each item says how to check it: **report** (preview_app.py), **look** (the scree
 - [ ] **Hit targets are at least 32px**, and multi-series lines share one hover. *Read.*
 - [ ] **Nothing required is only in a tooltip.** *Read.*
 - [ ] **Controls and actions** do what the spec's Controls and state table says, including clear and reset. *Read.*
+- [ ] **Each data table follows [chart-design.md](../3-design/chart-design.md), Data tables**: headers sort the whole result; text left, numbers right; the row cap with a row count; it scrolls inside its view with a sticky header (never on a slide). *Read, look.*
 
 ### States
 

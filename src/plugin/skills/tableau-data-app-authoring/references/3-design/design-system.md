@@ -81,7 +81,7 @@ Type works in three layers, and every app uses all three:
 |---|---|---|
 | Roles and cadence | What each text role is for, and how tiers differ from each other | This section |
 | Scale | Each role's size, and its weight, case, and tracking where the template treats it; the number of tiers, the largest size and the floor | The template's Typography section; the default scale below when it has none |
-| Chart text | Which role each chart element uses | [chart-design.md](chart-design.md), Chart text |
+| Chart text | Which role each chart element uses | [chart-design.md](chart-design.md), Text on the chart |
 
 **Role variables carry the scale.** The root of the app's content (the root the template's Typography section names, else `#app`) sets one CSS variable per role: `--type-display`, `--type-title`, `--type-dek`, `--type-heading`, `--type-body`, `--type-label`, `--type-eyebrow`, `--type-meta`, and `--type-floor`. Page CSS and chart code both read sizes from these, so a chart lands on the same ladder as the text around it, inside any template. They are container variables, not tokens: they are set by template or app CSS, not by `design-tokens.css`.
 
