@@ -181,6 +181,13 @@ List each figure with its tag, the inputs it uses, and which store they come fro
 
 Native Tableau parameters can approximate a few levers and a single case switch. A coded data app is the usual vehicle when many levers, saved cases, chaining between steps, goal seek, or an optimizer are required. Native parameters have no solver, so goal seek needs a model or solver outside the workbook; name it in the model note. Keep the observed store and the what-if store as separate structures in the design. Do not write what-if results into the published datasource. If a simulation engine is used, name it in the model note and still tag every on-screen number.
 
+In code ([data-binding.md](../../../4-build/data-binding.md), Binding A), the two stores map onto `data` and `state`:
+
+- `data` is the **observed store**. Only `runQueries` writes it. A lever, a saved case, or a reset never does. A refresh replaces `data` and leaves what-if state alone.
+- `state` holds the **what-if store**: baseline inputs, each case's levers, overrides, scope, and as-of time. Saving a case saves this. Reset clears it.
+- The **derived view** is computed inside `render()` from both and is never assigned back to `data`, the query, or the datasource.
+- Every figure drawn carries its source tag from the spec (`observed`, `override`, or `calculated`). Build figures as `{ value, tag }` so a number with no tag can't reach the screen.
+
 ## When to choose it
 
 | Choose | When |

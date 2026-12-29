@@ -1,6 +1,6 @@
 ---
 name: tableau-data-app-authoring
-description: Design, build, and publish a Tableau data app, a custom viz-extension web app that queries a published datasource live, or a data file embedded in the workbook. Frames the app with the user (audience, decision, data), picks a template (general dashboard, what-if, slide deck, report, scrollytelling) or a custom design, and applies design tokens (Tableau's, the user's own file, or generated from a description). Then scaffolds the app with the scaffold-data-app MCP tool, writes its query and visualization, packages it as a .twbx, and publishes it. Requires scaffold-data-app, which may be unavailable depending on the user's site role, site settings, or Tableau Server version; don't invoke this skill unless it is available. Use to create, design, build, vibe-code, or publish a data app. Not for native workbooks or dashboards built from marks, Show Me, or the chart catalog (tableau-workbook-authoring), or for opening existing content, including published data apps (tableau-content-viewer).
+description: Design, build, and publish a Tableau data app, a custom viz-extension web app that queries a published datasource live, or a data file embedded in the workbook. Frames the app with the user (audience, decision, data), picks one of its bundled templates or a custom design, and applies design tokens (Tableau's, the user's own file, or generated from a description). Then scaffolds the app with the scaffold-data-app MCP tool, writes its query and visualization, packages it as a .twbx, and publishes it. Requires scaffold-data-app, which may be unavailable depending on the user's site role, site settings, or Tableau Server version; don't invoke this skill unless it is available. Use to create, design, build, vibe-code, or publish a data app. Not for native workbooks or dashboards built from marks, Show Me, or the chart catalog (tableau-workbook-authoring), or for opening existing content, including published data apps (tableau-content-viewer).
 ---
 
 # Tableau Data App Authoring
@@ -80,7 +80,9 @@ ask the user to confirm that they have Creator or Explorer (can publish) and
 permission to publish to the target project.
 
 Do not begin substantive data-app work while this prerequisite remains
-unconfirmed.
+unconfirmed. The exception is an unattended run (scheduled or headless, nobody
+can reply): don't stop to ask. Record publishing access as an assumption and
+continue; `publish-workbook` reports the error if the access is missing.
 
 ### Required Tableau MCP capabilities
 
@@ -157,7 +159,7 @@ above). If you haven't asked, go back and ask.
 Call the `scaffold-data-app` MCP tool with the app name and the template the
 user chose:
 
-> scaffold-data-app({ datappName: "Sales Demo", template: "briefing-deck" })
+> scaffold-data-app({ datappName: "Sales Demo", template: "<template key>" })
 
 `template` is the canonical key from `Template:` (the template's `name`,
 which is its folder name): never an alias, a label, a category name, or the
@@ -700,8 +702,8 @@ package-relative `fetch()`.
   template, so offer templates anyway.
 - Don't ask the user to confirm the design spec by default: the app is treated
   as an internal product, and the only design stops are the Step 2 questions,
-  the story check for a storytelling template, and a template input that may
-  not be suggested (such as a what-if model).
+  the story check for a storytelling template, and an input the template's
+  `## Inputs to confirm` says may not be filled with a suggestion.
 - Don't package a changed app without updating `Resources/DESIGN.md`.
 - Don't send anything but an exact template key as `template`: no alias, no
   category (`exploratory`, `storytelling`), no variant. Send it only when the
