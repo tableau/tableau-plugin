@@ -68,14 +68,9 @@ Rules that keep this forward-compatible:
 - **No string-built queries.** Build the query object structurally (fields, filters as objects). Never concatenate user input into calculation text.
 - **Field pickers need a finite list.** If the viewer can choose a field or measure, offer a fixed list of fields you've verified in the datasource metadata.
 
-### What-if: keep two stores
+### Template rules
 
-For `what-if`, the spec keeps queried numbers and what-if numbers apart, and the code does too.
-
-- `data` is the **observed store**. Only `runQueries` writes it. A lever, a saved case, or a reset never does. A refresh replaces `data` and leaves what-if state alone.
-- `state` holds the **what-if store**: baseline inputs, each case's levers, overrides, scope, and as-of time. Saving a case saves this. Reset clears it.
-- The **derived view** is computed inside `render()` from both and is never assigned back to `data`, the query, or the datasource.
-- Every figure drawn carries its source tag from the spec (`observed`, `override`, or `calculated`). Build figures as `{ value, tag }` so a number with no tag can't reach the screen.
+The picked template's `## Tricky builds` section can add rules for how its `state` and `data` are kept in code. Apply them on top of the rules above.
 
 ## Binding B: when the SDK ships
 
@@ -89,4 +84,4 @@ Not available yet. **Use it only when the scaffold result actually contains an `
 | `setState` + `render` | `app.subscribe(id, render)` re-runs when a referenced input changes |
 | `data-tableau-view` attribute | `views[]` entry with an `encoding`, bound with the same attribute |
 
-Still open in the draft: whether navigation state (a deck's current slide, a scrollytelling step) is a semantic input or UI-only, how the library is delivered into the package, and how the manifest is generated from the declared regions, queries, and state.
+Still open in the draft: whether navigation state (the current slide or step) is a semantic input or UI-only, how the library is delivered into the package, and how the manifest is generated from the declared regions, queries, and state.

@@ -25,7 +25,7 @@ Start from the Phase 1 question-to-field map and the template's confirmed inputs
 |---|---|---|
 | Viewer (exploratory) | Questions the viewer will bring, ranked by the action each answer enables | Often unknown in advance: the app answers the question as the viewer explores. The headline is the question, with a status line filled from the data |
 | Author (storytelling) | The headline and the beats from the confirmed story | Known and fixed: state the answer up front |
-| Viewer, with a model (what-if) | The decision, the outcome, and the questions offered (sensitivity, cases, goal seek, driver ranking) | Conditional: "if these levers are here, the outcome is …" |
+| Viewer, with a model | The decision, the outcome, and the questions offered (sensitivity, cases, goal seek, driver ranking) | Conditional: "if these levers are here, the outcome is …" |
 
 For each item, record the decision or action it enables, and its status (`supported`, `assumed`, or `blocked`). A blocked item is reframed, proxied, or dropped, never invented.
 
@@ -58,7 +58,7 @@ For every region that shows data, define the queries that feed it.
 - **Which state it depends on**: the filters, selection, levers, or step that change its result. Phase 4 re-runs exactly these queries when that state changes.
 - Query at the grain the view draws. Aggregate and derive in the query, not in JS. Never pull a full table to the client to group it, and load row-level detail only when a detail view opens.
 - Fields must be `COLUMN` fields from the Phase 1 profile, or be marked `assumed` or `unverified` with their fallback. A sensitive field needs the user's confirmation.
-- Add what the template's `## Spec sections` asks of the Data map (what-if, for example, tags every figure `observed`, `override`, or `calculated`).
+- Add what the template's `## Spec sections` asks of the Data map (a template with a model, for example, may tag every figure with its source).
 - Several datasources are queried separately and combined in `app.js`. There is no blending or joins.
 
 **Output:** DESIGN.md `## Data map`. The union of the fields becomes `Resources/DATA-CONTRACT.md` and the wiring descriptor in Phase 4.
