@@ -56,7 +56,7 @@ Never hide a critical fact behind hover. Tooltips add context rather than repeat
 
 Every region that loads data has all three states, built from tokens ([design-system.md](design-system.md)):
 
-- **Loading:** a skeleton block in `color-skeleton` the size of the content, so the layout doesn't jump.
+- **Loading:** a skeleton that matches the final layout, so the user sees what's coming and nothing jumps when the data arrives. Draw a block in `color-grid` for each piece of content, at its final size and position: a bar for the title, a box for each KPI figure, the chart's area. Don't use a spinner alone or leave the region blank.
 - **Empty:** a short sentence in `color-text-muted` that says why there is nothing ("no orders for these filters", not "no data"), with the way back (reset filters).
 - **Error:** the starter's `renderError`, styled with `color-bad`. Show the message and what the user can do. An error replaces the whole app, since `renderError` clears `#app`.
 

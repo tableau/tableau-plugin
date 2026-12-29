@@ -86,11 +86,12 @@ Each item says how to check it: **report** (preview_app.py), **look** (the scree
 - [ ] **Each chart has `role="img"`** (or a group role) **and an accessible name that states the takeaway.** Focusable marks have their own names. *Grep, read.*
 - [ ] **Keyboard**: every control and focusable mark can be reached with Tab or the arrow keys and shows a visible focus ring; Enter or Space acts. *Read.*
 - [ ] **Reduced motion**: transitions are instant under `prefers-reduced-motion: reduce`. *Grep.*
+- [ ] **A described look reads as authored** (`Tokens source: described`, or a restyled `none` app). The screenshots show the thesis in DESIGN.md `## Look` and pass the swap test. Plot areas stay calm, and text and marks over any gradient, texture, or translucent panel meet the contrast targets at the busiest point behind them. Effects (gradients, shadows, glows, blur) come from the thesis and use palette colors and `shadow-*` tokens. No looping motion pulls the eye from the data, and no process labels ("Custom theme", "Option B", preset or template names) appear in the app ([custom-design-system.md](../3-design/custom-design-system.md), step 6). *Look; grep for `gradient(`, `backdrop-filter`, `infinite` and check each against the thesis.*
 
 ### Interaction
 
 - [ ] **Every data mark has a tooltip on hover and on focus**, hides on pointer leave and Escape, and stays inside the pane ([chart-design.md](../3-design/chart-design.md), Default interactivity). *Report (the first mark of each chart), read.*
-- [ ] **The chart tooltip follows chart-design.md, Chart tooltip**: the tokens' tooltip colors, border, and shadow; the chart's families at the Label and Meta roles, at screen size. It is styled apart from any other tooltip in the app. *Report, look at the `-tooltip` screenshots.*
+- [ ] **The chart tooltip follows chart-design.md, Chart tooltip**: the panel color, text color, and border from the tokens, and the floating shadow if the look defines one; the chart's families at the Label and Meta roles, at screen size. It is styled apart from any other tooltip in the app. *Report, look at the `-tooltip` screenshots.*
 - [ ] **Hit targets are at least 32px**, and multi-series lines share one hover. *Read.*
 - [ ] **Nothing required is only in a tooltip.** *Read.*
 - [ ] **Controls and actions** do what the spec's Controls and state table says, including clear and reset. *Read.*

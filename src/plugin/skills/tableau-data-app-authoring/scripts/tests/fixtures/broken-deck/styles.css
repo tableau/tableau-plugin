@@ -8,11 +8,11 @@
   pointer-events: none;
   max-width: 22em;
   padding: var(--da-space-sm) var(--da-space-md);
-  background: var(--da-tooltip-bg);
-  color: var(--da-tooltip-text);
-  border: 1px solid var(--da-tooltip-border);
+  background: var(--da-color-panel);
+  color: var(--da-color-text);
+  border: 1px solid var(--da-color-border);
   border-radius: var(--da-radius-sm);
-  box-shadow: var(--da-shadow-popover);
+  box-shadow: var(--da-shadow-floating, none);
   font-family: var(--da-font-text);
   font-size: max(12px, calc(var(--type-meta) * var(--deck-scale, 1)));
   line-height: var(--da-leading-tight);

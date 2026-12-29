@@ -40,10 +40,11 @@ Report in one short block to the user: what you fixed that changes what they gav
 
 ## design-tokens.css
 
-- [ ] **Complete contract.** Every name in the token contract ([design-system.md](design-system.md)) is defined in `:root`. Nothing outside the contract is referenced by the spec.
-- [ ] **Themes.** For `Theme: both` or `dark`, both dark blocks (the media query and `[data-theme="dark"]`) re-value surface, panel, text, muted text, border, grid, zeroline, tooltip, and skeleton.
+- [ ] **Core tokens defined.** Every core token ([design-system.md](design-system.md), Tokens) is defined in `:root`. Every other `--da-` name the spec references is defined in the file too, and the look's own tokens are listed in DESIGN.md `## Look`.
+- [ ] **Themes.** For `Theme: both` or `dark`, both dark blocks (the media query and `[data-theme="dark"]`) re-value surface, panel, text, muted text, border, grid, and zeroline, plus any optional color or shadow token the look defines.
 - [ ] **Preset copied verbatim** when `Tokens source: preset`. For `file`, the top comment names the source file.
-- [ ] **Contrast, in every shipped theme.** List each pair and its ratio: `color-text` and `color-text-muted` on `color-surface` and on `color-panel` (≥ 4.5:1); `tooltip-text` on `tooltip-bg` (≥ 4.5:1); `color-accent`, `color-neutral-mark`, the status colors, and each `series-*` used on `color-surface` (≥ 3:1, or the view labels or outlines those marks directly).
+- [ ] **Contrast, in every shipped theme.** List each pair and its ratio: `color-text` and `color-text-muted` on `color-surface` and on `color-panel` (≥ 4.5:1); `color-accent`, `color-neutral-mark`, the status colors, and each `series-*` used on `color-surface` (≥ 3:1, or the view labels or outlines those marks directly).
 - [ ] **Status pairs.** `good`, `warn`, and `bad` are distinguishable from each other, and each is paired with a non-color cue in the Views.
 - [ ] **Ramps are ordered.** `seq-1` … `seq-5` increase steadily in darkness (light theme). `div-3` is the neutral midpoint, and the two sides are distinguishable.
 - [ ] **No remote fonts or assets.** No `@import` or `url()` to another host.
+- [ ] **A described look has a thesis** (`Tokens source: described`, or restyling `Design system: none`). `## Look` opens with a visual thesis, and the values follow from it: the neutrals share one temperature, there is one dominant tone and one accent, the thesis names its typography, palette, layout system, and one atmospheric or graphic device, and it fits the brief's occasion, audience, mood, and density. The thesis is written for this app, not reused from an example in [custom-design-system.md](custom-design-system.md). Any "probable answer" from step 4 of [custom-design-system.md](custom-design-system.md) that the look uses has a reason in DESIGN.md.
