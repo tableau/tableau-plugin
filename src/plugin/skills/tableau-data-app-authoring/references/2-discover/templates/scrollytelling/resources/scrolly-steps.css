@@ -1,0 +1,107 @@
+/*
+ * scrolly-steps.css: the content type of a Scrollytelling data app (template
+ * `scrollytelling`, layer 2: design-system.md, Style layers). Load after
+ * scrolly-stage.css and before styles.css. It sets the role variables on the
+ * story root, so charts read the same ladder (--type-label, --type-meta), and
+ * styles the header, the step text, the data toggles, and what follows the
+ * last step. Families and colors come from the tokens; this file sets sizes,
+ * leading, and spacing only. Sizes are screen px.
+ */
+
+.scrolly {
+  --type-floor: 11px;
+  --type-body: max(16px, var(--da-text-body));
+  --type-heading: calc(var(--type-body) * 1.25);    /* a step's heading: the beat as a sentence */
+  --type-dek: calc(var(--type-body) * 1.25);
+  --type-title: calc(var(--type-body) * 2.25);      /* the story title: the answer */
+  --type-label: max(var(--type-floor), calc(var(--type-body) * 0.8125));
+  --type-meta: max(var(--type-floor), calc(var(--type-body) * 0.75));
+  font-family: var(--da-font-text);
+  font-size: var(--type-body);
+  line-height: var(--da-leading-normal);
+}
+.scrolly[data-fit="narrow"] { --type-title: calc(var(--type-body) * 1.75); --type-dek: calc(var(--type-body) * 1.125); }
+.scrolly[data-mode="passage"] { --type-title: inherit; }   /* the report owns its headings */
+
+/* ---- Header: the answer first ----------------------------------------- */
+
+.scrolly-header {
+  max-width: 48rem;
+  padding: var(--da-space-xl) var(--da-space-xl) var(--da-space-md);
+}
+.scrolly-kicker {
+  margin: 0 0 var(--da-space-xs);
+  font-size: var(--type-meta);
+  color: var(--da-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.scrolly-title {
+  margin: 0;
+  font-family: var(--da-font-story);
+  font-weight: var(--da-weight-regular);
+  font-size: var(--type-title);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.scrolly-dek {
+  margin: var(--da-space-sm) 0 0;
+  font-size: var(--type-dek);
+  line-height: 1.3;
+  color: var(--da-color-text-muted);
+}
+.scrolly-byline,
+.scrolly-source {
+  margin: var(--da-space-sm) 0 0;
+  font-size: var(--type-meta);
+  line-height: 1.3;
+  color: var(--da-color-text-muted);
+}
+
+/* ---- Steps ------------------------------------------------------------- */
+
+.scrolly-card { max-width: 40rem; }
+.scrolly-step-title {
+  margin: 0 0 var(--da-space-sm);
+  font-family: var(--da-font-title);
+  font-weight: var(--da-weight-regular);
+  font-size: var(--type-heading);
+  line-height: 1.25;
+}
+.scrolly-card p {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.scrolly-card p + p { margin-top: var(--da-space-sm); }
+
+/* "View data": the step's numbers as a small table, behind a disclosure. */
+.scrolly-data { margin-top: var(--da-space-md); font-size: var(--type-meta); }
+.scrolly-data summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--da-color-text-muted);
+  cursor: pointer;
+}
+.scrolly-data summary:focus-visible { outline: 2px solid var(--da-color-accent); outline-offset: 2px; }
+.scrolly-data table { margin-top: var(--da-space-sm); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.scrolly-data th,
+.scrolly-data td { padding: var(--da-space-xs) var(--da-space-sm); border-bottom: 1px solid var(--da-color-border); text-align: left; }
+.scrolly-data td.num,
+.scrolly-data th.num { text-align: right; }
+
+/* ---- After the last step: limits, method, an explorer ------------------ */
+
+.scrolly-after {
+  max-width: 48rem;
+  padding: var(--da-space-xl);
+}
+.scrolly-after:focus { outline: none; }
+.scrolly-after h2 {
+  margin: 0 0 var(--da-space-sm);
+  font-family: var(--da-font-title);
+  font-weight: var(--da-weight-regular);
+  font-size: var(--type-heading);
+  line-height: 1.25;
+}
