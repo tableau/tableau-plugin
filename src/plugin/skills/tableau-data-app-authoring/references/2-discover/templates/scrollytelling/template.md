@@ -127,7 +127,7 @@ The author picks `partial` or `full`. The shell then fits the layout to the scro
 | Container | Layout |
 |---|---|
 | Width ≥ 900 px | The spec's layout. `partial`: the text column (38%) beside the graphic, on `data-side`. `full`: the graphic fills the frame; the step cards scroll over it in a lane on `data-side`, and the plot stays clear of the lane |
-| Width < 900 px | `partial` becomes `full`. The cards scroll over the bottom 42%, and the plot keeps to the top |
+| Width < 900 px | `partial` becomes `full`. The plot keeps to the top 58%, and the cards scroll through the bottom 42%; the trigger line moves down to 78% so the active card rests in that lane, below the chart |
 | Height < 480 px (this also catches 400% zoom), or the reader picks **Read as a page** | `inline`: no sticky graphic. Each step shows its own figure of its state, then its text, as a plain page |
 
 ## Primary interaction

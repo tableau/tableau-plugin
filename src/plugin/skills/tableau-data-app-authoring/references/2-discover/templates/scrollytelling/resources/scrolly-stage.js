@@ -24,7 +24,8 @@
  *   data-side        left | right   Partial: the text column's side. Full: the card lane's side
  *   data-control     duration | scroll   Overrides the preset's animation control
  *   data-lane        on | off   Full: keep the plot clear of the card lane (default on)
- *   data-offset      0.1–0.9   The trigger line, as a share of the scroll container's height (0.5)
+ *   data-offset      0.1–0.9   The trigger line, as a share of the scroll container's height (0.5;
+ *                    0.78 in the full layout on a narrow pane, where the cards rest in the bottom lane)
  *   data-narrow      px   Container width below which partial becomes full (900)
  *   data-short       px   Container height below which every layout becomes inline (480)
  *   data-mode        passage   A scroller inside another page (a report): the page scrolls, not the story
@@ -71,6 +72,7 @@
   const OFFSET = 0.5;
   const NARROW = 900;
   const SHORT = 480;
+  const NARROW_LANE_OFFSET = 0.78;   // full layout on a narrow pane: the active card rests in the bottom lane
   const ANNOUNCE_MS = 600;
   const LOCK_MS = 900;          // after goTo, ignore scroll-driven changes until the scroll settles
   const PLAY_RATIO = 0.5;       // show-and-play: share of the element in view that plays it
@@ -134,6 +136,7 @@
     root.dataset.control = this.control;
     if (!d.lane) root.dataset.lane = 'on';
     root.dataset.motion = this.reducedMotion ? 'reduce' : 'full';
+    this.lineAt = this.offset;      // the trigger line in use; _measure moves it for the narrow lane
     root.style.setProperty('--scrolly-offset', String(this.offset));
 
     this._buildStatus();
@@ -295,7 +298,7 @@
     return this.docScroller ? (window.scrollY || document.documentElement.scrollTop) : this.scroller.scrollTop;
   };
   Stage.prototype._line = function () {
-    return this._top() + this._height() * this.offset;
+    return this._top() + this._height() * this.lineAt;
   };
 
   // The step whose box holds the trigger line. Before the first step, the
@@ -352,6 +355,11 @@
     this.fit = fit;
     this.root.dataset.activeLayout = layout;
     this.root.dataset.fit = fit;
+    // Full layout on a narrow pane keeps the plot in the top part and the cards
+    // in the bottom lane, so the trigger line moves down into the lane.
+    const lane = layout === 'full' && fit === 'narrow' && this.root.dataset.lane !== 'off';
+    this.lineAt = lane ? Math.max(this.offset, NARROW_LANE_OFFSET) : this.offset;
+    this.root.style.setProperty('--scrolly-offset', String(this.lineAt));
 
     // The hidden half of the layout is not drawn, so the preview check skips it.
     const inline = layout === 'inline';
