@@ -33,7 +33,7 @@ Terms used here, and in the spec:
 | **Scroller** | One scrollytelling element: a graphic and the steps that drive it. A story app is one scroller; a report can hold one or two as passages |
 | **Graphic** | The sticky view the steps change. Usually one chart |
 | **Step** | One text block that carries one beat, and the graphic state that proves it |
-| **Trigger line** | A horizontal line in the scroll container (60% down by default). The step whose box holds it is the **active step** |
+| **Trigger line** | A horizontal line across the middle of the scroll container (50% down by default). The step whose box holds it is the **active step** |
 | **Step progress** | 0 to 1 through the active step, only for scroll-controlled steps |
 | **Scroll container** | The one element that scrolls: the story itself, or the report around a passage |
 
@@ -62,7 +62,7 @@ An unattended run takes the suggestions and records them under `## Assumptions`.
 | Hint | "Scroll to begin ↓", gone after the first scroll |
 | Graphic | The one view, sticky while the steps scroll; its state comes from the active step |
 | Steps | 3–6 steps, one claim each, and a closing step that states the limits |
-| After | What follows the last step: the recommendation, the method, or an explorer (Combining) |
+| After | What follows the last step: the recommendation, the method, or an explorer (Combining). At least one full screen tall, so the story never ends on a blank screen as the graphic scrolls away |
 | Provenance | Datasource name and as-of time, under the graphic and at the end |
 | Skip menu | Keyboard only: skip to the end, or jump to a step (Primary interaction) |
 
@@ -212,7 +212,7 @@ What the stage does:
 |---|---|
 | **Scroll container** | A standalone story fills the extension frame (`position: fixed; inset: 0`) and `.scrolly-scroller` is the page's only scroller. A passage (`data-mode="passage"`) uses the scroll container around it |
 | **Active step** | On a passive, frame-throttled scroll listener on the scroll container, the shell finds the step whose box holds the trigger line. It is derived from geometry every time, so a fast flick, a scroll back up, or a jump lands on the right step. It never uses an IntersectionObserver on the implicit root: inside Tableau's cross-origin extension frame, `rootMargin` is ignored there and offsets break silently |
-| **Sizes in px** | A ResizeObserver on the scroll container sets `--scrolly-h` to its height in px. The sticky graphic is that tall, and each step is 0.85 of it. Never `vh`: the Tableau zone, not the browser window, sets the height. The first step's center reaches the trigger line just as the graphic sticks |
+| **Sizes in px** | A ResizeObserver on the scroll container sets `--scrolly-h` to its height in px. The sticky graphic is that tall, and each step is 0.85 of it. Never `vh`: the Tableau zone, not the browser window, sets the height. The first step's center reaches the trigger line just as the graphic sticks. The plot box centers a chart shorter than itself |
 | **Layout fit** | From the container's width and height on every resize (Layouts). `data-active-layout` and `data-fit` on the root say which applies. A switch keeps the reader on the step they were on |
 | **Events** | On `story.root`: `scrolly:step` `{index, previous, direction, reason, step}` (reason: `load`, `scroll`, `focus`, `link`, `resize`, `layout`, `api`); `scrolly:progress` `{index, progress}` (scroll control only, never under reduced motion); `scrolly:layout` `{layout, previous, fit, reason}`; `scrolly:resize` `{width, height, graphic}`; `scrolly:play` `{element, playing}`; `scrolly:motion` `{reduced}` |
 | **API** | `story.goTo(i or id, reason, {smooth, focus})` · `refresh()` after adding or renaming steps · `setReaderMode(on)` · `graphicBox()` (the plot area in px, clear of the card lane) · `inlineSlots()` · `story.index`, `progress`, `layout`, `fit`, `reducedMotion`, `graphic`, `steps` |
@@ -226,6 +226,7 @@ What the stage does:
 Build notes:
 
 - **Query once, draw many.** Run every step's query when the app loads. Scrolling never fires a query, so a step never waits on data.
+- **Draw to the chart's natural height, centered.** The plot box is as tall as the frame. Don't stretch a short chart to fill it: give rows, bars, and marks their natural size (chart-design.md, the row heights), up to the box, and the box centers the drawing vertically, level with the trigger line where the active step passes. Fill the box only for a chart that needs the room (a map, a scatter, a long series).
 - **Separate setup from draw.** Size the chart from `graphicBox()` (or the slot's `clientWidth` and `clientHeight` inline), and redraw on `scrolly:resize` and after `document.fonts.ready`. Read chart text sizes from the role variables on `.scrolly` ([chart-design.md](../../../3-design/chart-design.md)).
 - **Animate only on scroll.** Animate a transition when `reason` is `scroll` and motion is allowed, with `transform` and `opacity` only, in `--da-dur-base` to `--da-dur-slow`. A transition never blocks the next step: a new step cancels the running one and draws its own state.
 - **Chart marks stay focusable** with tooltips ([chart-design.md](../../../3-design/chart-design.md), Default interactivity). In the `full` layout the step cards don't take pointer events between cards, so the chart stays hoverable.
@@ -237,7 +238,7 @@ Build notes:
 
 Add two sections to `DESIGN.md`.
 
-`## Scroller` records the technique, the atoms that differ from its preset, the root attributes (`data-technique`, `data-layout`, `data-side`, `data-control`, `data-lane`, and `data-offset` if not 0.6), the "why scroll" sentence, and what follows the last step (Combining).
+`## Scroller` records the technique, the atoms that differ from its preset, the root attributes (`data-technique`, `data-layout`, `data-side`, `data-control`, `data-lane`, and `data-offset` if not 0.5), the "why scroll" sentence, and what follows the last step (Combining).
 
 `## Steps` records, for each step:
 

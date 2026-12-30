@@ -24,7 +24,7 @@
  *   data-side        left | right   Partial: the text column's side. Full: the card lane's side
  *   data-control     duration | scroll   Overrides the preset's animation control
  *   data-lane        on | off   Full: keep the plot clear of the card lane (default on)
- *   data-offset      0.1–0.9   The trigger line, as a share of the scroll container's height (0.6)
+ *   data-offset      0.1–0.9   The trigger line, as a share of the scroll container's height (0.5)
  *   data-narrow      px   Container width below which partial becomes full (900)
  *   data-short       px   Container height below which every layout becomes inline (480)
  *   data-mode        passage   A scroller inside another page (a report): the page scrolls, not the story
@@ -68,7 +68,7 @@
     'show-and-play':       { layout: 'inline',  control: 'duration' }
   };
   const LAYOUTS = ['full', 'partial', 'inline'];
-  const OFFSET = 0.6;
+  const OFFSET = 0.5;
   const NARROW = 900;
   const SHORT = 480;
   const ANNOUNCE_MS = 600;

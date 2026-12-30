@@ -16,7 +16,7 @@ html, body { height: 100%; margin: 0; }
 
 .scrolly {
   --scrolly-h: 100vh;
-  --scrolly-offset: 0.6;
+  --scrolly-offset: 0.5;
   --scrolly-step-height: 0.85;           /* a step's min-height, as a share of --scrolly-h:
                                             about one Space or Page Down per step */
   --scrolly-text-width: 38%;             /* partial: the text column */
@@ -69,7 +69,15 @@ html, body { height: 100%; margin: 0; }
   margin: 0;
   z-index: 0;
 }
-.scrolly-graphic-body { position: absolute; inset: var(--da-space-lg); }
+/* The plot box fills the sticky frame (less the card lane). A chart drawn to
+   its natural height, smaller than the box, sits centered in it vertically. */
+.scrolly-graphic-body {
+  position: absolute;
+  inset: var(--da-space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .scrolly-graphic .scrolly-source {
   position: absolute;
   left: var(--da-space-lg);
@@ -158,7 +166,23 @@ html, body { height: 100%; margin: 0; }
 .scrolly[data-active-layout="inline"] .scrolly-steps { padding-inline: var(--da-space-lg); }
 .scrolly[data-active-layout="inline"] .scrolly-step { min-height: 0; justify-content: flex-start; padding-block: var(--da-space-lg); }
 .scrolly[data-active-layout="inline"] .scrolly-inline { display: block; margin-bottom: var(--da-space-md); }
-.scrolly-inline-body { position: relative; height: var(--scrolly-inline-height); }
+.scrolly-inline-body {
+  position: relative;
+  height: var(--scrolly-inline-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* What follows the last step takes a full screen, so the story never ends on
+   a mostly blank screen while the graphic scrolls away. */
+.scrolly:not([data-mode="passage"]):not([data-active-layout="inline"]) .scrolly-after {
+  box-sizing: border-box;
+  min-height: var(--scrolly-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
 /* ---- Hint, reader switch, skip menu ------------------------------------ */
 
