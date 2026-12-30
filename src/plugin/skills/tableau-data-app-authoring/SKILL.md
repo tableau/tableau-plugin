@@ -436,8 +436,10 @@ those cases, say what you're copying and why, and note the tradeoffs above. If
 you're unsure whether the host applies a filter in this environment, say so
 and ask instead of compensating silently.
 
-The app doesn't re-query on its own when a DS filter or parameter changes. The
-scaffold registers the listeners; keep your query and render inside
+The app doesn't re-query on its own when a worksheet filter or parameter
+changes. Editing a DS filter in authoring reloads the app rather than
+firing an event. A DS filter driven by a parameter changes with the parameter
+and raises `ParameterChanged`. The scaffold registers the listeners; keep your query and render inside
 `loadAndRender()` so they can re-run it. Check `ctx.isCurrent()` before
 rendering, so a slow older query doesn't overwrite a newer one.
 
