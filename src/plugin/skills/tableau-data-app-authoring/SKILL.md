@@ -439,7 +439,10 @@ and ask instead of compensating silently.
 The app doesn't re-query on its own when a worksheet filter or parameter
 changes. Editing a DS filter in authoring reloads the app rather than
 firing an event. A DS filter driven by a parameter changes with the parameter
-and raises `ParameterChanged`. The scaffold registers the listeners; keep your query and render inside
+and raises `ParameterChanged`. A filter on the host worksheet raises `FilterChanged` but
+doesn't change the app's query: the app has to read it with
+`worksheet.getFiltersAsync()` and apply it itself, or the re-query returns the
+same data. The scaffold registers the listeners; keep your query and render inside
 `loadAndRender()` so they can re-run it. Check `ctx.isCurrent()` before
 rendering, so a slow older query doesn't overwrite a newer one.
 
