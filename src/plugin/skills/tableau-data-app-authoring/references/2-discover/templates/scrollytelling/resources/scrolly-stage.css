@@ -1,0 +1,263 @@
+/*
+ * scrolly-stage.css: the shell of a Scrollytelling data app (template `scrollytelling`).
+ * Load after design-tokens.css and before scrolly-steps.css. Colors, space and
+ * motion come from --da-* tokens only. --scrolly-* names are local knobs of
+ * this file, not tokens. --scrolly-h is the scroll container's height in px,
+ * set by scrolly-stage.js; the vh value below is only the no-script fallback.
+ *
+ * Layouts (data-active-layout, set by scrolly-stage.js):
+ *   partial  text column beside a sticky graphic (data-side: the text column's side)
+ *   full     the graphic fills the frame; step cards scroll over it in a lane
+ *            (data-side: the lane's side on a wide pane; the bottom on a narrow one)
+ *   inline   no sticky graphic: each step shows its own figure, then its text
+ */
+
+html, body { height: 100%; margin: 0; }
+
+.scrolly {
+  --scrolly-h: 100vh;
+  --scrolly-offset: 0.5;
+  --scrolly-step-height: 0.85;           /* a step's min-height, as a share of --scrolly-h:
+                                            about one Space or Page Down per step */
+  --scrolly-text-width: 38%;             /* partial: the text column */
+  --scrolly-card-width: min(26rem, 40%); /* full, wide pane: card width and lane */
+  --scrolly-lane-narrow: 42%;            /* full, narrow pane: bottom lane kept for cards */
+  --scrolly-inline-height: clamp(220px, calc(var(--scrolly-h) * 0.8), 520px);
+  --scrolly-measure: 64rem;              /* inline: the column's max width */
+  /* Shell type: Benton Sans, the Tableau UI font, for the skip menu, the
+     reader switch and the hint. Content keeps the --da-font-* families. */
+  --scrolly-font-ui: "Benton Sans", var(--da-font-fallback);
+
+  position: relative;
+  color: var(--da-color-text);
+  background: var(--da-color-surface);
+}
+/* A standalone story fills the extension frame and owns the only scroller. */
+.scrolly:not([data-mode="passage"]) { position: fixed; inset: 0; }
+
+.scrolly [hidden] { display: none !important; }
+
+.scrolly-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The scroll container --------------------------------------------- */
+
+.scrolly-scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-padding-block: var(--da-space-lg);   /* focus never lands under an edge (WCAG 2.4.11) */
+}
+.scrolly-scroller:focus { outline: none; }
+.scrolly-scroller:focus-visible { outline: 2px solid var(--da-color-accent); outline-offset: -2px; }
+
+.scrolly-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* ---- The sticky graphic ------------------------------------------------ */
+
+.scrolly-graphic {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: var(--scrolly-h);
+  margin: 0;
+  z-index: 0;
+}
+/* The plot box fills the sticky frame (less the card lane). A chart drawn to
+   its natural height, smaller than the box, sits centered in it vertically. */
+.scrolly-graphic-body {
+  position: absolute;
+  inset: var(--da-space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.scrolly-graphic .scrolly-source {
+  position: absolute;
+  left: var(--da-space-lg);
+  right: var(--da-space-lg);
+  bottom: var(--da-space-xs);
+}
+
+/* ---- Steps -------------------------------------------------------------- */
+
+.scrolly-steps { position: relative; z-index: 1; min-width: 0; }
+/* Lead-in and run-out: the first step's center meets the trigger line just as
+   the graphic sticks, and the last can reach it before the story ends. */
+.scrolly:not([data-active-layout="inline"]) .scrolly-steps {
+  padding-top: max(0px, calc(var(--scrolly-h) * (var(--scrolly-offset) - var(--scrolly-step-height) / 2)));
+  padding-bottom: max(0px, calc(var(--scrolly-h) * (1 - var(--scrolly-offset) - var(--scrolly-step-height) / 2)));
+}
+.scrolly-step {
+  min-height: calc(var(--scrolly-h) * var(--scrolly-step-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-margin-block: var(--da-space-lg);
+}
+.scrolly-step:focus { outline: none; }        /* a goTo target only (tabindex -1) */
+.scrolly-inline { display: none; margin: 0; }
+
+/* ---- partial: text beside the graphic ---------------------------------- */
+
+.scrolly[data-active-layout="partial"] .scrolly-body {
+  grid-template-columns: var(--scrolly-text-width) minmax(0, 1fr);
+}
+.scrolly[data-active-layout="partial"][data-side="right"] .scrolly-body {
+  grid-template-columns: minmax(0, 1fr) var(--scrolly-text-width);
+}
+.scrolly[data-active-layout="partial"] .scrolly-steps { grid-column: 1; grid-row: 1; padding-inline: var(--da-space-xl) var(--da-space-lg); }
+.scrolly[data-active-layout="partial"] .scrolly-graphic { grid-column: 2; grid-row: 1; }
+.scrolly[data-active-layout="partial"][data-side="right"] .scrolly-steps { grid-column: 2; padding-inline: var(--da-space-lg) var(--da-space-xl); }
+.scrolly[data-active-layout="partial"][data-side="right"] .scrolly-graphic { grid-column: 1; }
+
+.scrolly[data-active-layout="partial"] .scrolly-card {
+  padding-left: var(--da-space-md);
+  border-left: 3px solid transparent;
+  color: var(--da-color-text-muted);
+}
+.scrolly[data-active-layout="partial"] .scrolly-step.is-active .scrolly-card {
+  border-left-color: var(--da-color-accent);
+  color: var(--da-color-text);
+}
+
+/* ---- full: the graphic fills the frame, cards scroll over it ----------- */
+
+.scrolly[data-active-layout="full"] .scrolly-graphic,
+.scrolly[data-active-layout="full"] .scrolly-steps { grid-column: 1; grid-row: 1; }
+.scrolly[data-active-layout="full"] .scrolly-steps { pointer-events: none; }  /* the chart stays hoverable between cards */
+.scrolly[data-active-layout="full"] .scrolly-card {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: var(--scrolly-card-width);
+  margin-inline: var(--da-space-xl);
+  padding: var(--da-space-lg);
+  background: var(--da-color-surface);        /* opaque: text never sits on the chart */
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-md);
+  box-shadow: var(--da-shadow-raised, none);  /* optional token: Tableau's look is flat */
+}
+.scrolly[data-active-layout="full"][data-side="right"] .scrolly-card { margin-left: auto; }
+/* Keep the plot clear of the card lane (data-lane="off" lets a map fill the frame). */
+.scrolly[data-active-layout="full"][data-fit="wide"][data-lane="on"] .scrolly-graphic-body {
+  left: calc(var(--scrolly-card-width) + 2 * var(--da-space-xl));
+}
+.scrolly[data-active-layout="full"][data-fit="wide"][data-lane="on"][data-side="right"] .scrolly-graphic-body {
+  left: var(--da-space-lg);
+  right: calc(var(--scrolly-card-width) + 2 * var(--da-space-xl));
+}
+.scrolly[data-active-layout="full"][data-fit="narrow"] .scrolly-card {
+  width: auto;
+  margin-inline: var(--da-space-md);
+}
+.scrolly[data-active-layout="full"][data-fit="narrow"][data-lane="on"] .scrolly-graphic-body {
+  bottom: var(--scrolly-lane-narrow);
+}
+
+/* ---- inline: a page, one figure per step ------------------------------- */
+
+.scrolly[data-active-layout="inline"] .scrolly-body { max-width: var(--scrolly-measure); margin-inline: auto; }
+.scrolly[data-active-layout="inline"] .scrolly-steps { padding-inline: var(--da-space-lg); }
+.scrolly[data-active-layout="inline"] .scrolly-step { min-height: 0; justify-content: flex-start; padding-block: var(--da-space-lg); }
+.scrolly[data-active-layout="inline"] .scrolly-inline { display: block; margin-bottom: var(--da-space-md); }
+.scrolly-inline-body {
+  position: relative;
+  height: var(--scrolly-inline-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* What follows the last step takes a full screen, so the story never ends on
+   a mostly blank screen while the graphic scrolls away. */
+.scrolly:not([data-mode="passage"]):not([data-active-layout="inline"]) .scrolly-after {
+  box-sizing: border-box;
+  min-height: var(--scrolly-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---- Hint, reader switch, skip menu ------------------------------------ */
+
+.scrolly-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--da-space-sm) var(--da-space-md) 0;
+}
+.scrolly-mode {
+  min-height: 24px;
+  padding: var(--da-space-xs) var(--da-space-sm);
+  font-family: var(--scrolly-font-ui);
+  font-size: var(--da-text-caption);
+  color: var(--da-color-text);
+  background: var(--da-color-surface);
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-sm);
+  cursor: pointer;
+}
+.scrolly-mode:hover { background: var(--da-color-panel); }
+.scrolly-mode:focus-visible,
+.scrolly-jump-link:focus-visible { outline: 2px solid var(--da-color-accent); outline-offset: 2px; }
+
+.scrolly-hint {
+  margin: 0;
+  padding: 0 var(--da-space-xl) var(--da-space-lg);
+  font-family: var(--scrolly-font-ui);
+  font-size: var(--da-text-caption);
+  color: var(--da-color-text-muted);
+}
+.scrolly.has-scrolled .scrolly-hint,
+.scrolly[data-active-layout="inline"] .scrolly-hint { visibility: hidden; }
+
+/* The skip menu: first in tab order, shown only while it has keyboard focus. */
+.scrolly-jump {
+  position: absolute;
+  top: var(--da-space-sm);
+  left: var(--da-space-sm);
+  z-index: 10;
+  font-family: var(--scrolly-font-ui);
+  font-size: var(--da-text-caption);
+}
+.scrolly-jump:not(:focus-within) {
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scrolly-jump:focus-within {
+  max-width: min(24rem, calc(100% - 2 * var(--da-space-sm)));
+  max-height: calc(var(--scrolly-h) - 2 * var(--da-space-sm));
+  overflow: auto;
+  padding: var(--da-space-sm) var(--da-space-md);
+  background: var(--da-color-surface);
+  border: 1px solid var(--da-color-border);
+  border-radius: var(--da-radius-md);
+  box-shadow: var(--da-shadow-floating);
+}
+.scrolly-jump ul { list-style: none; margin: 0 0 var(--da-space-sm); padding: 0; }
+.scrolly-jump li { margin: 0; }
+.scrolly-jump-link {
+  display: block;
+  min-height: 24px;
+  padding: var(--da-space-xs) 0;
+  color: var(--da-color-text);
+}
+
+/* ---- Passage: a scroller inside a report ------------------------------- */
+
+.scrolly[data-mode="passage"] .scrolly-graphic-body { inset: var(--da-space-md) 0; }
+.scrolly[data-mode="passage"][data-active-layout="partial"] .scrolly-steps { padding-inline: 0 var(--da-space-lg); }
+.scrolly[data-mode="passage"][data-active-layout="partial"][data-side="right"] .scrolly-steps { padding-inline: var(--da-space-lg) 0; }
+
+/* ---- Motion: only when the reader allows it ---------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrolly-card { transition: color var(--da-dur-base) var(--da-ease-out), border-color var(--da-dur-base) var(--da-ease-out); }
+}

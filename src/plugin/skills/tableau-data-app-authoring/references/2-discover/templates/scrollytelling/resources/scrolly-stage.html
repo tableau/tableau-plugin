@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+  scrolly-stage.html: the markup of a Scrollytelling data app (template `scrollytelling`).
+  Merge into the scaffolded content/index.html (the files go in content/src/,
+  so prefix the paths with src/). Keep the scaffold's own <script> tags (the
+  Extensions API first); add the stylesheets and scrolly-stage.js as shown.
+  scrolly-stage.js builds the skip menu, the live region, the graphic's
+  description, and one inline figure per step.
+
+  The header, the steps and what follows them are the parts you write. One
+  story per page: the story is the page's only scroller.
+
+  Root (.scrolly) attributes, all optional (scrolly-stage.js lists them all):
+    data-technique   graphic-sequence | animated-transition | pan-and-zoom | show-and-play
+    data-layout      full | partial | inline   (default: the technique's preset)
+    data-side        left | right   partial: the text column's side; full: the card lane's side
+    data-control     duration | scroll
+    data-lane        on | off       full: keep the plot clear of the cards (off for a full-bleed map)
+  Step (.scrolly-step) attributes:
+    id               required and stable
+    data-transition  swap | transform | highlight | play
+    data-label       short name for the skip menu and the live region
+    data-describe    what the graphic shows at this step, for screen readers
+  Slot text that comes from data is filled by app.js with textContent.
+
+  Inside a report, use a passage instead of this page (no scroller, header, or
+  tools of its own; the report scrolls):
+    <section class="scrolly" id="fig-3-story" data-mode="passage" data-technique="animated-transition"
+             data-shell data-shell-content=".scrolly-step, .scrolly-graphic">
+      <div class="scrolly-body"> …graphic and steps as below… </div>
+    </section>
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scrollytelling</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="scrolly-stage.css">
+  <link rel="stylesheet" href="scrolly-steps.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scrolly" id="story" data-shell
+       data-shell-content=".scrolly-header, .scrolly-step, .scrolly-graphic, .scrolly-after"
+       data-technique="animated-transition" data-side="left">
+
+    <div class="scrolly-scroller" tabindex="0" role="region" aria-label="Story: West drove most of Q3 growth">
+
+      <div class="scrolly-tools">
+        <button type="button" class="scrolly-mode" data-scrolly-action="reader" aria-pressed="false">Read as a page</button>
+      </div>
+
+      <!-- Header: the answer first, as a sentence -->
+      <header class="scrolly-header">
+        <h1 class="scrolly-title" data-slot="headline">West drove most of Q3 growth</h1>
+        <p class="scrolly-dek" data-slot="dek">Quarterly sales growth by region, Q3 vs Q2</p>
+        <p class="scrolly-byline" data-slot="byline">Sales Superstore · as of …</p>
+      </header>
+      <p class="scrolly-hint" aria-hidden="true">Scroll to begin ↓</p>
+
+      <div class="scrolly-body">
+
+        <!-- The graphic: one shared view; app.js draws each step's state into the body -->
+        <figure class="scrolly-graphic">
+          <div class="scrolly-graphic-body" id="story-graphic" data-tableau-view="story-graphic"></div>
+          <figcaption class="scrolly-source" data-slot="source">Source: Sales Superstore · as of …</figcaption>
+        </figure>
+
+        <div class="scrolly-steps">
+
+          <!-- 1. highlight: the claim, on the established view -->
+          <section class="scrolly-step" id="west-leads" data-transition="highlight" data-label="West leads"
+                   data-describe="Bar chart of Q3 growth by region. West is highlighted at 18%; the other regions are between 4% and 6%.">
+            <div class="scrolly-card">
+              <h2 class="scrolly-step-title" data-max-lines="2">West grew three times faster than any other region</h2>
+              <p data-slot="west-leads-text">West sales grew 18% from Q2 to Q3. No other region passed 6%.</p>
+              <details class="scrolly-data">
+                <summary>View data</summary>
+                <div class="scrolly-data-body"></div>
+              </details>
+            </div>
+          </section>
+
+          <!-- 2. transform: the same marks change (a new dimension, a re-sort, a rescale) -->
+          <section class="scrolly-step" id="by-month" data-transition="transform" data-label="When it happened"
+                   data-describe="The bars split into three months. West's July bar is the tallest; June and August are close to the other regions.">
+            <div class="scrolly-card">
+              <h2 class="scrolly-step-title" data-max-lines="2">Most of it came in July</h2>
+              <p data-slot="by-month-text">July alone added two thirds of West's quarter.</p>
+              <details class="scrolly-data">
+                <summary>View data</summary>
+                <div class="scrolly-data-body"></div>
+              </details>
+            </div>
+          </section>
+
+          <!-- 3. transform: regroup the units -->
+          <section class="scrolly-step" id="two-lines" data-transition="transform" data-label="Two product lines"
+                   data-describe="West's growth regrouped by product line. Phones and Chairs together make up 72%.">
+            <div class="scrolly-card">
+              <h2 class="scrolly-step-title" data-max-lines="2">Two product lines carried it</h2>
+              <p data-slot="two-lines-text">Phones and Chairs made up 72% of West's growth.</p>
+              <details class="scrolly-data">
+                <summary>View data</summary>
+                <div class="scrolly-data-body"></div>
+              </details>
+            </div>
+          </section>
+
+          <!-- 4. close: what the data doesn't show -->
+          <section class="scrolly-step" id="limits" data-transition="highlight" data-label="What the data doesn't show"
+                   data-describe="The full chart again, with no highlight.">
+            <div class="scrolly-card">
+              <h2 class="scrolly-step-title" data-max-lines="2">What the data doesn't show</h2>
+              <p>Sales, not margin or stock levels. Check supply before shifting Q4 inventory.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- After the story: the recommendation, the method, or an explorer (template Combining) -->
+      <section class="scrolly-after" id="story-end">
+        <h2>Next: shift Q4 inventory toward West Phones and Chairs</h2>
+        <p class="scrolly-source" data-slot="source-end">Source: Sales Superstore · as of …</p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="scrolly-stage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
